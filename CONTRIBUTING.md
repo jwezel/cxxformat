@@ -46,6 +46,45 @@ Run the complete suite with:
 meson test -C build/meson --print-errorlogs
 ```
 
+## Commit messages
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) for new
+commits:
+
+```text
+type(scope): summary
+```
+
+Allowed types:
+
+* `feat` — new behavior
+* `fix` — bug fix
+* `docs` — documentation only
+* `style` — formatting or whitespace only
+* `refactor` — code change that neither fixes a bug nor adds behavior
+* `perf` — performance improvement
+* `test` — test changes
+* `build` — build system or dependency changes
+* `ci` — CI configuration changes
+* `chore` — maintenance work
+* `revert` — revert a previous commit
+
+Use a short lowercase scope when it helps, for example `formatter`, `cli`,
+`config`, `build`, `docs`, or `tests`. Write the summary in the imperative
+mood, keep it lowercase, and omit the trailing period.
+
+Examples:
+
+```text
+feat(formatter): keep namespace contents unindented
+fix(cli): reject --output together with --check
+style: format sources with c++format
+docs: adopt conventional commits
+```
+
+For a breaking change, add `!` after the type or scope and explain it in a
+`BREAKING CHANGE:` footer.
+
 ## Pull requests
 
 * Keep changes focused.
