@@ -52,8 +52,10 @@ comma-list contract in [decisions.md](decisions.md).
 
 ## Release
 
-* [ ] (P1) Confirm CI is green on every supported platform.
-* [ ] (P1) Create the first version tag and GitHub release.
+* [x] (P1) Confirm CI is green on every supported platform.
+* [x] (P1) Build Linux and macOS release archives.
+* [x] (P1) Publish the Homebrew tap.
+* [x] (P1) Create the first version tag and GitHub release.
 * [ ] (P1) Publish the Conan package and verify its Conan Center page.
 * [ ] (P2) Enable README badges.
 
