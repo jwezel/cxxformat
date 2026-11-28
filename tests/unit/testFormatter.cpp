@@ -147,6 +147,65 @@ struct A {
   CHECK(tokenTexts(input) == tokenTexts(result.text));
 }
 
+TEST_CASE("labels share block indentation and get separation") {
+  Options options = defaultOptions();
+  const std::string input = R"(class Object {
+public:
+  Object() {}
+  ~Object() = default;
+private:
+  int status;
+};
+
+void function(int status) {
+  switch (status) {
+  case 0:
+  case 1:
+    ++status;
+    break;
+  case 2:
+    goto error;
+  default:
+    abort();
+  }
+error:
+  error(status);
+}
+)";
+  const auto result = formatSource(options, input, "labels.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text.find("  public:\n  Object()") != std::string::npos);
+  CHECK(result.text.find("\n\n  private:\n  int status;") != std::string::npos);
+  CHECK(result.text.find("    case 0:\n    case 1:\n    ++status;") !=
+        std::string::npos);
+  CHECK(result.text.find("    case 2:\n    goto error;\n\n    default:") !=
+        std::string::npos);
+  CHECK(result.text.find("\n\n  error:\n  error(status);") !=
+        std::string::npos);
+  CHECK(tokenTexts(input) == tokenTexts(result.text));
+}
+
+TEST_CASE("braced case keeps the brace on the label line") {
+  Options options = defaultOptions();
+  const std::string input = R"(void f(int x) {
+  switch (x) {
+  case 1: {
+    return;
+  }
+  default: {
+    break;
+  }
+  }
+}
+)";
+  const auto result = formatSource(options, input, "caseBlock.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text.find("    case 1: {\n      return;\n    }") !=
+        std::string::npos);
+  CHECK(result.text.find("\n\n    default: {") != std::string::npos);
+  CHECK(tokenTexts(input) == tokenTexts(result.text));
+}
+
 TEST_CASE("multi-level pointer declarators keep compact stars") {
   Options options = defaultOptions();
   const std::string input = "int main(int argc, char ** argv) { return 0; }\n";

@@ -263,7 +263,9 @@ Additional conventions:
 * After a broken constructor initializer list, the brace starts its own dedented line.
 * Ternary operators use `condition? then: else`, both inline and broken.
 * Pointer and reference declarators use `Type & name`, `Type * name`, and `Type && name`.
-* Access specifiers are dedented to the class indentation; `case` labels align with the enclosing `switch`.
+* Label-like constructs — `case`, `default`, goto labels, and access specifiers — share the indentation of their following content.
+* A blank line precedes a label when it follows content; consecutive empty labels stay adjacent.
+* A block attached to a label keeps its brace on the label line.
 * Comment text is preserved verbatim and is never reflowed; a trailing
   comment may move when its host construct is broken.
 * Preprocessor directives are preserved at column 0. Code inside conditional preprocessing branches is not reformatted.

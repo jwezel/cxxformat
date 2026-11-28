@@ -81,6 +81,62 @@ Widget::Widget(
 
 The same rule applies to a broken base-class clause.
 
+## Labels
+
+A label-like construct is an inline prefix for the following content. A newline
+replaces the space, so the label and its content share the same indentation.
+
+This applies to `case`, `default`, goto/identifier labels, and access
+specifiers.
+
+```cpp
+class Object {
+  public:
+  Object() {}
+  ~Object() = default;
+
+  private:
+  int status;
+};
+```
+
+```cpp
+void function(int status) {
+  switch (status) {
+    case 0:
+    ++status;
+    break;
+
+    case 1:
+    status = 42;
+    break;
+
+    case 2:
+    goto error;
+
+    default:
+    abort();
+  }
+
+  error:
+  error(status);
+}
+```
+
+Rules:
+
+* A blank line precedes a label when it follows previous content.
+* No blank line precedes the first label in a block.
+* No blank line separates consecutive empty labels, so fallthrough cases stay
+  adjacent.
+* An attached block keeps its brace on the label line:
+
+```cpp
+case 2: {
+  doSomething();
+}
+```
+
 ## Ternary expressions
 
 Inline ternaries use no space before `?` or `:`:
@@ -121,8 +177,6 @@ Otherwise the signature breaks, the colon stays attached to the closing `)`, and
 * Calls use `name(`.
 * No space before `,`, `;`, `)`, `]`, or `}`.
 * One space after `,` and `;`.
-* Access specifiers are dedented to the class indentation.
-* `case` and `default` align with the enclosing `switch`.
 * Templates use `template <...>` with a space, and `vector<int>` without spaces inside the angle brackets.
 
 ## Blank lines
@@ -132,6 +186,8 @@ Otherwise the signature breaks, the colon stays attached to the closing `)`, and
 * Consecutive variable, using, include, and preprocessor declarations stay together without blank lines.
 * `structSeparation` extra blank lines between class and struct groups.
 * Inside functions and classes, runs of blank lines collapse to at most one.
+* A blank line separates a label-like construct from preceding content in the
+  same block.
 * Include blocks have no blank lines between contiguous includes and one blank line before the next definition.
 
 ## Comments and preprocessing

@@ -196,7 +196,7 @@ private:
     Variable,
     Field,
     Using,
-    Access,
+    Label,
     Other,
   };
 
@@ -584,11 +584,14 @@ private:
 
     DeclKind previousKind = DeclKind::None;
     std::uint32_t previousEnd = 0;
+    bool previousLabelHadContent = false;
+    bool afterLabel = false;
 
     for (std::size_t i = 0; i < units.size(); ++i) {
       const auto & unit = units[i];
       const DeclKind kind =
           !isNull(unit.node) ? declKind(unit.node) : DeclKind::Comment;
+      const bool isLabel = kind == DeclKind::Label;
       const std::uint32_t unitStart =
           !unit.leading.empty()
               ? ts_node_start_byte(unit.leading.front())
@@ -602,6 +605,15 @@ private:
         } else {
           desired = std::min<std::size_t>(
               1, blankLinesBetween(previousEnd, unitStart));
+          if (isLabel) {
+            if (previousKind == DeclKind::Label && !previousLabelHadContent) {
+              desired = 0;
+            } else {
+              desired = std::max<std::size_t>(desired, 1);
+            }
+          } else if (afterLabel) {
+            desired = 0;
+          }
         }
         out_.blankLines(desired);
       }
@@ -624,6 +636,14 @@ private:
       }
 
       out_.ensureNewline();
+      if (isLabel) {
+        previousLabelHadContent = labelHasContent(unit.node);
+        afterLabel =
+            !previousLabelHadContent || labelContentIsExternal(unit.node);
+      } else {
+        previousLabelHadContent = false;
+        afterLabel = false;
+      }
       previousKind = kind;
       if (!unit.trailing.empty()) {
         previousEnd = ts_node_end_byte(unit.trailing.back());
@@ -662,8 +682,9 @@ private:
     if (type == "field_declaration") {
       return DeclKind::Field;
     }
-    if (type == "access_specifier") {
-      return DeclKind::Access;
+    if (type == "access_specifier" || type == "case_statement" ||
+        type == "labeled_statement") {
+      return DeclKind::Label;
     }
     if (type == "using_declaration" || type == "alias_declaration" ||
         type == "type_definition") {
@@ -712,6 +733,7 @@ private:
       case DeclKind::Variable:
       case DeclKind::Field:
       case DeclKind::Using:
+      case DeclKind::Label:
       case DeclKind::Other:
         return 0;
       default:
@@ -719,6 +741,34 @@ private:
       }
     }
     return options_.groupSeparation;
+  }
+
+  [[nodiscard]] bool labelHasContent(TSNode node) const {
+    const std::string_view type = typeOf(node);
+    if (type == "access_specifier") {
+      return false;
+    }
+    if (type != "case_statement" && type != "labeled_statement") {
+      return false;
+    }
+    bool afterColon = false;
+    for (const auto & child : allChildren(node)) {
+      const std::string_view childType = typeOf(child);
+      if (!afterColon) {
+        if (childType == ":") {
+          afterColon = true;
+        }
+        continue;
+      }
+      if (childType != "{" && childType != "}") {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  [[nodiscard]] bool labelContentIsExternal(TSNode node) const {
+    return typeOf(node) == "access_specifier";
   }
 
   TSNode conditionValue(TSNode node) const {
@@ -1511,7 +1561,7 @@ private:
   }
 
   void formatCase(TSNode node, int indent) {
-    out_.setIndent(indent > 0 ? indent - 1 : 0);
+    out_.setIndent(indent);
     const auto children = allChildren(node);
     bool afterColon = false;
     std::vector<TSNode> statements;
@@ -1537,8 +1587,43 @@ private:
     } else {
       out_.write("case");
     }
-    out_.newline();
-    formatUnits(statements, indent, false);
+
+    if (statements.empty()) {
+      out_.newline();
+      return;
+    }
+
+    if (typeOf(statements.front()) == "compound_statement") {
+      const auto block = statements.front();
+      const auto blockChildren = allChildren(block);
+      std::vector<TSNode> body;
+      for (const auto & child : blockChildren) {
+        const std::string_view childType = typeOf(child);
+        if (childType != "{" && childType != "}") {
+          body.push_back(child);
+        }
+      }
+      if (body.empty()) {
+        out_.space();
+        out_.write("{}");
+        out_.newline();
+      } else {
+        out_.space();
+        out_.write("{");
+        out_.newline();
+        formatUnits(body, indent + 1, false);
+        out_.setIndent(indent);
+        out_.write("}");
+        out_.newline();
+      }
+      if (statements.size() > 1) {
+        std::vector<TSNode> rest(statements.begin() + 1, statements.end());
+        formatUnits(rest, indent, false);
+      }
+    } else {
+      out_.newline();
+      formatUnits(statements, indent, false);
+    }
     out_.ensureNewline();
   }
 
@@ -1568,16 +1653,47 @@ private:
                                       ? ts_node_end_byte(node)
                                       : ts_node_start_byte(statements.front()));
     out_.write(header);
-    out_.newline();
-    for (const auto & statement : statements) {
-      out_.setIndent(indent);
-      formatStatement(statement, indent);
-      out_.ensureNewline();
+
+    if (statements.empty()) {
+      out_.newline();
+      return;
+    }
+
+    if (typeOf(statements.front()) == "compound_statement") {
+      const auto block = statements.front();
+      const auto blockChildren = allChildren(block);
+      std::vector<TSNode> body;
+      for (const auto & child : blockChildren) {
+        const std::string_view childType = typeOf(child);
+        if (childType != "{" && childType != "}") {
+          body.push_back(child);
+        }
+      }
+      if (body.empty()) {
+        out_.space();
+        out_.write("{}");
+        out_.newline();
+      } else {
+        out_.space();
+        out_.write("{");
+        out_.newline();
+        formatUnits(body, indent + 1, false);
+        out_.setIndent(indent);
+        out_.write("}");
+        out_.newline();
+      }
+      if (statements.size() > 1) {
+        std::vector<TSNode> rest(statements.begin() + 1, statements.end());
+        formatUnits(rest, indent, false);
+      }
+    } else {
+      out_.newline();
+      formatUnits(statements, indent, false);
     }
   }
 
   void formatAccess(TSNode node, int indent) {
-    out_.setIndent(indent > 0 ? indent - 1 : 0);
+    out_.setIndent(indent);
     const std::string inlineText = renderInline(node);
     const std::string_view raw = textOf(node);
     out_.write(inlineText.empty() ? raw : std::string_view(inlineText));

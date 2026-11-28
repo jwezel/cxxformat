@@ -3,6 +3,6 @@ class VeryLongClassName:
   private SecondVeryLongBaseClass,
   protected ThirdVeryLongBaseClass
 {
-public:
+  public:
   int x;
 };

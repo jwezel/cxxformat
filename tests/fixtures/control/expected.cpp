@@ -4,10 +4,11 @@
 enum class Color { red, green, blue };
 
 class Widget : public Base, private Other {
-public:
+  public:
   Widget(int w, int h): width_(w), height_(h) {}
   void draw() const;
-private:
+
+  private:
   int width_;
   int height_;
 };
@@ -24,10 +25,11 @@ void Widget::draw() const {
   }
 
   switch (width_) {
-  case 1:
+    case 1:
     width_ = 2;
     break;
-  default:
+
+    default:
     width_ = 0;
     break;
   }
