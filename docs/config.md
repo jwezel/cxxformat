@@ -5,7 +5,7 @@
 * `c++format.yaml` (preferred)
 * `c++format.yml`
 
-The formatter searches the current directory and its parents, stopping at the repository root (the nearest directory containing `.git`) or the filesystem root. Use `--config FILE` to select a file explicitly, or `--no-config` to ignore configuration.
+The names follow the command name, `c++format`. The formatter searches the current directory and its parents, stopping at the repository root (the nearest directory containing `.git`) or the filesystem root. Use `--config FILE` to select a file explicitly, or `--no-config` to ignore configuration.
 
 Configuration keys use lower camel case. TOML is not supported; `--config` rejects `.toml` files with a clear error.
 
