@@ -81,6 +81,20 @@ Widget::Widget(
 
 The same rule applies to a broken base-class clause.
 
+## Namespaces
+
+Namespace contents are not indented. The same applies to nested namespaces.
+
+```cpp
+namespace demo {
+int value = 0;
+
+struct Widget {
+  int id;
+};
+}
+```
+
 ## Labels
 
 A label-like construct is an inline prefix for the following content. A newline

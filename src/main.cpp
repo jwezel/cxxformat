@@ -9,7 +9,7 @@
 #include "cxxfmt/cli.hpp"
 #include "cxxfmt/context.hpp"
 
-int main(int argc, char * * argv) {
+int main(int argc, char ** argv) {
   std::ios::sync_with_stdio(false);
 #if defined(_WIN32)
   _setmode(_fileno(stdin), _O_BINARY);

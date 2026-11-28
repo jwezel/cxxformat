@@ -147,6 +147,25 @@ struct A {
   CHECK(tokenTexts(input) == tokenTexts(result.text));
 }
 
+TEST_CASE("namespace contents are not indented") {
+  Options options = defaultOptions();
+  const std::string input = R"(namespace a {
+namespace b {
+struct X {
+  int value;
+};
+}
+}
+)";
+  const auto result = formatSource(options, input, "namespace.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text.find("namespace a {\nnamespace b {\nstruct X {") !=
+        std::string::npos);
+  CHECK(result.text.find("  namespace b") == std::string::npos);
+  CHECK(result.text.find("  struct X") == std::string::npos);
+  CHECK(tokenTexts(input) == tokenTexts(result.text));
+}
+
 TEST_CASE("labels share block indentation and get separation") {
   Options options = defaultOptions();
   const std::string input = R"(class Object {
