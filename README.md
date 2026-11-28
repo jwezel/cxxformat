@@ -2,10 +2,15 @@
 
 A structured-indentation formatter for C++ source code, with a clang-format-like CLI and YAML configuration.
 
-[![CI](https://github.com/example/cxxformat/actions/workflows/ci.yml/badge.svg)](https://github.com/example/cxxformat/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/License-MIT-lightgray.svg?style=flat-square)](https://opensource.org/licenses/MIT)
-[![Latest release](https://img.shields.io/github/v/release/example/cxxformat.svg?style=flat-square&color=b44e88&label=Latest%20release)](https://github.com/example/cxxformat/releases)
-[![Conan Center](https://img.shields.io/conan/v/c%2B%2Bformat?style=flat-square)](https://conan.io/center/)
+> **Project status:** early development. README badges are intentionally
+> deferred until the first stable release. See [docs/release.md](docs/release.md)
+> for the badge snippets and prerequisites.
+
+<!--
+Badges are deferred until the project is stable enough to avoid placeholder
+links, unpublished package links, and stale release information. See
+docs/release.md when preparing the first stable release.
+-->
 
 ## Table of contents
 
