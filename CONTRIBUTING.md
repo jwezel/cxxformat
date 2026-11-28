@@ -28,6 +28,8 @@ make test
 * Keep two-space indentation and an 80-column limit in the project's own code.
 * Format project sources with `clang-format` (see `.clang-format`).
 * Prefer explicit, readable code over clever abstractions.
+* Avoid `= {}` default arguments in project code; the current tree-sitter-cpp
+  grammar rejects them. Use `= ""` or `= Type{}` instead.
 
 ## Formatting changes
 

@@ -147,6 +147,24 @@ struct A {
   CHECK(tokenTexts(input) == tokenTexts(result.text));
 }
 
+TEST_CASE("multi-level pointer declarators keep compact stars") {
+  Options options = defaultOptions();
+  const std::string input = "int main(int argc, char ** argv) { return 0; }\n";
+  const auto result = formatSource(options, input, "pointers.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text.find("char ** argv") != std::string::npos);
+  CHECK(result.text.find("char * * argv") == std::string::npos);
+}
+
+TEST_CASE("string default arguments are preserved") {
+  Options options = defaultOptions();
+  const std::string input =
+      "void f(std::string_view value = \"\") { (void)value; }\n";
+  const auto result = formatSource(options, input, "defaults.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text.find("std::string_view value = \"\"") != std::string::npos);
+}
+
 TEST_CASE("syntax errors are reported") {
   Options options = defaultOptions();
   const auto result = formatSource(options, "int main( {", "broken.cpp");

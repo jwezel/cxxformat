@@ -464,6 +464,10 @@ private:
     if ((previous.flags & TokenFlagUnaryPrefix) != 0) {
       return false;
     }
+    if ((current.flags & TokenFlagDeclaratorOp) != 0 &&
+        (previous.flags & TokenFlagDeclaratorOp) != 0) {
+      return false;
+    }
     if ((current.flags & TokenFlagDeclaratorOp) != 0 ||
         (previous.flags & TokenFlagDeclaratorOp) != 0) {
       return true;
@@ -1642,7 +1646,7 @@ private:
     out_.write("}");
   }
 
-  void formatClass(TSNode node, int indent, std::string_view prefix = {}) {
+  void formatClass(TSNode node, int indent, std::string_view prefix = "") {
     out_.setIndent(indent);
     const auto body = childOfType(node, "field_declaration_list");
     if (!body) {
@@ -1739,7 +1743,7 @@ private:
     out_.write("}");
   }
 
-  void formatEnum(TSNode node, int indent, std::string_view prefix = {}) {
+  void formatEnum(TSNode node, int indent, std::string_view prefix = "") {
     out_.setIndent(indent);
     const auto body = childOfType(node, "enumerator_list");
     if (!body) {

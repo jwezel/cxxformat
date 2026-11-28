@@ -296,6 +296,7 @@ c++format --check src include
 * Code inside `#if` / `#else` branches and macro bodies is preserved rather than formatted.
 * Comments are not reflowed. A trailing comment may move to its own line when its host construct is reformatted.
 * Macros that expand to syntax can confuse the parser. Such files are left unchanged unless `--force` is used.
+* `tree-sitter-cpp` 0.23.4 rejects `= {}` default arguments. Use a concrete default such as `= ""`, or write `= Type{}`.
 * Template angle brackets and highly ambiguous declarators are handled conservatively; unusual constructs may remain on one long line.
 * Formatting is token-preserving but is not verified against a compiler AST. Review changes in version control.
 * `--line-ranges`, include sorting, and gitignore integration are not implemented yet.
