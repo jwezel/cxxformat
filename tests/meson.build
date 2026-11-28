@@ -1,5 +1,5 @@
 if get_option('tests')
-  doctestDep = dependency('doctest', version: '>=2.4.12', method: 'pkg-config')
+  doctestDep = dependency('doctest', version: '>=2.4.12', method: 'pkg-config', include_type: 'system')
 
   unitTests = executable('cxxformatTests',
     files(

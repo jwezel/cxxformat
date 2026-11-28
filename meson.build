@@ -24,9 +24,9 @@ add_project_arguments(
   ]),
   language: 'cpp')
 
-glazeDep = dependency('glaze', version: '>=9.1.0', method: 'pkg-config')
-tsDep = dependency('tree-sitter', version: '>=0.24.3', method: 'pkg-config')
-tsCppDep = dependency('tree-sitter-cpp', version: '>=0.23.4', method: 'pkg-config')
+glazeDep = dependency('glaze', version: '>=9.1.0', method: 'pkg-config', include_type: 'system')
+tsDep = dependency('tree-sitter', version: '>=0.24.3', method: 'pkg-config', include_type: 'system')
+tsCppDep = dependency('tree-sitter-cpp', version: '>=0.23.4', method: 'pkg-config', include_type: 'system')
 threadsDep = dependency('threads')
 
 inc = include_directories('include')

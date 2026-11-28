@@ -24,7 +24,7 @@ cxxfmtDep = declare_dependency(
   dependencies: [glazeDep, tsDep, tsCppDep, threadsDep],
 )
 
-clippDep = dependency('clipp', version: '>=1.2.3', method: 'pkg-config')
+clippDep = dependency('clipp', version: '>=1.2.3', method: 'pkg-config', include_type: 'system')
 
 cxxfmt = executable('c++format',
   files('main.cpp', 'cli.cpp'),

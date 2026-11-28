@@ -184,8 +184,7 @@ bool parseCli(int argc, char ** argv, Context & ctx) {
   }
 
   if (version) {
-    printVersion(ctx);
-    ctx.exitCode = 0;
+    ctx.exitCode = printVersion(ctx);
     return false;
   }
 
