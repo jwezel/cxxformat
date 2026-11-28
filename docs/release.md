@@ -21,6 +21,8 @@ link resolves to real project infrastructure.
 4. Publish the Conan package and verify its Conan Center page.
 5. Confirm every repository link points to `jwezel/cxxformat` (README,
    `conanfile.py`, and repository metadata).
+6. Upload `docs/assets/social-preview.png` under **Settings -> Social
+   preview**. GitHub has no API for this setting.
 
 ## Badge snippets
 

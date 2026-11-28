@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <rect width="1280" height="640" fill="#0d1117"/>
+  <rect x="0" y="0" width="10" height="640" fill="#58a6ff"/>
+
+  <text x="80" y="150" font-family="DejaVu Sans, sans-serif" font-size="88" font-weight="700" fill="#f0f6fc">cxxformat</text>
+  <text x="82" y="214" font-family="DejaVu Sans, sans-serif" font-size="34" fill="#8b949e">Structured indentation for C++</text>
+
+  <text x="82" y="304" font-family="DejaVu Sans Mono, monospace" font-size="28" fill="#58a6ff">$ c++format --check src</text>
+  <text x="82" y="348" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#8b949e">token-preserving · tree-sitter · YAML</text>
+
+  <text x="82" y="540" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#6e7681">github.com/jwezel/cxxformat</text>
+  <text x="82" y="580" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#6e7681">Early development</text>
+
+  <rect x="680" y="112" width="520" height="416" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <circle cx="712" cy="144" r="7" fill="#ff7b72"/>
+  <circle cx="736" cy="144" r="7" fill="#d29922"/>
+  <circle cx="760" cy="144" r="7" fill="#3fb950"/>
+  <text x="720" y="206" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#8b949e">example.cpp</text>
+
+  <text x="720" y="266" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f0f6fc">auto result = min(</text>
+  <text x="744" y="306" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f0f6fc">firstOperand,</text>
+  <text x="744" y="346" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f0f6fc">secondOperand</text>
+  <text x="720" y="386" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f0f6fc">);</text>
+
+  <text x="720" y="456" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#8b949e">// structure-first formatting</text>
+</svg>
