@@ -20,13 +20,33 @@ make build
 make test
 ```
 
+## Before committing
+
+Format the project sources before every commit:
+
+```sh
+make format
+```
+
+This runs `c++format -i src` followed by `c++format --check src`. The
+repository also provides a pre-commit hook:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+The hook refuses the commit when `src` is not formatted. CI runs the same
+check.
+
 ## Code style
 
 * Use lower camel case for variables, functions, and members.
 * Use upper camel case (Pascal case) for types and type-like names.
 * Preprocessor constants may use `SCREAMING_SNAKE_CASE`.
 * Keep two-space indentation and an 80-column limit in the project's own code.
-* Format project sources with `clang-format` (see `.clang-format`).
+* Format `src` with `c++format` via `make format`. Headers and tests use
+  `clang-format` (see `.clang-format`) until `c++format` can parse those files
+  reliably.
 * Prefer explicit, readable code over clever abstractions.
 * Avoid `= {}` default arguments in project code; the current tree-sitter-cpp
   grammar rejects them. Use `= ""` or `= Type{}` instead.

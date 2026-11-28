@@ -4,7 +4,7 @@ CONAN_DIR := build/build-$(BUILD_TYPE_LOWER)
 NATIVE_FILE := $(CONAN_DIR)/conan/conan_meson_native.ini
 MESON_DIR := build/meson
 
-.PHONY: all configure build test install clean dump
+.PHONY: all configure build test install clean dump format
 
 all: build
 
@@ -25,6 +25,10 @@ install:
 
 dump:
 	$(MESON_DIR)/src/c++format --dump-config
+
+format:
+	$(MESON_DIR)/src/c++format -i src
+	$(MESON_DIR)/src/c++format --check src
 
 clean:
 	rm -rf build

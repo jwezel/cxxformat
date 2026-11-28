@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+formatter="${CXXFMT:-build/meson/src/c++format}"
+
+if [ ! -x "$formatter" ]; then
+  echo "pre-commit: formatter not found; skipping source formatting check" >&2
+  exit 0
+fi
+
+"$formatter" --check src
