@@ -229,8 +229,7 @@ bool parseCli(int argc, char ** argv, Context & ctx) {
 
   bool valid = true;
   if (maxLineLengthSet) {
-    valid &=
-    assignOptional(
+    valid &= assignOptional(
       ctx.cli.maxLineLength,
       maxLineLength,
       "--max-line-length",
@@ -238,12 +237,15 @@ bool parseCli(int argc, char ** argv, Context & ctx) {
     );
   }
   if (indentWidthSet) {
-    valid &=
-    assignOptional(ctx.cli.indentWidth, indentWidth, "--indent-width", ctx);
+    valid &= assignOptional(
+      ctx.cli.indentWidth,
+      indentWidth,
+      "--indent-width",
+      ctx
+    );
   }
   if (groupSeparationSet) {
-    valid &=
-    assignOptional(
+    valid &= assignOptional(
       ctx.cli.groupSeparation,
       groupSeparation,
       "--group-separation",
@@ -251,8 +253,7 @@ bool parseCli(int argc, char ** argv, Context & ctx) {
     );
   }
   if (structSeparationSet) {
-    valid &=
-    assignOptional(
+    valid &= assignOptional(
       ctx.cli.structSeparation,
       structSeparation,
       "--struct-separation",

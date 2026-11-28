@@ -16,8 +16,7 @@ bool isOpaqueType(std::string_view type) {
     type == "raw_string_literal" ||
     type == "char_literal" ||
     type == "concatenated_string" ||
-    type == "system_lib_string" ||
-    type.starts_with("preproc");
+    type == "system_lib_string" || type.starts_with("preproc");
 }
 
 bool isStringType(std::string_view type) {

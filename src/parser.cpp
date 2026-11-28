@@ -76,8 +76,7 @@ void Parser::reset() noexcept {
 
 bool Parser::parse(std::string_view source) {
   reset();
-  tree_ =
-  ts_parser_parse_string(
+  tree_ = ts_parser_parse_string(
     parser_,
     nullptr,
     source.data(),

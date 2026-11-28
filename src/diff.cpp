@@ -47,8 +47,7 @@ std::vector<DiffOp> diffLines(
     for (int k = - d; k <= d; k += 2) {
       int x = 0;
       if (
-        k == - d ||
-        (
+        k == - d || (
           k != d &&
           v[static_cast<std::size_t>(k - 1 + offset)] <
           v[static_cast<std::size_t>(k + 1 + offset)]
@@ -86,8 +85,7 @@ std::vector<DiffOp> diffLines(
     const int k = x - y;
     int previousK = 0;
     if (
-      k == - d ||
-      (
+      k == - d || (
         k != d &&
         previous[static_cast<std::size_t>(k - 1 + offset)] <
         previous[static_cast<std::size_t>(k + 1 + offset)]
@@ -255,15 +253,9 @@ std::string unifiedDiff(
       bStart = bLine > 0? bLine - 1: 0;
     }
 
-    const std::string header = "@@ -" +
-    std::to_string(aStart) +
-    "," +
-    std::to_string(aCount) +
-    " +" +
-    std::to_string(bStart) +
-    "," +
-    std::to_string(bCount) +
-    " @@";
+    const std::string header = "@@ -" + std::to_string(aStart) + "," + std::to_string(
+      aCount
+    ) + " +" + std::to_string(bStart) + "," + std::to_string(bCount) + " @@";
     out += coloredLine("", header, "\033[36m", color);
 
     for (std::size_t i = hunk.begin; i < hunk.end; ++i) {

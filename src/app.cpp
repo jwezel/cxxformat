@@ -120,15 +120,8 @@ bool dumpDebug(const SourceFile & source, const Context & ctx) {
 
   const TokenStream tokens = TokenStream::build(parser.root(), source.text);
   for (const auto & token : tokens.all()) {
-    out <<
-    token.line <<
-    ':' <<
-    token.column <<
-    ' ' <<
-    tokenKindName(token.kind) <<
-    ' ' <<
-    escapeToken(token.text) <<
-    '\n';
+    out << token.line << ':' << token.column << ' ' << tokenKindName(token.kind) <<
+      ' ' << escapeToken(token.text) << '\n';
   }
   return true;
 }
@@ -274,8 +267,7 @@ int run(Context & ctx) {
         result.error = formatted.error;
         return result;
       }
-      result.output =
-      finalizeOutput(
+      result.output = finalizeOutput(
         formatted.text,
         ctx.options.lineEnding,
         source.detectedLineEnding,
@@ -284,8 +276,7 @@ int run(Context & ctx) {
       result.changed = result.output != result.original;
       result.ok = true;
     } catch (const std::exception & error) {
-      result.error =
-      Diagnostic{
+      result.error = Diagnostic{
         .severity = Severity::Error,
         .path = source.displayName,
         .message = error.what(),
@@ -299,10 +290,9 @@ int run(Context & ctx) {
     jobCount = std::max(1u, std::thread::hardware_concurrency());
   }
   jobCount = std::min<unsigned>(jobCount, static_cast<unsigned>(sources.size()));
-  const bool canParallel = jobCount > 1 &&
-  sources.size() > 1 &&
-  (ctx.cli.inPlace || ctx.cli.check || ctx.cli.diff) &&
-  !ctx.cli.output;
+  const bool canParallel = jobCount > 1 && sources.size() > 1 && (
+    ctx.cli.inPlace || ctx.cli.check || ctx.cli.diff
+  ) && !ctx.cli.output;
 
   std::vector<Processed> processed(sources.size());
   if (canParallel) {
@@ -357,8 +347,7 @@ int run(Context & ctx) {
     if (ctx.cli.check || ctx.cli.diff) {
       if (result.changed) {
         if (ctx.cli.diff) {
-          *ctx.out <<
-          unifiedDiff(
+          *ctx.out << unifiedDiff(
             result.original,
             result.output,
             source.displayName,
@@ -427,15 +416,15 @@ int run(Context & ctx) {
   }
 
   if ((ctx.cli.check || ctx.cli.diff) && !ctx.cli.quiet && sources.size() > 1) {
-    *ctx.err <<
-    plural(
+    *ctx.err << plural(
       changedCount,
       "file would be reformatted",
       "files would be reformatted"
-    ) <<
-    ", " <<
-    plural(unchangedCount, "file already formatted", "files already formatted") <<
-    ".\n";
+    ) << ", " << plural(
+      unchangedCount,
+      "file already formatted",
+      "files already formatted"
+    ) << ".\n";
   }
 
   if (ctx.exitCode == 2) {

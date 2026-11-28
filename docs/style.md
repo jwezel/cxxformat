@@ -151,6 +151,20 @@ case 2: {
 }
 ```
 
+## Break priority
+
+When an expression does not fit and offers both a structural break and an
+operator break, the structural break wins.
+
+```cpp
+const std::size_t spaces = static_cast<std::size_t>(
+  indent_
+) * indentWidth_;
+```
+
+Only when no suitable structural break exists is the expression split at an
+operator.
+
 ## Ternary expressions
 
 Inline ternaries use no space before `?` or `:`:

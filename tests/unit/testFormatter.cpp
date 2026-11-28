@@ -147,6 +147,22 @@ struct A {
   CHECK(tokenTexts(input) == tokenTexts(result.text));
 }
 
+TEST_CASE("structural breaks take priority over operators") {
+  Options options = defaultOptions();
+  options.maxLineLength = 60;
+  const std::string input =
+      "void f() {\n"
+      "  const std::size_t spaces = static_cast<std::size_t>(indent_) * "
+      "indentWidth_;\n"
+      "}\n";
+  const auto result = formatSource(options, input, "structure.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text.find(
+            "static_cast<std::size_t>(\n    indent_\n  ) * indentWidth_;") !=
+        std::string::npos);
+  CHECK(tokenTexts(input) == tokenTexts(result.text));
+}
+
 TEST_CASE("long initializer-list declarations are broken") {
   Options options = defaultOptions();
   const std::string input = R"(bool isSpacedOperator(std::string_view text) {

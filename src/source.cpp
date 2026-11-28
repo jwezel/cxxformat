@@ -10,10 +10,9 @@ namespace cxxfmt {
 namespace {
 bool startsWithBom(std::string_view text) {
   return
-    text.size() >= 3 &&
-    static_cast<unsigned char>(text[0]) == 0xEF &&
-    static_cast<unsigned char>(text[1]) == 0xBB &&
-    static_cast<unsigned char>(text[2]) == 0xBF;
+    text.size() >= 3 && static_cast<unsigned char>(text[0]) == 0xEF && static_cast<unsigned char>(
+      text[1]
+    ) == 0xBB && static_cast<unsigned char>(text[2]) == 0xBF;
 }
 
 LineEnding detectLineEnding(std::string_view text) {

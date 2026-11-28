@@ -68,7 +68,7 @@ def main() -> int:
             failures.append(f"{directory.name}: output mismatch\n{diff}")
             continue
 
-        second = run(binary, ["--no-config", "--stdin"], result.stdout)
+        second = run(binary, [*args, "--stdin"], result.stdout)
         if second.returncode != 0:
             failures.append(
                 f"{directory.name}: second pass exited {second.returncode}\n"
@@ -80,7 +80,7 @@ def main() -> int:
             )
 
         expected_exit = 0 if inputFile.read_text() == expected else 1
-        checked = run(binary, ["--no-config", "--check", str(inputFile)])
+        checked = run(binary, [*args, "--check", str(inputFile)])
         if checked.returncode != expected_exit:
             failures.append(
                 f"{directory.name}: --check exited {checked.returncode}, "
@@ -90,7 +90,7 @@ def main() -> int:
         with tempfile.TemporaryDirectory() as temporary:
             copy = pathlib.Path(temporary) / "input.cpp"
             shutil.copyfile(inputFile, copy)
-            inplace = run(binary, ["--no-config", "-i", str(copy)])
+            inplace = run(binary, [*args, "-i", str(copy)])
             if inplace.returncode != 0:
                 failures.append(
                     f"{directory.name}: in-place exited {inplace.returncode}"
