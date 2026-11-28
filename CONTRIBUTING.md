@@ -1,0 +1,51 @@
+# Contributing
+
+## Build
+
+```sh
+conan profile detect --force
+conan install . --output-folder=build -s build_type=Release \
+  -s compiler.cppstd=23 --build=missing
+meson setup build/meson \
+  --native-file build/build-release/conan/conan_meson_native.ini
+meson compile -C build/meson
+meson test -C build/meson --print-errorlogs
+```
+
+or:
+
+```sh
+make configure
+make build
+make test
+```
+
+## Code style
+
+* Use lower camel case for variables, functions, and members.
+* Use upper camel case (Pascal case) for types and type-like names.
+* Preprocessor constants may use `SCREAMING_SNAKE_CASE`.
+* Keep two-space indentation and an 80-column limit in the project's own code.
+* Format project sources with `clang-format` (see `.clang-format`).
+* Prefer explicit, readable code over clever abstractions.
+
+## Formatting changes
+
+Formatting is opinionated. A change to the formatter should include:
+
+1. A fixture under `tests/fixtures/<name>/` with `input.cpp` and `expected.cpp`.
+2. A unit test when the change affects parsing, configuration, or CLI behavior.
+3. An idempotence check (the fixture runner does this automatically).
+4. A note in `docs/style.md` when the rule is user-visible.
+
+Run the complete suite with:
+
+```sh
+meson test -C build/meson --print-errorlogs
+```
+
+## Pull requests
+
+* Keep changes focused.
+* Update `README.md` and `docs/` when behavior or options change.
+* Do not commit build artifacts.

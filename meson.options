@@ -1,0 +1,2 @@
+option('tests', type: 'boolean', value: true, description: 'Build and run the test suite')
+option('sanitize', type: 'string', value: '', description: 'Sanitizers to enable, e.g. address,undefined')

@@ -1,0 +1,158 @@
+#include <doctest/doctest.h>
+
+#include <string>
+#include <vector>
+
+#include "cxxfmt/formatter.hpp"
+#include "cxxfmt/parser.hpp"
+#include "cxxfmt/token.hpp"
+
+using namespace cxxfmt;
+
+namespace {
+
+std::vector<std::string> tokenTexts(std::string_view source) {
+  Parser parser;
+  REQUIRE(parser.parse(source));
+  const TokenStream tokens = TokenStream::build(parser.root(), source);
+  std::vector<std::string> result;
+  for (const auto & token : tokens.all()) {
+    result.emplace_back(token.text);
+  }
+  return result;
+}
+
+const char * const kSiInput =
+    R"(Display::Display(Keyboard &keyboard, int output, const Vector &position,
+                 const Vector &size, const Vector &expandTo, Screen screen)
+    : keyboard_(keyboard), output_{output}, screen_{screen},
+      cursor_(enter(position)), terminalSize_{terminalSize()},
+      foreground_{RgbWhite}, background_{RgbNone}, attributes_{},
+      position_{screen == Screen::alternate? Vector{0, 0}
+                : position == VectorMin    ? cursor_
+                                            : position},
+      maxSize_{min(expandTo == VectorMax? terminalSize_ : expandTo,
+                   screen == Screen::alternate
+                       ? terminalSize_
+                       : Vector{toDim(terminalSize_.x() - position_.x()),
+                                terminalSize_.y()})},
+      text_(Null, size == VectorMin ? Vector{1, 1} : min(size, maxSize_)) {
+  cursor(false);
+  makeRoom(text_.height());
+  keyboard.displayOffset(position_);
+}
+)";
+
+const char * const kSiExpected = R"(Display::Display(
+  Keyboard & keyboard,
+  int output,
+  const Vector & position,
+  const Vector & size,
+  const Vector & expandTo,
+  Screen screen
+):
+  keyboard_(keyboard),
+  output_{output},
+  screen_{screen},
+  cursor_(enter(position)),
+  terminalSize_{terminalSize()},
+  foreground_{RgbWhite},
+  background_{RgbNone},
+  attributes_{},
+  position_{
+    screen == Screen::alternate?
+      Vector{0, 0}:
+      position == VectorMin?
+        cursor_:
+        position
+  },
+  maxSize_{
+    min(
+      expandTo == VectorMax?
+        terminalSize_:
+        expandTo,
+      screen == Screen::alternate?
+        terminalSize_:
+        Vector{toDim(terminalSize_.x() - position_.x()), terminalSize_.y()}
+    )
+  },
+  text_(Null, size == VectorMin? Vector{1, 1}: min(size, maxSize_))
+{
+  cursor(false);
+  makeRoom(text_.height());
+  keyboard.displayOffset(position_);
+}
+)";
+
+} // namespace
+
+TEST_CASE("structured indentation example") {
+  Options options = defaultOptions();
+  const auto result = formatSource(options, kSiInput, "si.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text == kSiExpected);
+}
+
+TEST_CASE("formatting preserves the token sequence") {
+  Options options = defaultOptions();
+  const auto result = formatSource(options, kSiInput, "si.cpp");
+  REQUIRE(result.ok);
+  CHECK(tokenTexts(kSiInput) == tokenTexts(result.text));
+}
+
+TEST_CASE("formatting is idempotent") {
+  Options options = defaultOptions();
+  const auto first = formatSource(options, kSiInput, "si.cpp");
+  REQUIRE(first.ok);
+  const auto second = formatSource(options, first.text, "si.cpp");
+  REQUIRE(second.ok);
+  CHECK(second.text == first.text);
+}
+
+TEST_CASE("context opener brace style") {
+  Options options = defaultOptions();
+  const std::string input = R"(struct Point { int x; int y; };
+int add(int a, int b) { return a + b; }
+int main() { if (true) { return 1; } else { return 0; } }
+)";
+  const auto result = formatSource(options, input, "basic.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text.find("struct Point {") != std::string::npos);
+  CHECK(result.text.find("int add(int a, int b) {") != std::string::npos);
+  CHECK(result.text.find("if (true) {") != std::string::npos);
+  CHECK(result.text.find("} else {") != std::string::npos);
+}
+
+TEST_CASE("declaration specifiers are preserved") {
+  Options options = defaultOptions();
+  const std::string input = R"(
+template <typename T>
+constexpr int veryLongFunctionName(int firstParameter, int secondParameter, int thirdParameter, int fourthParameter) {
+  if constexpr (sizeof(T) > 1) {
+    return 1;
+  }
+  return 0;
+}
+struct A {
+  virtual constexpr int veryLongMethodName(int firstParameter, int secondParameter, int thirdParameter) const = 0;
+};
+)";
+  const auto result = formatSource(options, input, "specifiers.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text.find("constexpr int veryLongFunctionName") !=
+        std::string::npos);
+  CHECK(result.text.find("if constexpr (") != std::string::npos);
+  CHECK(result.text.find("virtual constexpr int veryLongMethodName") !=
+        std::string::npos);
+  CHECK(tokenTexts(input) == tokenTexts(result.text));
+}
+
+TEST_CASE("syntax errors are reported") {
+  Options options = defaultOptions();
+  const auto result = formatSource(options, "int main( {", "broken.cpp");
+  CHECK(!result.ok);
+  CHECK(result.error.has_value());
+  if (result.error) {
+    CHECK(result.error->path == "broken.cpp");
+  }
+}
