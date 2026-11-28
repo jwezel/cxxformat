@@ -10,8 +10,8 @@ class CxxFormatConan(ConanFile):
     name = "c++format"
     version = "0.1.0"
     license = "MIT"
-    url = "https://github.com/example/cxxformat"
-    homepage = "https://github.com/example/cxxformat"
+    url = "https://github.com/jwezel/cppformat"
+    homepage = "https://github.com/jwezel/cppformat"
     description = "Structured-indentation formatter for C++ source code"
     topics = ("formatter", "cpp", "structured-indentation", "clang-format")
     package_type = "application"

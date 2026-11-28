@@ -38,6 +38,16 @@ git config core.hooksPath .githooks
 The hook refuses the commit when `src` is not formatted. CI runs the same
 check.
 
+## Developer documentation
+
+* [Architecture](docs/architecture.md) - module layout and data flow.
+* [Formatter internals](docs/internals.md) - token model and extension points.
+* [Design decisions](docs/decisions.md) - rationale for formatting choices.
+* [Testing](docs/testing.md) - unit tests and golden fixtures.
+* [Continuous integration](docs/ci.md) - CI matrix, warnings, and known gaps.
+* [Roadmap](docs/roadmap.md) - deferred work and priorities.
+* [Release checklist](docs/release.md) - badges and publishing prerequisites.
+
 ## Code style
 
 * Use lower camel case for variables, functions, and members.
@@ -46,7 +56,10 @@ check.
 * Keep two-space indentation and an 80-column limit in the project's own code.
 * Format `src` with `c++format` via `make format`. Headers and tests use
   `clang-format` (see `.clang-format`) until `c++format` can parse those files
-  reliably.
+  reliably. CI currently checks `src` only.
+* Keep the build warning-free. Conan dependencies use `include_type: 'system'`
+  so third-party headers do not produce project warnings; new dependencies
+  should follow the same pattern.
 * Prefer explicit, readable code over clever abstractions.
 * Avoid `= {}` default arguments in project code; the current tree-sitter-cpp
   grammar rejects them. Use `= ""` or `= Type{}` instead.

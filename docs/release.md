@@ -1,5 +1,8 @@
 # Release and badge checklist
 
+Release tasks and priorities are tracked in [roadmap.md](roadmap.md). Current
+CI coverage is described in [ci.md](ci.md).
+
 ## Why badges are deferred
 
 The README intentionally has no badges yet. Early in the project, badges tend
@@ -15,7 +18,8 @@ link resolves to real project infrastructure.
 2. Confirm the license is final. The current project license is MIT.
 3. Create the first version tag and GitHub release.
 4. Publish the Conan package and verify its Conan Center page.
-5. Replace every `example/cxxformat` placeholder with `jwezel/cppformat`.
+5. Confirm every repository link points to `jwezel/cppformat` (README,
+   `conanfile.py`, and repository metadata).
 
 ## Badge snippets
 

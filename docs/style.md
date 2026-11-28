@@ -1,6 +1,6 @@
 # Structured indentation style
 
-`c++format` implements the rules from [structured-indentation.org](https://structured-indentation.org). This document records the concrete choices used by the formatter.
+`c++format` implements the rules from [structured-indentation.org](https://structured-indentation.org). This document records the concrete choices used by the formatter. Implementation details live in [internals.md](internals.md); rationale and scope live in [decisions.md](decisions.md).
 
 ## Core rule
 
@@ -20,7 +20,8 @@ This applies to:
 * function parameters and arguments,
 * parenthesized expressions,
 * `{}` initializer lists,
-* template argument lists where the parser can identify them safely.
+* template parameter and argument lists where the parser can identify them
+  safely.
 
 ```cpp
 min(
@@ -34,6 +35,8 @@ min(
 ```
 
 Trailing commas and semicolons stay with the closing token: `),`, `};`, `},`.
+
+An empty delimited context stays closed on one line: `foo()`, `[]`, `{}`.
 
 ## Braces
 
@@ -192,7 +195,7 @@ result =
 ## Declarator lists
 
 A declaration with multiple declarators breaks after its type or specifier
-prefix:
+prefix. A declaration with a single declarator does not break after the type.
 
 ```cpp
 int
@@ -232,6 +235,77 @@ auto callback = [
 The same rule applies to template parameters, lambda captures and parameters,
 structured bindings, `static_assert` arguments, attribute arguments, `requires`
 parameters, and `new` placement/constructor arguments.
+
+## Control-flow headers
+
+A classic `for` header that does not fit puts each semicolon-separated section
+on its own line:
+
+```cpp
+for (
+  int firstVeryLongCounter = 0, secondVeryLongCounter = 0;
+  firstVeryLongCounter < 10;
+  ++firstVeryLongCounter
+) {}
+```
+
+An `if` header with an initializer uses the same layout: the initializer and
+condition are written on separate indented lines, with the initializer's
+semicolon kept as a suffix.
+
+```cpp
+if (
+  int firstVeryLongValue = g(), secondVeryLongValue = h();
+  firstVeryLongValue < secondVeryLongValue
+) {}
+```
+
+## Requires expressions
+
+A `requires` expression formats its parameter list like any other delimited
+context. When it breaks, each requirement is written on its own indented line.
+A simple `;` requirement stays attached to the preceding requirement.
+
+```cpp
+template <typename T>
+concept C = requires (
+  T firstVeryLongParameterName
+) {
+  {firstVeryLongParameterName.foo()} -> std::same_as<int>;
+  typename T::type;
+};
+```
+
+## Attributes
+
+When an attribute declaration does not fit, the outer brackets break and each
+attribute is written on its own line. An attribute's arguments use the normal
+comma-list layout.
+
+```cpp
+[[
+  gnu::aligned(16),
+  deprecated("use something else instead of this value"),
+  maybe_unused
+]]
+int value;
+```
+
+## New expressions
+
+`new` placement arguments and constructor or braced initializer arguments are
+formatted as comma lists when they do not fit:
+
+```cpp
+auto pointer = new (
+  buffer,
+  alignment
+) VeryLongTypeName(
+  firstArgument,
+  secondArgument,
+  thirdArgument
+);
+```
 
 ## Ternary expressions
 

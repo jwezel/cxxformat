@@ -24,6 +24,7 @@ docs/release.md when preparing the first stable release.
   * [Configuration](#configuration)
   * [Structured indentation rules](#structured-indentation-rules)
   * [Editor and CI integration](#editor-and-ci-integration)
+* [Documentation](#documentation)
 * [Known issues and limitations](#known-issues-and-limitations)
 * [Getting help](#getting-help)
 * [Contributing](#contributing)
@@ -45,7 +46,7 @@ The formatter preserves all tokens. It does not reorder declarations, rewrite ex
 * A C++23 compiler:
   * GCC 13 or newer
   * Clang 19 or newer
-  * MSVC 2026 / the newest MSVC toolset
+  * MSVC 2026 / the newest MSVC toolset (expected to work; not yet covered by CI)
   * The latest Apple Clang
 * [Conan](https://conan.io) 2.x
 * [Meson](https://mesonbuild.com) 1.2 or newer
@@ -54,11 +55,13 @@ The formatter preserves all tokens. It does not reorder declarations, rewrite ex
 
 C++23 is required because `c++format` uses [Glaze](https://github.com/stephenberry/glaze) for YAML configuration.
 
+CI currently builds and tests on Ubuntu and macOS. Windows/MSVC support is intended but not yet part of the CI matrix; see [docs/ci.md](docs/ci.md).
+
 ### Build from source
 
 ```sh
-git clone https://github.com/example/cxxformat.git
-cd cxxformat
+git clone https://github.com/jwezel/cppformat.git
+cd cppformat
 
 conan profile detect --force
 conan install . --output-folder=build -s build_type=Release \
@@ -272,6 +275,9 @@ Additional conventions:
 * Non-assignment binary operators move to the start of continuation lines; assignment operators stay at the end of the opening line.
 * Multiple declarators break after the declaration type, with commas and the final semicolon kept as suffixes.
 * Template parameters/arguments, lambda captures/parameters, structured bindings, `static_assert` messages, attribute arguments, `requires` parameters, and `new` expression arguments are formatted as comma lists.
+* A long classic `for` header puts each semicolon-separated section on its own line; an `if` header with an initializer splits the initializer and condition the same way.
+* Broken `requires` expressions put each requirement on its own line. Broken attribute declarations put each attribute on its own line.
+* Empty `()`, `[]`, and `{}` contexts stay closed on one line.
 * Comment text is preserved verbatim and is never reflowed; a trailing
   comment may move when its host construct is broken.
 * Preprocessor directives are preserved at column 0. Code inside conditional preprocessing branches is not reformatted.
@@ -299,6 +305,23 @@ For a pre-commit-style hook:
 c++format --check src include
 ```
 
+## Documentation
+
+User documentation:
+
+* [Structured indentation style](docs/style.md)
+* [Configuration](docs/config.md)
+
+Developer documentation:
+
+* [Architecture](docs/architecture.md)
+* [Formatter internals](docs/internals.md)
+* [Design decisions](docs/decisions.md)
+* [Testing](docs/testing.md)
+* [Continuous integration](docs/ci.md)
+* [Roadmap](docs/roadmap.md)
+* [Release checklist](docs/release.md)
+
 ## Known issues and limitations
 
 * Code inside `#if` / `#else` branches and macro bodies is preserved rather than formatted.
@@ -306,6 +329,8 @@ c++format --check src include
 * Macros that expand to syntax can confuse the parser. Such files are left unchanged unless `--force` is used.
 * `tree-sitter-cpp` 0.23.4 rejects `= {}` default arguments. Use a concrete default such as `= ""`, or write `= Type{}`.
 * Template angle brackets and highly ambiguous declarators are handled conservatively; unusual constructs may remain on one long line.
+* Long range-`for` headers are left inline; only classic `for` headers break into sections.
+* `asm` operand lists and comma-operator expressions are not formatted as comma lists; support is deferred.
 * Formatting is token-preserving but is not verified against a compiler AST. Review changes in version control.
 * `--line-ranges`, include sorting, and gitignore integration are not implemented yet.
 * `--line-ending` converts line endings across the whole file, including raw string literals; use `preserve` when that matters.
@@ -313,7 +338,7 @@ c++format --check src include
 
 ## Getting help
 
-Please use the issue tracker at <https://github.com/example/cxxformat/issues> for bug reports and feature requests. Include the input snippet, the command you ran, and the output you expected.
+Please use the issue tracker at <https://github.com/jwezel/cppformat/issues> for bug reports and feature requests. Include the input snippet, the command you ran, and the output you expected.
 
 ## Contributing
 
