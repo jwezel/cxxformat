@@ -26,7 +26,9 @@ std::vector<std::string> splitLines(std::string_view text) {
   return lines;
 }
 
-std::vector<DiffOp> diffLines(
+std::vector<
+  DiffOp
+> diffLines(
   const std::vector<std::string> & before,
   const std::vector<std::string> & after
 ) {
@@ -48,9 +50,9 @@ std::vector<DiffOp> diffLines(
       int x = 0;
       if (
         k == - d || (
-          k != d &&
-          v[static_cast<std::size_t>(k - 1 + offset)] <
-          v[static_cast<std::size_t>(k + 1 + offset)]
+          k != d
+            && v[static_cast<std::size_t>(k - 1 + offset)]
+              < v[static_cast<std::size_t>(k + 1 + offset)]
         )
       ) {
         x = v[static_cast<std::size_t>(k + 1 + offset)];
@@ -59,10 +61,10 @@ std::vector<DiffOp> diffLines(
       }
       int y = x - k;
       while (
-        x < n &&
-        y < m &&
-        before[static_cast<std::size_t>(x)] ==
-        after[static_cast<std::size_t>(y)]
+        x < n
+          && y < m
+          && before[static_cast<std::size_t>(x)]
+            == after[static_cast<std::size_t>(y)]
       ) {
         ++x;
         ++y;
@@ -86,9 +88,9 @@ std::vector<DiffOp> diffLines(
     int previousK = 0;
     if (
       k == - d || (
-        k != d &&
-        previous[static_cast<std::size_t>(k - 1 + offset)] <
-        previous[static_cast<std::size_t>(k + 1 + offset)]
+        k != d
+          && previous[static_cast<std::size_t>(k - 1 + offset)]
+            < previous[static_cast<std::size_t>(k + 1 + offset)]
       )
     ) {
       previousK = k + 1;

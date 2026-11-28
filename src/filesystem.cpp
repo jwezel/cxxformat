@@ -288,7 +288,7 @@ bool collectInputs(
     auto iteratorOptions = std::filesystem::directory_options::skip_permission_denied;
     if (followSymlinks) {
       iteratorOptions |=
-      std::filesystem::directory_options::follow_directory_symlink;
+        std::filesystem::directory_options::follow_directory_symlink;
     }
 
     std::filesystem::recursive_directory_iterator iterator(

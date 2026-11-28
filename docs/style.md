@@ -165,6 +165,74 @@ const std::size_t spaces = static_cast<std::size_t>(
 Only when no suitable structural break exists is the expression split at an
 operator.
 
+Non-assignment binary operators move to the start of continuation lines:
+
+```cpp
+firstLongOperand
+  + secondLongOperand
+  + thirdLongOperand;
+```
+
+```cpp
+outputStream
+  << "There are "
+  << l.size()
+  << " items in "
+  << l
+  << "\n";
+```
+
+Assignment operators remain at the end of the opening line:
+
+```cpp
+result =
+  firstLongOperand + secondLongOperand;
+```
+
+## Declarator lists
+
+A declaration with multiple declarators breaks after its type or specifier
+prefix:
+
+```cpp
+int
+  firstVeryLongName,
+  secondVeryLongName = 0,
+  thirdVeryLongName;
+```
+
+Commas stay at the end of each declarator line. The final semicolon stays on
+the final declarator line. This also applies to field declarations, `typedef`
+definitions, and declarations in `for`/`if` initializers.
+
+## Comma lists
+
+Comma-separated lists are broken one item per line, with commas as suffixes:
+
+```cpp
+std::map<
+  FirstVeryLongTypeName,
+  SecondVeryLongTypeName
+> makeMap();
+```
+
+```cpp
+auto callback = [
+  firstVeryLongName,
+  secondVeryLongName,
+  thirdVeryLongName
+](
+  int first,
+  int second
+) {
+  return first + second;
+};
+```
+
+The same rule applies to template parameters, lambda captures and parameters,
+structured bindings, `static_assert` arguments, attribute arguments, `requires`
+parameters, and `new` placement/constructor arguments.
+
 ## Ternary expressions
 
 Inline ternaries use no space before `?` or `:`:

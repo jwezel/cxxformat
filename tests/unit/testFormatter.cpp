@@ -147,6 +147,51 @@ struct A {
   CHECK(tokenTexts(input) == tokenTexts(result.text));
 }
 
+TEST_CASE("list contexts preserve tokens and stay idempotent") {
+  Options options = defaultOptions();
+  options.maxLineLength = 50;
+  const std::string input =
+      R"(template <typename FirstVeryLongTypeName, typename SecondVeryLongTypeName, typename ThirdVeryLongTypeName>
+class Example;
+
+typedef FirstVeryLongTypeName FirstAlias, SecondAlias, ThirdAlias;
+int firstTopLevelName, secondTopLevelName = 0, thirdTopLevelName;
+std::map<FirstVeryLongTypeName, std::vector<SecondVeryLongTypeName>> makeMap();
+
+void f() {
+  auto [firstVeryLongName, secondVeryLongName, thirdVeryLongName] = makeTuple();
+  auto callback = [firstVeryLongName, secondVeryLongName, thirdVeryLongName](int firstParameter, int secondParameter) {
+    return firstParameter + secondParameter;
+  };
+  static_assert(sizeof(FirstVeryLongTypeName) > sizeof(SecondVeryLongTypeName), "the first type must be larger than the second type");
+  for (int firstCounter = 0, secondCounter = 0; firstCounter < 10; ++firstCounter) {
+  }
+  if (int firstValue = g(), secondValue = h(); firstValue < secondValue) {
+  }
+  auto pointer = new (buffer, alignment) VeryLongTypeName(firstArgument, secondArgument, thirdArgument);
+}
+
+template <typename T>
+concept C = requires(T t) {
+  { t.foo() } -> std::same_as<int>;
+  typename T::type;
+};
+
+[[gnu::aligned(16), deprecated("use something else"), maybe_unused]] int value;
+)";
+  const auto result = formatSource(options, input, "lists.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text.find("template <\n") != std::string::npos);
+  CHECK(result.text.find("auto [\n") != std::string::npos);
+  CHECK(result.text.find("static_assert(\n") != std::string::npos);
+  CHECK(result.text.find("new (\n") != std::string::npos);
+  CHECK(result.text.find("requires (\n") != std::string::npos);
+  CHECK(tokenTexts(input) == tokenTexts(result.text));
+  const auto second = formatSource(options, result.text, "lists.cpp");
+  REQUIRE(second.ok);
+  CHECK(second.text == result.text);
+}
+
 TEST_CASE("structural breaks take priority over operators") {
   Options options = defaultOptions();
   options.maxLineLength = 60;

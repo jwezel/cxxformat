@@ -37,8 +37,8 @@ void Context::report(Diagnostic diagnostic) {
     stream << ": ";
   }
 
-  stream << colorCode << toString(diagnostic.severity) << reset << ": " <<
-    diagnostic.message << '\n';
+  stream << colorCode << toString(diagnostic.severity) << reset << ": "
+    << diagnostic.message << '\n';
 
   if (!diagnostic.detail.empty()) {
     stream << diagnostic.detail;

@@ -166,10 +166,7 @@ std::size_t lineFromOffset(std::string_view text, std::size_t offset) noexcept {
   return line;
 }
 
-std::size_t columnFromOffset(
-  std::string_view text,
-  std::size_t offset
-) noexcept {
+std::size_t columnFromOffset(std::string_view text, std::size_t offset) noexcept {
   offset = std::min(offset, text.size());
   std::size_t column = 1;
   for (std::size_t i = 0; i < offset; ++i) {

@@ -99,15 +99,15 @@ bool dumpDebug(const SourceFile & source, const Context & ctx) {
     const auto error = parser.firstError();
     if (error) {
       std::ostream & err = ctx.err != nullptr? *ctx.err: std::cerr;
-      err <<
-      source.displayName <<
-      ':' <<
-      error->line <<
-      ':' <<
-      error->column <<
-      ": error: syntax error near '" <<
-      error->nodeType <<
-      "'\n";
+      err
+        << source.displayName
+        << ':'
+        << error->line
+        << ':'
+        << error->column
+        << ": error: syntax error near '"
+        << error->nodeType
+        << "'\n";
     }
     return false;
   }
@@ -120,8 +120,8 @@ bool dumpDebug(const SourceFile & source, const Context & ctx) {
 
   const TokenStream tokens = TokenStream::build(parser.root(), source.text);
   for (const auto & token : tokens.all()) {
-    out << token.line << ':' << token.column << ' ' << tokenKindName(token.kind) <<
-      ' ' << escapeToken(token.text) << '\n';
+    out << token.line << ':' << token.column << ' ' << tokenKindName(token.kind)
+      << ' ' << escapeToken(token.text) << '\n';
   }
   return true;
 }
@@ -242,10 +242,10 @@ int run(Context & ctx) {
     return ctx.exitCode;
   }
 
-  const bool writesToStdout = !ctx.cli.inPlace &&
-  !ctx.cli.check &&
-  !ctx.cli.diff &&
-  !ctx.cli.output;
+  const bool writesToStdout = !ctx.cli.inPlace
+    && !ctx.cli.check
+    && !ctx.cli.diff
+    && !ctx.cli.output;
   if (writesToStdout && sources.size() > 1) {
     ctx.report(
       Diagnostic{

@@ -341,22 +341,22 @@ bool parseCli(int argc, char ** argv, Context & ctx) {
 
 int printHelp(Context & ctx) {
   std::ostream & out = ctx.out != nullptr? *ctx.out: std::cout;
-  out <<
-  "Usage: " <<
-  programName <<
-  " [options] [path...]\n" <<
-  "       " <<
-  programName <<
-  " --stdin [--stdin-filename NAME]\n" <<
-  "       " <<
-  programName <<
-  " --code TEXT\n" <<
-  "       " <<
-  programName <<
-  " --dump-config\n\n" <<
-  "Run '" <<
-  programName <<
-  " --help' for the complete option list.\n";
+  out
+    << "Usage: "
+    << programName
+    << " [options] [path...]\n"
+    << "       "
+    << programName
+    << " --stdin [--stdin-filename NAME]\n"
+    << "       "
+    << programName
+    << " --code TEXT\n"
+    << "       "
+    << programName
+    << " --dump-config\n\n"
+    << "Run '"
+    << programName
+    << " --help' for the complete option list.\n";
   return 0;
 }
 

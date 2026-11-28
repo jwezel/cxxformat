@@ -268,7 +268,10 @@ Additional conventions:
 * A blank line precedes a label when it follows content; consecutive empty labels stay adjacent.
 * A block attached to a label keeps its brace on the label line.
 * A declaration with a long initializer list breaks after `=` and puts elements one per line.
-* Structural breaks inside calls, casts, parenthesized expressions, and initializer lists take priority over breaking at binary operators.
+* Structural breaks inside calls, casts, parenthesized expressions, initializer lists, template lists, and other comma lists take priority over operator breaks.
+* Non-assignment binary operators move to the start of continuation lines; assignment operators stay at the end of the opening line.
+* Multiple declarators break after the declaration type, with commas and the final semicolon kept as suffixes.
+* Template parameters/arguments, lambda captures/parameters, structured bindings, `static_assert` messages, attribute arguments, `requires` parameters, and `new` expression arguments are formatted as comma lists.
 * Comment text is preserved verbatim and is never reflowed; a trailing
   comment may move when its host construct is broken.
 * Preprocessor directives are preserved at column 0. Code inside conditional preprocessing branches is not reformatted.
