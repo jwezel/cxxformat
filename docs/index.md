@@ -56,7 +56,12 @@ reorder declarations, rewrite expressions, or change string literals.
 * [Architecture](https://github.com/jwezel/cxxformat/blob/main/docs/architecture.md)
 * [Roadmap](https://github.com/jwezel/cxxformat/blob/main/docs/roadmap.md)
 
-## Get the code
+## Install
 
-See the [releases](https://github.com/jwezel/cxxformat/releases) page or the
+```sh
+brew install jwezel/cxxformat/cxxformat
+```
+
+Release archives for Linux and macOS are on the
+[releases](https://github.com/jwezel/cxxformat/releases) page. See the
 [README](https://github.com/jwezel/cxxformat#readme) for build instructions.
