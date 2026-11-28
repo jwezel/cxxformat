@@ -1,10 +1,21 @@
+// clipp 1.2.3 uses std::result_of, which was removed from C++20. libc++
+// still provides it behind this compatibility macro, but only if the macro
+// is set before any standard library header is included.
+#if defined(__APPLE__)
+#ifndef _LIBCPP_ENABLE_CXX20_REMOVED_TYPE_TRAITS
+#define _LIBCPP_ENABLE_CXX20_REMOVED_TYPE_TRAITS
+#endif
+#endif
+
 #include "cxxfmt/cli.hpp"
 
 #include <algorithm>
 #include <cstdlib>
+#include <functional>
 #include <iostream>
 #include <set>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 #include "clipp.h"
