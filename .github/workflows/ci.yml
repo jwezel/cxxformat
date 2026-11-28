@@ -44,6 +44,9 @@ jobs:
       - name: Build
         run: meson compile -C build/meson
 
+      - name: Check source formatting
+        run: build/meson/src/c++format --check src
+
       - name: Test
         run: meson test -C build/meson --print-errorlogs
 
