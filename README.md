@@ -92,7 +92,8 @@ brew install jwezel/cxxformat/cxxformat
 ```
 
 The tap provides prebuilt binaries for macOS arm64, macOS x86_64, Linux
-x86_64, and Linux arm64.
+x86_64, and Linux arm64. If Homebrew asks you to trust the tap, run
+`brew trust jwezel/cxxformat` first.
 
 ### Install with Conan
 
