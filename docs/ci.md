@@ -115,6 +115,7 @@ The `Makefile` wraps the same sequence with `make configure`, `make build`,
 * No Windows/MSVC job. Windows support is intended but unverified in CI.
 * Compiler versions are not pinned in a matrix.
 * Headers and tests are not format-checked.
-* No release or package-publishing job.
+* No Conan package-publishing job. GitHub release archives are built by
+  `.github/workflows/release.yml`.
 * Badges remain disabled until the first stable release; see
   [release.md](release.md).
