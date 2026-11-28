@@ -1,4 +1,4 @@
-project('c++format', 'cpp',
+project('cxxformat', 'cpp',
   version: '0.1.0',
   license: 'MIT',
   meson_version: '>=1.2.0',

@@ -1,13 +1,13 @@
 # Architecture
 
-`c++format` is a token-preserving formatter for C++ source. This document
+`cxxformat` is a token-preserving formatter for C++ source. This document
 describes how the program is organized and how a source file moves through it.
 It is aimed at contributors. User-facing formatting rules live in
 [style.md](style.md); configuration lives in [config.md](config.md).
 
 ## Design constraints
 
-* `c++format` is a formatter, not a compiler, type checker, or refactoring
+* `cxxformat` is a formatter, not a compiler, type checker, or refactoring
   tool. It never builds a compiler AST or validates semantics.
 * Parsing uses `tree-sitter-cpp`. Tree-sitter can recover from some invalid
   input, so the formatter checks for parse errors and refuses to write unless

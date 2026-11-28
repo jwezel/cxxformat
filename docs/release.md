@@ -1,7 +1,8 @@
 # Release and badge checklist
 
 Release tasks and priorities are tracked in [roadmap.md](roadmap.md). Current
-CI coverage is described in [ci.md](ci.md).
+CI coverage is described in [ci.md](ci.md). The v0.1.0 draft is in
+[releases/v0.1.0.md](releases/v0.1.0.md).
 
 ## Why badges are deferred
 
@@ -18,7 +19,7 @@ link resolves to real project infrastructure.
 2. Confirm the license is final. The current project license is MIT.
 3. Create the first version tag and GitHub release.
 4. Publish the Conan package and verify its Conan Center page.
-5. Confirm every repository link points to `jwezel/cppformat` (README,
+5. Confirm every repository link points to `jwezel/cxxformat` (README,
    `conanfile.py`, and repository metadata).
 
 ## Badge snippets
@@ -27,10 +28,10 @@ Add these below the introductory paragraph, after the project-status note has
 been removed.
 
 ```markdown
-[![CI](https://github.com/jwezel/cppformat/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jwezel/cppformat/actions/workflows/ci.yml)
+[![CI](https://github.com/jwezel/cxxformat/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jwezel/cxxformat/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgray.svg?style=flat-square)](https://opensource.org/licenses/MIT)
-[![Latest release](https://img.shields.io/github/v/release/jwezel/cppformat.svg?style=flat-square&color=b44e88&label=Latest%20release)](https://github.com/jwezel/cppformat/releases)
-[![Conan Center](https://img.shields.io/conan/v/c%2B%2Bformat?style=flat-square)](https://conan.io/center/)
+[![Latest release](https://img.shields.io/github/v/release/jwezel/cxxformat.svg?style=flat-square&color=b44e88&label=Latest%20release)](https://github.com/jwezel/cxxformat/releases)
+[![Conan Center](https://img.shields.io/conan/v/cxxformat?style=flat-square)](https://conan.io/center/)
 ```
 
 Notes:

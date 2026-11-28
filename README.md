@@ -1,6 +1,8 @@
-# c++format
+# cxxformat
 
-A structured-indentation formatter for C++ source code, with a clang-format-like CLI and YAML configuration.
+A structured-indentation formatter for C++ source code. The command is `c++format`.
+
+The formatter has a clang-format-like CLI and YAML configuration.
 
 > **Project status:** early development. README badges are intentionally
 > deferred until the first stable release. See [docs/release.md](docs/release.md)
@@ -33,7 +35,7 @@ docs/release.md when preparing the first stable release.
 
 ## Introduction
 
-`c++format` is a formatter, not a compiler or refactoring tool. It rewrites whitespace so that the structure of C++ code becomes visible: every context that does not fit on a line opens with its opening token last on the line, indents its contents, and closes with a dedented closing token. The rules come from [Structured Indentation](https://structured-indentation.org).
+`cxxformat` is a formatter, not a compiler or refactoring tool. The command is `c++format`. It rewrites whitespace so that the structure of C++ code becomes visible: every context that does not fit on a line opens with its opening token last on the line, indents its contents, and closes with a dedented closing token. The rules come from [Structured Indentation](https://structured-indentation.org).
 
 Runtime state lives in a single `Context` struct created in `main` and passed through command-line parsing, configuration, file discovery, formatting, and output.
 
@@ -53,15 +55,15 @@ The formatter preserves all tokens. It does not reorder declarations, rewrite ex
 * Ninja and `pkg-config`
 * Python 3 (Meson dependency)
 
-C++23 is required because `c++format` uses [Glaze](https://github.com/stephenberry/glaze) for YAML configuration.
+C++23 is required because `cxxformat` uses [Glaze](https://github.com/stephenberry/glaze) for YAML configuration.
 
 CI currently builds and tests on Ubuntu and macOS. Windows/MSVC support is intended but not yet part of the CI matrix; see [docs/ci.md](docs/ci.md).
 
 ### Build from source
 
 ```sh
-git clone https://github.com/jwezel/cppformat.git
-cd cppformat
+git clone https://github.com/jwezel/cxxformat.git
+cd cxxformat
 
 conan profile detect --force
 conan install . --output-folder=build -s build_type=Release \
@@ -338,7 +340,7 @@ Developer documentation:
 
 ## Getting help
 
-Please use the issue tracker at <https://github.com/jwezel/cppformat/issues> for bug reports and feature requests. Include the input snippet, the command you ran, and the output you expected.
+Please use the issue tracker at <https://github.com/jwezel/cxxformat/issues> for bug reports and feature requests. Include the input snippet, the command you ran, and the output you expected.
 
 ## Contributing
 
@@ -352,7 +354,7 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for build ins
 
 ## License
 
-`c++format` is distributed under the MIT License. See [LICENSE](LICENSE).
+`cxxformat` is distributed under the MIT License. See [LICENSE](LICENSE).
 
 ## Acknowledgments
 

@@ -10,6 +10,6 @@ class CxxFormatTestPackage(ConanFile):
 
     def test(self):
         binary = os.path.join(
-            self.dependencies["c++format"].package_folder, "bin", "c++format"
+            self.dependencies["cxxformat"].package_folder, "bin", "c++format"
         )
         self.run(f'"{binary}" --version')

@@ -1,6 +1,6 @@
 # Testing
 
-`c++format` has two test suites: doctest unit tests and golden-file fixture
+The project has two test suites: doctest unit tests and golden-file fixture
 tests.
 
 ## Running tests

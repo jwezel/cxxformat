@@ -16,3 +16,5 @@ conanrun*.ps1
 deactivate_conan*.sh
 deactivate_conan*.ps1
 .default.sublime-workspace
+
+__NEXT__.md

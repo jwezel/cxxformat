@@ -22,6 +22,7 @@ Priorities are relative and may change:
 * [x] (P0) Warning-free build with system includes for dependencies.
 * [x] (P0) Source formatting gate (`make format`, pre-commit hook, CI).
 * [x] (P0) Developer topic documentation.
+* [x] (P0) Rename the project to `cxxformat` and update repository metadata.
 * [x] (P0) Repository links and platform-status documentation.
 
 ## Deferred by design
@@ -56,4 +57,5 @@ comma-list contract in [decisions.md](decisions.md).
 * [ ] (P1) Publish the Conan package and verify its Conan Center page.
 * [ ] (P2) Enable README badges.
 
-See [release.md](release.md) for the badge prerequisites and snippets.
+See [release.md](release.md) for the badge prerequisites and snippets. The
+v0.1.0 release-note draft lives in [releases/v0.1.0.md](releases/v0.1.0.md).

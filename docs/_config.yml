@@ -1,0 +1,4 @@
+title: cxxformat
+description: A structured-indentation formatter for C++ source code.
+theme: jekyll-theme-minimal
+show_downloads: false
