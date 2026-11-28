@@ -62,6 +62,25 @@ git config core.hooksPath .githooks
 
 Headers and tests use `clang-format` but are not checked in CI yet.
 
+## Releases
+
+Pushing a tag matching `v*` runs `.github/workflows/release.yml`. The workflow
+builds and uploads:
+
+* `cxxformat-<version>-linux-x86_64.tar.gz`
+* `cxxformat-<version>-linux-arm64.tar.gz`
+* `cxxformat-<version>-macos-arm64.tar.gz`
+* `cxxformat-<version>-macos-x86_64.tar.gz`
+
+Each archive contains the `c++format` binary, `LICENSE`, and `README.md`.
+The workflow also uploads a `.sha256` file for each archive.
+
+The workflow can be started manually with a tag input:
+
+```sh
+gh workflow run release.yml -f tag=v0.1.0
+```
+
 ## Warning policy
 
 The build is expected to be warning-free. Conan dependencies are declared with

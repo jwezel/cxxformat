@@ -85,6 +85,15 @@ make build
 make test
 ```
 
+### Install with Homebrew
+
+```sh
+brew install jwezel/cxxformat/cxxformat
+```
+
+The tap provides prebuilt binaries for macOS arm64, macOS x86_64, Linux
+x86_64, and Linux arm64.
+
 ### Install with Conan
 
 ```sh
