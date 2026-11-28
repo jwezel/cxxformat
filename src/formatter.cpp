@@ -39,7 +39,45 @@ bool isControlKeyword(std::string_view text) {
 }
 
 bool isSpacedOperator(std::string_view text) {
-  static const std::unordered_set<std::string_view> operators = {"+", "-", "*", "/", "%", "=", "==", "!=", "<", ">", "<=", ">=", "&&", "||", "&", "|", "^", "<<", ">>", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>=", "<=>", "and", "or", "not", "bitand", "bitor", "xor", "compl",};
+  static const std::unordered_set<std::string_view> operators = {
+    "+",
+    "-",
+    "*",
+    "/",
+    "%",
+    "=",
+    "==",
+    "!=",
+    "<",
+    ">",
+    "<=",
+    ">=",
+    "&&",
+    "||",
+    "&",
+    "|",
+    "^",
+    "<<",
+    ">>",
+    "+=",
+    "-=",
+    "*=",
+    "/=",
+    "%=",
+    "&=",
+    "|=",
+    "^=",
+    "<<=",
+    ">>=",
+    "<=>",
+    "and",
+    "or",
+    "not",
+    "bitand",
+    "bitor",
+    "xor",
+    "compl",
+  };
   return operators.contains(text);
 }
 
@@ -67,7 +105,8 @@ class Writer {
       return;
     }
     if (lineStart_) {
-      const std::size_t spaces = static_cast<std::size_t>(indent_) * indentWidth_;
+      const std::size_t spaces = static_cast<std::size_t>(indent_) *
+      indentWidth_;
       buffer_.append(spaces, ' ');
       column_ = spaces;
       lineStart_ = false;
@@ -89,7 +128,8 @@ class Writer {
 
   void startLine() {
     if (lineStart_) {
-      const std::size_t spaces = static_cast<std::size_t>(indent_) * indentWidth_;
+      const std::size_t spaces = static_cast<std::size_t>(indent_) *
+      indentWidth_;
       buffer_.append(spaces, ' ');
       column_ = spaces;
       lineStart_ = false;
@@ -665,9 +705,13 @@ class Formatter {
 
     for (std::size_t i = 0; i < units.size(); ++i) {
       const auto & unit = units[i];
-      const DeclKind kind = !isNull(unit.node)? declKind(unit.node): DeclKind::Comment;
+      const DeclKind kind = !isNull(unit.node)?
+        declKind(unit.node):
+        DeclKind::Comment;
       const bool isLabel = kind == DeclKind::Label;
-      const std::uint32_t unitStart = !unit.leading.empty()? ts_node_start_byte(unit.leading.front()):(!isNull(unit.node)? ts_node_start_byte(unit.node): previousEnd);
+      const std::uint32_t unitStart = !unit.leading.empty()?
+        ts_node_start_byte(unit.leading.front()):
+        (!isNull(unit.node)? ts_node_start_byte(unit.node): previousEnd);
 
       if (i > 0) {
         std::size_t desired = 0;
@@ -798,8 +842,10 @@ class Formatter {
     if (previous == DeclKind::Include || current == DeclKind::Include) {
       return 1;
     }
-    const bool previousRecord = previous == DeclKind::Class || previous == DeclKind::Struct;
-    const bool currentRecord = current == DeclKind::Class || current == DeclKind::Struct;
+    const bool previousRecord = previous == DeclKind::Class ||
+    previous == DeclKind::Struct;
+    const bool currentRecord = current == DeclKind::Class ||
+    current == DeclKind::Struct;
     if (previousRecord && currentRecord) {
       return options_.groupSeparation + options_.structSeparation;
     }
@@ -892,7 +938,10 @@ class Formatter {
     }
     if (type == "type_definition") {
       auto makePrefix = [&](TSNode specifier) {
-        std::string prefix = renderRange(ts_node_start_byte(node), ts_node_start_byte(specifier));
+        std::string prefix = renderRange(
+          ts_node_start_byte(node),
+          ts_node_start_byte(specifier)
+        );
         if (!prefix.empty() && prefix.back() != ' ') {
           prefix.push_back(' ');
         }
@@ -1141,7 +1190,10 @@ class Formatter {
 
   void formatDeclaration(TSNode node, int indent) {
     auto makePrefix = [&](TSNode specifier) {
-      std::string prefix = renderRange(ts_node_start_byte(node), ts_node_start_byte(specifier));
+      std::string prefix = renderRange(
+        ts_node_start_byte(node),
+        ts_node_start_byte(specifier)
+      );
       if (!prefix.empty() && prefix.back() != ' ') {
         prefix.push_back(' ');
       }
@@ -1174,24 +1226,38 @@ class Formatter {
 
     if (const auto init = descendantOfType(node, "init_declarator")) {
       const auto value = field(*init, "value", 5);
-      if (!isNull(value) && descendantOfType(value, "lambda_expression")) {
-        const auto typeNode = field(node, "type", 4);
+      if (!isNull(value)) {
         const auto declaratorNode = field(*init, "declarator", 10);
-        const std::string typeText = renderInline(typeNode);
-        if (!typeText.empty()) {
-          out_.write(typeText);
+        std::string prefix = renderRange(
+          ts_node_start_byte(node),
+          ts_node_start_byte(*init)
+        );
+        if (!prefix.empty()) {
+          out_.write(prefix);
           out_.space();
         }
         out_.write(renderInline(declaratorNode));
         out_.write(" = ");
         formatExpression(value, indent);
-        out_.write(";");
+        const std::string suffix = renderRange(
+          ts_node_end_byte(*init),
+          ts_node_end_byte(node)
+        );
+        if (!suffix.empty()) {
+          if (suffix.front() != ';') {
+            out_.space();
+          }
+          out_.write(suffix);
+        }
         return;
       }
     }
 
     if (const auto declarator = descendantOfType(node, "function_declarator")) {
-      std::string prefix = renderRange(ts_node_start_byte(node), ts_node_start_byte(*declarator));
+      std::string prefix = renderRange(
+        ts_node_start_byte(node),
+        ts_node_start_byte(*declarator)
+      );
       if (prefix.empty()) {
         prefix = renderInline(field(node, "type", 4));
       }
@@ -1200,7 +1266,10 @@ class Formatter {
         out_.space();
       }
       formatFunctionDeclarator(*declarator, indent);
-      const std::string suffix = renderRange(ts_node_end_byte(*declarator), ts_node_end_byte(node));
+      const std::string suffix = renderRange(
+        ts_node_end_byte(*declarator),
+        ts_node_end_byte(node)
+      );
       if (!suffix.empty()) {
         if (suffix.front() != ';') {
           out_.space();
@@ -1214,7 +1283,10 @@ class Formatter {
   }
 
   void writeDeclarationSuffix(TSNode declaration, TSNode specifier) {
-    const std::string suffix = renderRange(ts_node_end_byte(specifier), ts_node_end_byte(declaration));
+    const std::string suffix = renderRange(
+      ts_node_end_byte(specifier),
+      ts_node_end_byte(declaration)
+    );
     if (suffix.empty()) {
       out_.write(";");
       return;
@@ -1277,7 +1349,8 @@ class Formatter {
     }
     const bool emptyBody = statements.empty();
 
-    const bool declaratorFits = !declaratorText.empty() && fits(prefix + declaratorText, 2);
+    const bool declaratorFits = !declaratorText.empty() &&
+    fits(prefix + declaratorText, 2);
 
     bool braceWritten = false;
     if (declaratorFits) {
@@ -1354,7 +1427,10 @@ class Formatter {
       return;
     }
 
-    const std::string prefix = renderRange(ts_node_start_byte(declarator), ts_node_start_byte(*parameters));
+    const std::string prefix = renderRange(
+      ts_node_start_byte(declarator),
+      ts_node_start_byte(*parameters)
+    );
     out_.write(prefix);
     out_.write("(");
     out_.newline();
@@ -1383,7 +1459,10 @@ class Formatter {
     out_.setIndent(indent);
     out_.write(")");
 
-    const std::string suffix = renderRange(ts_node_end_byte(*parameters), ts_node_end_byte(declarator));
+    const std::string suffix = renderRange(
+      ts_node_end_byte(*parameters),
+      ts_node_end_byte(declarator)
+    );
     if (!suffix.empty()) {
       out_.space();
       out_.write(suffix);
@@ -1475,7 +1554,10 @@ class Formatter {
     const auto alternative = field(node, "alternative", 11);
 
     if (isNull(conditionClause)) {
-      const std::string header = renderRange(ts_node_start_byte(node), ts_node_start_byte(consequence));
+      const std::string header = renderRange(
+        ts_node_start_byte(node),
+        ts_node_start_byte(consequence)
+      );
       out_.write(header);
       formatBodyNode(consequence, indent, true);
       if (!isNull(alternative)) {
@@ -1630,7 +1712,10 @@ class Formatter {
       if (!isNull(catchBody)) {
         headerEnd = ts_node_start_byte(catchBody);
       }
-      const std::string header = renderRange(ts_node_start_byte(child), headerEnd);
+      const std::string header = renderRange(
+        ts_node_start_byte(child),
+        headerEnd
+      );
       out_.space();
       if (!header.empty()) {
         out_.write(header);
@@ -1659,7 +1744,12 @@ class Formatter {
       }
     }
 
-    const std::string header = renderRange(ts_node_start_byte(node), statements.empty()? ts_node_end_byte(node): ts_node_start_byte(statements.front()));
+    const std::string header = renderRange(
+      ts_node_start_byte(node),
+      statements.empty()?
+        ts_node_end_byte(node):
+        ts_node_start_byte(statements.front())
+    );
     if (!header.empty()) {
       out_.write(header);
     } else {
@@ -1726,7 +1816,12 @@ class Formatter {
         statements.push_back(child);
       }
     }
-    const std::string header = renderRange(ts_node_start_byte(node), statements.empty()? ts_node_end_byte(node): ts_node_start_byte(statements.front()));
+    const std::string header = renderRange(
+      ts_node_start_byte(node),
+      statements.empty()?
+        ts_node_end_byte(node):
+        ts_node_start_byte(statements.front())
+    );
     out_.write(header);
 
     if (statements.empty()) {
@@ -1821,7 +1916,9 @@ class Formatter {
     }
     const std::string header = renderRange(ts_node_start_byte(node), braceBegin);
     out_.write(header);
-    const auto declarations = !isNull(body)? namedChildren(body): std::vector<TSNode>{};
+    const auto declarations = !isNull(body)?
+      namedChildren(body):
+      std::vector<TSNode>{};
     if (declarations.empty()) {
       out_.space();
       out_.write("{}");
@@ -1984,7 +2081,10 @@ class Formatter {
     if (trailingComma && !inlineBody.empty()) {
       inlineBody.push_back(',');
     }
-    const std::string candidate = header + " {" +(inlineBody.empty()? "": " " + inlineBody + " ") + "}";
+    const std::string candidate = header +
+    " {" +
+    (inlineBody.empty()? "": " " + inlineBody + " ") +
+    "}";
     if (inlineable && !enumerators.empty() && fits(candidate)) {
       out_.write(candidate);
       return;
@@ -2027,7 +2127,10 @@ class Formatter {
         declaration = child;
       }
     }
-    const std::string header = renderRange(ts_node_start_byte(node), ts_node_start_byte(declaration));
+    const std::string header = renderRange(
+      ts_node_start_byte(node),
+      ts_node_start_byte(declaration)
+    );
     out_.setIndent(indent);
     if (!header.empty()) {
       out_.write(header);
@@ -2242,7 +2345,9 @@ class Formatter {
     bool first = true;
     while (start <= text.size()) {
       const std::size_t end = text.find('\n', start);
-      const std::string_view line = end == std::string_view::npos? text.substr(start): text.substr(start, end - start);
+      const std::string_view line = end == std::string_view::npos?
+        text.substr(start):
+        text.substr(start, end - start);
       if (!first) {
         out_.newline();
         out_.setIndent(indent);
@@ -2269,7 +2374,9 @@ class Formatter {
     std::size_t start = 0;
     while (start < text.size()) {
       const std::size_t end = text.find('\n', start);
-      const std::string_view line = end == std::string_view::npos? text.substr(start): text.substr(start, end - start);
+      const std::string_view line = end == std::string_view::npos?
+        text.substr(start):
+        text.substr(start, end - start);
       out_.setIndent(0);
       out_.write(line);
       out_.newline();

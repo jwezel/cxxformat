@@ -181,6 +181,19 @@ Widget::Widget(int width, int height): width_(width), height_(height) {}
 
 Otherwise the signature breaks, the colon stays attached to the closing `)`, and members are written one per line.
 
+## Initializers
+
+A declaration whose initializer does not fit breaks after `=` and formats the
+initializer as a normal delimited context:
+
+```cpp
+static const std::unordered_set<std::string_view> operators = {
+  "+",
+  "-",
+  "*",
+};
+```
+
 ## Spacing
 
 * `Type & name`, `Type * name`, `Type && name` for declarators.

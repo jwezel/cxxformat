@@ -147,6 +147,20 @@ struct A {
   CHECK(tokenTexts(input) == tokenTexts(result.text));
 }
 
+TEST_CASE("long initializer-list declarations are broken") {
+  Options options = defaultOptions();
+  const std::string input = R"(bool isSpacedOperator(std::string_view text) {
+  static const std::unordered_set<std::string_view> operators = {"+", "-", "*", "/", "%", "=", "==", "!=", "<", ">", "<=", ">=", "&&", "||", "&", "|", "^", "<<", ">>", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>=", "<=>", "and", "or", "not", "bitand", "bitor", "xor", "compl",};
+  return operators.contains(text);
+}
+)";
+  const auto result = formatSource(options, input, "initializer.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text.find("operators = {\n    \"+\",") != std::string::npos);
+  CHECK(result.text.find("\"compl\",\n  };") != std::string::npos);
+  CHECK(tokenTexts(input) == tokenTexts(result.text));
+}
+
 TEST_CASE("namespace contents are not indented") {
   Options options = defaultOptions();
   const std::string input = R"(namespace a {

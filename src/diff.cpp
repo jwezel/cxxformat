@@ -255,7 +255,15 @@ std::string unifiedDiff(
       bStart = bLine > 0? bLine - 1: 0;
     }
 
-    const std::string header = "@@ -" + std::to_string(aStart) + "," + std::to_string(aCount) + " +" + std::to_string(bStart) + "," + std::to_string(bCount) + " @@";
+    const std::string header = "@@ -" +
+    std::to_string(aStart) +
+    "," +
+    std::to_string(aCount) +
+    " +" +
+    std::to_string(bStart) +
+    "," +
+    std::to_string(bCount) +
+    " @@";
     out += coloredLine("", header, "\033[36m", color);
 
     for (std::size_t i = hunk.begin; i < hunk.end; ++i) {

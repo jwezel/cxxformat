@@ -267,6 +267,7 @@ Additional conventions:
 * Label-like constructs — `case`, `default`, goto labels, and access specifiers — share the indentation of their following content.
 * A blank line precedes a label when it follows content; consecutive empty labels stay adjacent.
 * A block attached to a label keeps its brace on the label line.
+* A declaration with a long initializer list breaks after `=` and puts elements one per line.
 * Comment text is preserved verbatim and is never reflowed; a trailing
   comment may move when its host construct is broken.
 * Preprocessor directives are preserved at column 0. Code inside conditional preprocessing branches is not reformatted.

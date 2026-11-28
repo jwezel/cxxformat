@@ -408,7 +408,10 @@ void dumpConfig(const Options & options, std::ostream & out) {
   files.include = options.include;
   files.exclude = options.exclude;
 
-  detail::ConfigFile config{.format = std::move(format), .files = std::move(files),};
+  detail::ConfigFile config = {
+    .format = std::move(format),
+    .files = std::move(files),
+  };
 
   std::string yaml;
   const auto error = glz::write_yaml(config, yaml);

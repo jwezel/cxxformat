@@ -212,7 +212,20 @@ bool matchesAny(
 }
 
 bool isCxxSourcePath(const std::filesystem::path & path) {
-  static const std::set<std::string> extensions = {".h", ".hh", ".hpp", ".hxx", ".c", ".cc", ".cpp", ".cxx", ".ipp", ".tpp", ".ixx", ".cppm",};
+  static const std::set<std::string> extensions = {
+    ".h",
+    ".hh",
+    ".hpp",
+    ".hxx",
+    ".c",
+    ".cc",
+    ".cpp",
+    ".cxx",
+    ".ipp",
+    ".tpp",
+    ".ixx",
+    ".cppm",
+  };
   return extensions.contains(path.extension().string());
 }
 

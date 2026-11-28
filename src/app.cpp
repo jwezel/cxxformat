@@ -249,7 +249,10 @@ int run(Context & ctx) {
     return ctx.exitCode;
   }
 
-  const bool writesToStdout = !ctx.cli.inPlace && !ctx.cli.check && !ctx.cli.diff && !ctx.cli.output;
+  const bool writesToStdout = !ctx.cli.inPlace &&
+  !ctx.cli.check &&
+  !ctx.cli.diff &&
+  !ctx.cli.output;
   if (writesToStdout && sources.size() > 1) {
     ctx.report(
       Diagnostic{
@@ -296,7 +299,10 @@ int run(Context & ctx) {
     jobCount = std::max(1u, std::thread::hardware_concurrency());
   }
   jobCount = std::min<unsigned>(jobCount, static_cast<unsigned>(sources.size()));
-  const bool canParallel = jobCount > 1 && sources.size() > 1 &&(ctx.cli.inPlace || ctx.cli.check || ctx.cli.diff) && !ctx.cli.output;
+  const bool canParallel = jobCount > 1 &&
+  sources.size() > 1 &&
+  (ctx.cli.inPlace || ctx.cli.check || ctx.cli.diff) &&
+  !ctx.cli.output;
 
   std::vector<Processed> processed(sources.size());
   if (canParallel) {
