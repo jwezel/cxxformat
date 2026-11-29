@@ -364,7 +364,8 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for build ins
 
 ## License
 
-`cxxformat` is distributed under the MIT License. See [LICENSE](LICENSE).
+`cxxformat` is distributed under the GNU General Public License, version 2
+only. See [LICENSE](LICENSE).
 
 ## Acknowledgments
 

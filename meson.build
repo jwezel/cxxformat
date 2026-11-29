@@ -1,6 +1,6 @@
 project('cxxformat', 'cpp',
   version: '0.1.0',
-  license: 'MIT',
+  license: 'GPL-2.0-only',
   meson_version: '>=1.2.0',
   default_options: [
     'cpp_std=c++23',

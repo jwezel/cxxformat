@@ -16,7 +16,7 @@ link resolves to real project infrastructure.
 ## Before enabling badges
 
 1. Confirm CI is green on `main` for every supported platform.
-2. Confirm the license is final. The current project license is MIT.
+2. Confirm the license is final. The current project license is GPL-2.0-only.
 3. Create the first version tag and GitHub release.
 4. Publish the Conan package and verify its Conan Center page.
 5. Confirm every repository link points to `jwezel/cxxformat` (README,
@@ -31,7 +31,7 @@ been removed.
 
 ```markdown
 [![CI](https://github.com/jwezel/cxxformat/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jwezel/cxxformat/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-lightgray.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+[![License: GPL-2.0-only](https://img.shields.io/badge/License-GPL--2.0--only-blue.svg?style=flat-square)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 [![Latest release](https://img.shields.io/github/v/release/jwezel/cxxformat.svg?style=flat-square&color=b44e88&label=Latest%20release)](https://github.com/jwezel/cxxformat/releases)
 [![Conan Center](https://img.shields.io/conan/v/cxxformat?style=flat-square)](https://conan.io/center/)
 ```

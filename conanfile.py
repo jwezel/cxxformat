@@ -9,7 +9,7 @@ import os
 class CxxFormatConan(ConanFile):
     name = "cxxformat"
     version = "0.1.0"
-    license = "MIT"
+    license = "GPL-2.0-only"
     url = "https://github.com/jwezel/cxxformat"
     homepage = "https://github.com/jwezel/cxxformat"
     description = "Structured-indentation formatter for C++ source code"
