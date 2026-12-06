@@ -16,10 +16,8 @@ namespace {
 class TempConfig {
 public:
   explicit TempConfig(std::string_view text) {
-    const auto stamp =
-        std::chrono::steady_clock::now().time_since_epoch().count();
-    directory_ = std::filesystem::temp_directory_path() /
-                 ("cxxformat-config-" + std::to_string(stamp));
+    const auto stamp = std::chrono::steady_clock::now().time_since_epoch().count();
+    directory_ = std::filesystem::temp_directory_path() / ("cxxformat-config-" + std::to_string(stamp));
     std::filesystem::create_directories(directory_);
     path_ = directory_ / "c++format.yaml";
     std::ofstream file(path_);
@@ -70,8 +68,7 @@ files:
   CHECK(ctx.options.indentWidth == 4);
   CHECK(ctx.options.groupSeparation == 2);
   CHECK(ctx.options.structSeparation == 3);
-  CHECK(static_cast<int>(ctx.options.lineEnding) ==
-        static_cast<int>(LineEnding::Lf));
+  CHECK(static_cast<int>(ctx.options.lineEnding) == static_cast<int>(LineEnding::Lf));
   CHECK(ctx.options.include.size() == 2);
   CHECK(ctx.options.exclude.size() == 1);
 }

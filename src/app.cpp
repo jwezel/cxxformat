@@ -120,27 +120,17 @@ bool dumpDebug(const SourceFile &source, const Context &ctx) {
 
   const TokenStream tokens = TokenStream::build(parser.root(), source.text);
   for (const auto &token : tokens.all()) {
-    out << token.line << ':' << token.column << ' ' << tokenKindName(token.kind)
-      << ' ' << escapeToken(token.text) << '\n';
+    out << token.line << ':' << token.column << ' ' << tokenKindName(token.kind) << ' ' << escapeToken(token.text) << '\n';
   }
   return true;
 }
 
-bool readInputSource(
-  const std::filesystem::path &path,
-  Context &ctx,
-  SourceFile &source
-) {
+bool readInputSource(const std::filesystem::path &path, Context &ctx, SourceFile &source) {
   return readSourceFile(path, source, ctx);
 }
 
-std::string plural(
-  std::size_t count,
-  std::string_view singular,
-  std::string_view pluralForm
-) {
-  return
-    std::to_string(count) + " " + std::string(count == 1? singular: pluralForm);
+std::string plural(std::size_t count, std::string_view singular, std::string_view pluralForm) {
+  return std::to_string(count) + " " + std::string(count == 1? singular: pluralForm);
 }
 
 struct Processed {
@@ -189,20 +179,11 @@ int run(Context &ctx) {
       requested.emplace_back(path);
     }
     std::vector<std::filesystem::path> paths;
-    if (
-      !collectInputs(requested, ctx.options, ctx.cli.recursive,
-                       ctx.cli.followSymlinks, paths, ctx)
-    ) {
+    if (!collectInputs(requested, ctx.options, ctx.cli.recursive, ctx.cli.followSymlinks, paths, ctx)) {
       return ctx.exitCode;
     }
     if (paths.empty()) {
-      ctx.report(
-        Diagnostic{
-          .severity = Severity::Error,
-          .path = std::string(),
-          .message = "no input files matched",
-        }
-      );
+      ctx.report(Diagnostic{.severity = Severity::Error, .path = std::string(), .message = "no input files matched"});
       return ctx.exitCode;
     }
     for (const auto &path : paths) {
@@ -232,18 +213,11 @@ int run(Context &ctx) {
   }
 
   if (ctx.cli.output && sources.size() != 1) {
-    ctx.report(
-      Diagnostic{
-        .severity = Severity::Error,
-        .path = std::string(),
-        .message = "--output requires exactly one input",
-      }
-    );
+    ctx.report(Diagnostic{.severity = Severity::Error, .path = std::string(), .message = "--output requires exactly one input"});
     return ctx.exitCode;
   }
 
-  const bool writesToStdout =
-    !ctx.cli.inPlace && !ctx.cli.check && !ctx.cli.diff && !ctx.cli.output;
+  const bool writesToStdout = !ctx.cli.inPlace && !ctx.cli.check && !ctx.cli.diff && !ctx.cli.output;
   if (writesToStdout && sources.size() > 1) {
     ctx.report(
       Diagnostic{
@@ -265,20 +239,11 @@ int run(Context &ctx) {
         result.error = formatted.error;
         return result;
       }
-      result.output = finalizeOutput(
-        formatted.text,
-        ctx.options.lineEnding,
-        source.detectedLineEnding,
-        source.hasBom
-      );
+      result.output = finalizeOutput(formatted.text, ctx.options.lineEnding, source.detectedLineEnding, source.hasBom);
       result.changed = result.output != result.original;
       result.ok = true;
     } catch (const std::exception &error) {
-      result.error = Diagnostic{
-        .severity = Severity::Error,
-        .path = source.displayName,
-        .message = error.what(),
-      };
+      result.error = Diagnostic{.severity = Severity::Error, .path = source.displayName, .message = error.what()};
     }
     return result;
   };
@@ -289,8 +254,7 @@ int run(Context &ctx) {
   }
   jobCount = std::min<unsigned>(jobCount, static_cast<unsigned>(sources.size()));
   const bool parallelMode = ctx.cli.inPlace || ctx.cli.check || ctx.cli.diff;
-  const bool canParallel =
-    jobCount > 1 && sources.size() > 1 && parallelMode && !ctx.cli.output;
+  const bool canParallel = jobCount > 1 && sources.size() > 1 && parallelMode && !ctx.cli.output;
 
   std::vector<Processed> processed(sources.size());
   if (canParallel) {
@@ -345,13 +309,7 @@ int run(Context &ctx) {
     if (ctx.cli.check || ctx.cli.diff) {
       if (result.changed) {
         if (ctx.cli.diff) {
-          *ctx.out << unifiedDiff(
-            result.original,
-            result.output,
-            source.displayName,
-            source.displayName,
-            ctx.color
-          );
+          *ctx.out << unifiedDiff(result.original, result.output, source.displayName, source.displayName, ctx.color);
         } else if (!ctx.cli.quiet) {
           *ctx.out << "would reformat: " << source.displayName << '\n';
         }
@@ -384,25 +342,12 @@ int run(Context &ctx) {
       } else {
         std::ofstream file(*ctx.cli.output, std::ios::binary | std::ios::trunc);
         if (!file) {
-          ctx.report(
-            Diagnostic{
-              .severity = Severity::Error,
-              .path = *ctx.cli.output,
-              .message = "could not open output file",
-            }
-          );
+          ctx.report(Diagnostic{.severity = Severity::Error, .path = *ctx.cli.output, .message = "could not open output file"});
         } else {
-          file.write(
-            result.output.data(),
-            static_cast<std::streamsize>(result.output.size())
-          );
+          file.write(result.output.data(), static_cast<std::streamsize>(result.output.size()));
           if (!file) {
             ctx.report(
-              Diagnostic{
-                .severity = Severity::Error,
-                .path = *ctx.cli.output,
-                .message = "could not write output file",
-              }
+              Diagnostic{.severity = Severity::Error, .path = *ctx.cli.output, .message = "could not write output file"}
             );
           }
         }
@@ -414,11 +359,7 @@ int run(Context &ctx) {
   }
 
   if ((ctx.cli.check || ctx.cli.diff) && !ctx.cli.quiet && sources.size() > 1) {
-    *ctx.err << plural(
-      changedCount,
-      "file would be reformatted",
-      "files would be reformatted"
-    ) << ", " << plural(
+    *ctx.err << plural(changedCount, "file would be reformatted", "files would be reformatted") << ", " << plural(
       unchangedCount,
       "file already formatted",
       "files already formatted"

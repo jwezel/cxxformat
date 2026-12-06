@@ -45,10 +45,7 @@ Parser::~Parser() {
   }
 }
 
-Parser::Parser(Parser &&other) noexcept:
-  parser_(other.parser_),
-  tree_(other.tree_)
-{
+Parser::Parser(Parser &&other) noexcept: parser_(other.parser_), tree_(other.tree_) {
   other.parser_ = nullptr;
   other.tree_ = nullptr;
 }
@@ -76,12 +73,7 @@ void Parser::reset() noexcept {
 
 bool Parser::parse(std::string_view source) {
   reset();
-  tree_ = ts_parser_parse_string(
-    parser_,
-    nullptr,
-    source.data(),
-    static_cast<std::uint32_t>(source.size())
-  );
+  tree_ = ts_parser_parse_string(parser_, nullptr, source.data(), static_cast<std::uint32_t>(source.size()));
   return tree_ != nullptr;
 }
 

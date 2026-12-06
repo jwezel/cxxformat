@@ -10,9 +10,9 @@ namespace cxxfmt {
 namespace {
 bool startsWithBom(std::string_view text) {
   return
-    text.size() >= 3 && static_cast<unsigned char>(text[0]) == 0xEF && static_cast<unsigned char>(
-      text[1]
-    ) == 0xBB && static_cast<unsigned char>(text[2]) == 0xBF;
+    text.size() >= 3 && static_cast<unsigned char>(text[0]) == 0xEF && static_cast<unsigned char>(text[1]) == 0xBB && static_cast<unsigned char>(
+      text[2]
+    ) == 0xBF;
 }
 
 LineEnding detectLineEnding(std::string_view text) {
@@ -47,33 +47,17 @@ std::string normalizeToLf(std::string text) {
 }
 } // namespace
 
-bool readSourceFile(
-  const std::filesystem::path &path,
-  SourceFile &source,
-  Context &ctx
-) {
+bool readSourceFile(const std::filesystem::path &path, SourceFile &source, Context &ctx) {
   std::ifstream file(path, std::ios::binary);
   if (!file) {
-    ctx.report(
-      Diagnostic{
-        .severity = Severity::Error,
-        .path = path.string(),
-        .message = "could not open file",
-      }
-    );
+    ctx.report(Diagnostic{.severity = Severity::Error, .path = path.string(), .message = "could not open file"});
     return false;
   }
 
   std::ostringstream buffer;
   buffer << file.rdbuf();
   if (file.bad()) {
-    ctx.report(
-      Diagnostic{
-        .severity = Severity::Error,
-        .path = path.string(),
-        .message = "could not read file",
-      }
-    );
+    ctx.report(Diagnostic{.severity = Severity::Error, .path = path.string(), .message = "could not read file"});
     return false;
   }
 
@@ -93,13 +77,7 @@ bool readStdinSource(SourceFile &source, Context &ctx) {
   std::ostringstream buffer;
   buffer << std::cin.rdbuf();
   if (std::cin.bad()) {
-    ctx.report(
-      Diagnostic{
-        .severity = Severity::Error,
-        .path = "<stdin>",
-        .message = "could not read standard input",
-      }
-    );
+    ctx.report(Diagnostic{.severity = Severity::Error, .path = "<stdin>", .message = "could not read standard input"});
     return false;
   }
 
@@ -115,12 +93,7 @@ bool readStdinSource(SourceFile &source, Context &ctx) {
   return true;
 }
 
-std::string finalizeOutput(
-  std::string text,
-  LineEnding requested,
-  LineEnding detected,
-  bool addBom
-) {
+std::string finalizeOutput(std::string text, LineEnding requested, LineEnding detected, bool addBom) {
   text = normalizeToLf(std::move(text));
 
   while (!text.empty() && text.back() == '\n') {

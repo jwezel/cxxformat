@@ -41,10 +41,9 @@ TEST_CASE("long style options are parsed") {
   ctx.out = &out;
   ctx.err = &err;
 
-  REQUIRE(
-      parse({"c++format", "--max-line-length", "100", "--group-separation", "2",
-             "--struct-separation", "3", "--no-config", "--dump-config"},
-            ctx));
+  REQUIRE(parse({"c++format", "--max-line-length", "100", "--group-separation", "2", "--struct-separation", "3", "--no-config",
+                 "--dump-config"},
+                ctx));
   REQUIRE(ctx.cli.maxLineLength.has_value());
   REQUIRE(ctx.cli.groupSeparation.has_value());
   REQUIRE(ctx.cli.structSeparation.has_value());
@@ -71,8 +70,6 @@ TEST_CASE("config conflicts are rejected") {
   ctx.out = &out;
   ctx.err = &err;
 
-  CHECK(!parse(
-      {"c++format", "--no-config", "--config", "x.yaml", "--dump-config"},
-      ctx));
+  CHECK(!parse({"c++format", "--no-config", "--config", "x.yaml", "--dump-config"}, ctx));
   CHECK(ctx.exitCode == 2);
 }

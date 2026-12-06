@@ -55,39 +55,23 @@ struct meta<cxxfmt::detail::ConfigFile> {
 
 namespace cxxfmt {
 namespace {
-bool readTextFile(
-  const std::filesystem::path &path,
-  std::string &text,
-  Context &ctx
-) {
+bool readTextFile(const std::filesystem::path &path, std::string &text, Context &ctx) {
   std::ifstream file(path, std::ios::binary);
   if (!file) {
-    ctx.report(
-      Diagnostic{
-        .severity = Severity::Error,
-        .path = path.string(),
-        .message = "could not open configuration file",
-      }
-    );
+    ctx.report(Diagnostic{.severity = Severity::Error, .path = path.string(), .message = "could not open configuration file"});
     return false;
   }
   std::ostringstream buffer;
   buffer << file.rdbuf();
   if (file.bad()) {
-    ctx.report(
-      Diagnostic{
-        .severity = Severity::Error,
-        .path = path.string(),
-        .message = "could not read configuration file",
-      }
-    );
+    ctx.report(Diagnostic{.severity = Severity::Error, .path = path.string(), .message = "could not read configuration file"});
     return false;
   }
   text = buffer.str();
   if (
-    text.size() >= 3 && static_cast<unsigned char>(text[0]) == 0xEF && static_cast<unsigned char>(
-      text[1]
-    ) == 0xBB && static_cast<unsigned char>(text[2]) == 0xBF
+    text.size() >= 3 && static_cast<unsigned char>(text[0]) == 0xEF && static_cast<unsigned char>(text[1]) == 0xBB && static_cast<unsigned char>(
+      text[2]
+    ) == 0xBF
   ) {
     text.erase(0, 3);
   }
@@ -110,12 +94,7 @@ std::string restAfterFirstLine(std::string_view text) {
   return std::string(text.substr(end + 1));
 }
 
-void reportGlazeError(
-  Context &ctx,
-  const glz::error_ctx &error,
-  std::string_view text,
-  const std::filesystem::path &path
-) {
+void reportGlazeError(Context &ctx, const glz::error_ctx &error, std::string_view text, const std::filesystem::path &path) {
   const std::size_t offset = static_cast<std::size_t>(error.count);
   const std::size_t line = lineFromOffset(text, offset);
   const std::size_t column = columnFromOffset(text, offset);
@@ -139,11 +118,7 @@ void reportGlazeError(
   );
 }
 
-bool applyConfigFile(
-  Context &ctx,
-  const std::filesystem::path &path,
-  Options &options
-) {
+bool applyConfigFile(Context &ctx, const std::filesystem::path &path, Options &options) {
   std::string text;
   if (!readTextFile(path, text, ctx)) {
     return false;
@@ -160,11 +135,7 @@ bool applyConfigFile(
 
   if (format.maxLineLength < 0) {
     ctx.report(
-      Diagnostic{
-        .severity = Severity::Error,
-        .path = path.string(),
-        .message = "format.maxLineLength must not be negative",
-      }
+      Diagnostic{.severity = Severity::Error, .path = path.string(), .message = "format.maxLineLength must not be negative"}
     );
   } else {
     options.maxLineLength = static_cast<std::size_t>(format.maxLineLength);
@@ -172,11 +143,7 @@ bool applyConfigFile(
 
   if (format.indentWidth < 0) {
     ctx.report(
-      Diagnostic{
-        .severity = Severity::Error,
-        .path = path.string(),
-        .message = "format.indentWidth must not be negative",
-      }
+      Diagnostic{.severity = Severity::Error, .path = path.string(), .message = "format.indentWidth must not be negative"}
     );
   } else {
     options.indentWidth = static_cast<std::size_t>(format.indentWidth);
@@ -184,11 +151,7 @@ bool applyConfigFile(
 
   if (format.groupSeparation < 0) {
     ctx.report(
-      Diagnostic{
-        .severity = Severity::Error,
-        .path = path.string(),
-        .message = "format.groupSeparation must not be negative",
-      }
+      Diagnostic{.severity = Severity::Error, .path = path.string(), .message = "format.groupSeparation must not be negative"}
     );
   } else {
     options.groupSeparation = static_cast<std::size_t>(format.groupSeparation);
@@ -196,11 +159,7 @@ bool applyConfigFile(
 
   if (format.structSeparation < 0) {
     ctx.report(
-      Diagnostic{
-        .severity = Severity::Error,
-        .path = path.string(),
-        .message = "format.structSeparation must not be negative",
-      }
+      Diagnostic{.severity = Severity::Error, .path = path.string(), .message = "format.structSeparation must not be negative"}
     );
   } else {
     options.structSeparation = static_cast<std::size_t>(format.structSeparation);
@@ -313,9 +272,7 @@ bool validateOptions(Context &ctx, const Options &options) {
 }
 } // namespace
 
-std::optional<
-  std::filesystem::path
-> findConfigFile(const std::filesystem::path &start) {
+std::optional<std::filesystem::path> findConfigFile(const std::filesystem::path &start) {
   std::error_code ec;
   std::filesystem::path directory = std::filesystem::absolute(start, ec);
   if (ec) {
@@ -355,11 +312,7 @@ bool resolveOptions(Context &ctx) {
       std::error_code ec;
       if (!std::filesystem::is_regular_file(*configPath, ec)) {
         ctx.report(
-          Diagnostic{
-            .severity = Severity::Error,
-            .path = configPath->string(),
-            .message = "configuration file not found",
-          }
+          Diagnostic{.severity = Severity::Error, .path = configPath->string(), .message = "configuration file not found"}
         );
         return false;
       }
@@ -407,10 +360,7 @@ void dumpConfig(const Options &options, std::ostream &out) {
   files.include = options.include;
   files.exclude = options.exclude;
 
-  detail::ConfigFile config = {
-    .format = std::move(format),
-    .files = std::move(files),
-  };
+  detail::ConfigFile config = {.format = std::move(format), .files = std::move(files)};
 
   std::string yaml;
   const auto error = glz::write_yaml(config, yaml);

@@ -139,11 +139,9 @@ struct A {
 )";
   const auto result = formatSource(options, input, "specifiers.cpp");
   REQUIRE(result.ok);
-  CHECK(result.text.find("constexpr int veryLongFunctionName") !=
-        std::string::npos);
+  CHECK(result.text.find("constexpr int veryLongFunctionName") != std::string::npos);
   CHECK(result.text.find("if constexpr (") != std::string::npos);
-  CHECK(result.text.find("virtual constexpr int veryLongMethodName") !=
-        std::string::npos);
+  CHECK(result.text.find("virtual constexpr int veryLongMethodName") != std::string::npos);
   CHECK(tokenTexts(input) == tokenTexts(result.text));
 }
 
@@ -202,9 +200,8 @@ TEST_CASE("structural breaks take priority over operators") {
                             "}\n";
   const auto result = formatSource(options, input, "structure.cpp");
   REQUIRE(result.ok);
-  CHECK(result.text.find(
-            "static_cast<std::size_t>(\n      veryLongIndentName\n    ) * "
-            "anotherVeryLongWidthName;") != std::string::npos);
+  CHECK(result.text.find("static_cast<std::size_t>(\n      veryLongIndentName\n    ) * "
+                         "anotherVeryLongWidthName;") != std::string::npos);
   CHECK(tokenTexts(input) == tokenTexts(result.text));
 }
 
@@ -277,23 +274,18 @@ TEST_CASE("assignments and assignment chains") {
 TEST_CASE("stream types are detected locally") {
   Options options = defaultOptions();
   options.maxLineLength = 30;
-  const std::string input =
-      "void f(std::ostream & outputStream, std::istream & inputStream) {\n"
-      "  if (outputStream << aVeryLongValueName) {\n"
-      "  }\n"
-      "  while (inputStream >> aVeryLongValueName) {\n"
-      "  }\n"
-      "  int shifted = firstVeryLongValueName << secondVeryLongValueName;\n"
-      "}\n";
+  const std::string input = "void f(std::ostream & outputStream, std::istream & inputStream) {\n"
+                            "  if (outputStream << aVeryLongValueName) {\n"
+                            "  }\n"
+                            "  while (inputStream >> aVeryLongValueName) {\n"
+                            "  }\n"
+                            "  int shifted = firstVeryLongValueName << secondVeryLongValueName;\n"
+                            "}\n";
   const auto result = formatSource(options, input, "streams.cpp");
   REQUIRE(result.ok);
-  CHECK(result.text.find("outputStream\n      << aVeryLongValueName") !=
-        std::string::npos);
-  CHECK(result.text.find("inputStream\n      >> aVeryLongValueName") !=
-        std::string::npos);
-  CHECK(result.text.find(
-            "firstVeryLongValueName\n    << secondVeryLongValueName") !=
-        std::string::npos);
+  CHECK(result.text.find("outputStream\n      << aVeryLongValueName") != std::string::npos);
+  CHECK(result.text.find("inputStream\n      >> aVeryLongValueName") != std::string::npos);
+  CHECK(result.text.find("firstVeryLongValueName\n    << secondVeryLongValueName") != std::string::npos);
   CHECK(tokenTexts(input) == tokenTexts(result.text));
 }
 
@@ -323,8 +315,7 @@ struct X {
 )";
   const auto result = formatSource(options, input, "namespace.cpp");
   REQUIRE(result.ok);
-  CHECK(result.text.find("namespace a {\nnamespace b {\nstruct X {") !=
-        std::string::npos);
+  CHECK(result.text.find("namespace a {\nnamespace b {\nstruct X {") != std::string::npos);
   CHECK(result.text.find("  namespace b") == std::string::npos);
   CHECK(result.text.find("  struct X") == std::string::npos);
   CHECK(tokenTexts(input) == tokenTexts(result.text));
@@ -359,12 +350,9 @@ error:
   REQUIRE(result.ok);
   CHECK(result.text.find("  public:\n  Object()") != std::string::npos);
   CHECK(result.text.find("\n\n  private:\n  int status;") != std::string::npos);
-  CHECK(result.text.find("    case 0:\n    case 1:\n    ++status;") !=
-        std::string::npos);
-  CHECK(result.text.find("    case 2:\n    goto error;\n\n    default:") !=
-        std::string::npos);
-  CHECK(result.text.find("\n\n  error:\n  error(status);") !=
-        std::string::npos);
+  CHECK(result.text.find("    case 0:\n    case 1:\n    ++status;") != std::string::npos);
+  CHECK(result.text.find("    case 2:\n    goto error;\n\n    default:") != std::string::npos);
+  CHECK(result.text.find("\n\n  error:\n  error(status);") != std::string::npos);
   CHECK(tokenTexts(input) == tokenTexts(result.text));
 }
 
@@ -383,19 +371,17 @@ TEST_CASE("braced case keeps the brace on the label line") {
 )";
   const auto result = formatSource(options, input, "caseBlock.cpp");
   REQUIRE(result.ok);
-  CHECK(result.text.find("    case 1: {\n      return;\n    }") !=
-        std::string::npos);
+  CHECK(result.text.find("    case 1: {\n      return;\n    }") != std::string::npos);
   CHECK(result.text.find("\n\n    default: {") != std::string::npos);
   CHECK(tokenTexts(input) == tokenTexts(result.text));
 }
 
 TEST_CASE("declarator operators bind to the name") {
   Options options = defaultOptions();
-  const std::string input =
-      "int main(int argc, char ** argv) { return 0; }\n"
-      "void f(const std::string & name, std::string * pointer, "
-      "std::string && rvalue, char * const * const qualified) {}\n"
-      "struct A { A & operator=(const A &) = default; int * operator&(); };\n";
+  const std::string input = "int main(int argc, char ** argv) { return 0; }\n"
+                            "void f(const std::string & name, std::string * pointer, "
+                            "std::string && rvalue, char * const * const qualified) {}\n"
+                            "struct A { A & operator=(const A &) = default; int * operator&(); };\n";
   const auto result = formatSource(options, input, "pointers.cpp");
   REQUIRE(result.ok);
   CHECK(result.text.find("char **argv") != std::string::npos);
@@ -411,17 +397,16 @@ TEST_CASE("declarator operators bind to the name") {
 
 TEST_CASE("function pointer and operator name spacing") {
   Options options = defaultOptions();
-  const std::string input =
-      "void f(void (* callback)(int), void (Type::* member)(int)) {}\n"
-      "void g(int *, int * const, int &, int &&, void (*)(int));\n"
-      "int operator+(int a, int b);\n"
-      "void * operator new[](std::size_t);\n"
-      "void operator delete[](void *) noexcept;\n"
-      "A operator co_await();\n"
-      "A operator\"\"_suffix(const char *, std::size_t);\n"
-      "bool operator not();\n"
-      "bool operator and(bool, bool);\n"
-      "struct A { A & operator=(const A &) = default; int * operator&(); };\n";
+  const std::string input = "void f(void (* callback)(int), void (Type::* member)(int)) {}\n"
+                            "void g(int *, int * const, int &, int &&, void (*)(int));\n"
+                            "int operator+(int a, int b);\n"
+                            "void * operator new[](std::size_t);\n"
+                            "void operator delete[](void *) noexcept;\n"
+                            "A operator co_await();\n"
+                            "A operator\"\"_suffix(const char *, std::size_t);\n"
+                            "bool operator not();\n"
+                            "bool operator and(bool, bool);\n"
+                            "struct A { A & operator=(const A &) = default; int * operator&(); };\n";
   const auto result = formatSource(options, input, "declarators.cpp");
   REQUIRE(result.ok);
   CHECK(result.text.find("void (*callback)(int)") != std::string::npos);
@@ -429,10 +414,8 @@ TEST_CASE("function pointer and operator name spacing") {
   CHECK(result.text.find("int *const") != std::string::npos);
   CHECK(result.text.find("void (*)(int)") != std::string::npos);
   CHECK(result.text.find("int operator+(int a, int b);") != std::string::npos);
-  CHECK(result.text.find("void *operator new[](std::size_t);") !=
-        std::string::npos);
-  CHECK(result.text.find("void operator delete[](void *) noexcept;") !=
-        std::string::npos);
+  CHECK(result.text.find("void *operator new[](std::size_t);") != std::string::npos);
+  CHECK(result.text.find("void operator delete[](void *) noexcept;") != std::string::npos);
   CHECK(result.text.find("A &operator=(const A &)") != std::string::npos);
   CHECK(result.text.find("int *operator&()") != std::string::npos);
   CHECK(tokenTexts(input) == tokenTexts(result.text));
@@ -440,8 +423,7 @@ TEST_CASE("function pointer and operator name spacing") {
 
 TEST_CASE("string default arguments are preserved") {
   Options options = defaultOptions();
-  const std::string input =
-      "void f(std::string_view value = \"\") { (void)value; }\n";
+  const std::string input = "void f(std::string_view value = \"\") { (void)value; }\n";
   const auto result = formatSource(options, input, "defaults.cpp");
   REQUIRE(result.ok);
   CHECK(result.text.find("std::string_view value = \"\"") != std::string::npos);

@@ -20,12 +20,8 @@ struct FormatOutput {
 
 // Parse and format one source buffer. On parse failure, ok is false and error
 // is populated unless options.allowParseErrors is set.
-[[nodiscard]] FormatOutput formatSource(const Options &options,
-                                        std::string_view source,
-                                        std::string_view displayName);
+[[nodiscard]] FormatOutput formatSource(const Options &options, std::string_view source, std::string_view displayName);
 
-[[nodiscard]] FormatOutput formatSource(const Context &context,
-                                        std::string_view source,
-                                        std::string_view displayName);
+[[nodiscard]] FormatOutput formatSource(const Context &context, std::string_view source, std::string_view displayName);
 
 } // namespace cxxfmt

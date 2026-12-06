@@ -54,21 +54,10 @@ bool optionTakesValue(const std::string &argument) {
 }
 
 void reportCliError(Context &ctx, std::string message) {
-  ctx.report(
-    Diagnostic{
-      .severity = Severity::Error,
-      .path = std::string(),
-      .message = std::move(message),
-    }
-  );
+  ctx.report(Diagnostic{.severity = Severity::Error, .path = std::string(), .message = std::move(message)});
 }
 
-bool assignOptional(
-  std::optional<std::size_t> &target,
-  int value,
-  std::string_view option,
-  Context &ctx
-) {
+bool assignOptional(std::optional<std::size_t> &target, int value, std::string_view option, Context &ctx) {
   if (value < 0) {
     reportCliError(ctx, std::string(option) + " must not be negative");
     return false;
@@ -162,11 +151,7 @@ bool parseCli(int argc, char **argv, Context &ctx) {
     opt_values(match::prefix_not{"-"}, "path", paths) % "files or directories to format (use - for standard input)", option("--stdin").set(stdinMode) % "read source from standard input",(option("--stdin-filename").set(stdinFilenameSet) & value("name", stdinFilename)) % "filename used for diagnostics when reading standard input",(option("-c", "--code").set(codeSet) & value("text", code)) % "format the given source text instead of a file", option("-i", "-w", "--in-place", "--write").set(inPlace) % "write the formatted result back to the input file", option("--check").set(check) % "do not write; exit 1 if any file would change", option("--diff").set(diff) % "print a unified diff instead of formatted source", option("--stdout").set(stdoutMode) % "write the result to stdout",(option("-o", "--output").set(outputSet) & value("file", output)) % "write the result of a single input to this file",(option("-m", "--max-line-length").set(maxLineLengthSet) & value("n", maxLineLength)) % "maximum line length (default: 80)",(option("-t", "--indent-width").set(indentWidthSet) & value("n", indentWidth)) % "spaces per indentation level (default: 2)",(option("-g", "--group-separation").set(groupSeparationSet) & value("n", groupSeparation)) % "blank lines between different kinds of top-level definitions",(option("-s", "--struct-separation", "--class-separation").set(structSeparationSet) & value("n", structSeparation)) % "additional blank lines around class/struct groups",(option("--line-ending").set(lineEndingSet) & value("mode", lineEnding)) % "line endings: preserve, lf, or crlf",(option("--config").set(configSet) & value("file", configPath)) % "use this YAML configuration file", option("--no-config").set(noConfig) % "ignore configuration files", option("--dump-config").set(dumpConfig) % "print the effective YAML configuration and exit", option("-r", "--recursive").set(recursive) % "recurse into directories (default)", option("--no-recursive").set(recursive, false) % "do not recurse into directories", option("--follow-symlinks").set(followSymlinks) % "follow directory symlinks while discovering files", repeatable(option("--include") & values("glob", include)) % "only format files matching this glob (repeatable)", repeatable(option("--exclude") & values("glob", exclude)) % "skip files matching this glob (repeatable)", repeatable(option("--extend-exclude") & values("glob", extendExclude)) % "add a pattern to the default excludes (repeatable)",(option("-j", "--jobs") & value("n", jobs)) % "parallel workers (0 = automatic)",(option("--color").set(colorSet) & value("when", colorMode)) % "colorize output: auto, always, or never", option("--no-color").set(noColor) % "disable colored output", option("-q", "--quiet").set(quiet) % "only print errors", option("-v", "--verbose").set(verbose) % "print per-file details", option("--force").set(force) % "format even when the parser reports errors", option("-h", "--help").set(help) % "show this help text", option("-V", "--version").set(version) % "show version information", option("--dump-tokens").set(dumpTokens) % "print the token stream for one input", option("--dump-ast").set(dumpAst) % "print the tree-sitter syntax tree for one input"
   );
 
-  const auto result = clipp::parse(
-    static_cast<int>(argv2.size()),
-    argv2.data(),
-    cli
-  );
+  const auto result = clipp::parse(static_cast<int>(argv2.size()), argv2.data(), cli);
   if (!result) {
     reportCliError(ctx, "invalid command line");
     if (ctx.err != nullptr) {
@@ -228,36 +213,16 @@ bool parseCli(int argc, char **argv, Context &ctx) {
 
   bool valid = true;
   if (maxLineLengthSet) {
-    valid &= assignOptional(
-      ctx.cli.maxLineLength,
-      maxLineLength,
-      "--max-line-length",
-      ctx
-    );
+    valid &= assignOptional(ctx.cli.maxLineLength, maxLineLength, "--max-line-length", ctx);
   }
   if (indentWidthSet) {
-    valid &= assignOptional(
-      ctx.cli.indentWidth,
-      indentWidth,
-      "--indent-width",
-      ctx
-    );
+    valid &= assignOptional(ctx.cli.indentWidth, indentWidth, "--indent-width", ctx);
   }
   if (groupSeparationSet) {
-    valid &= assignOptional(
-      ctx.cli.groupSeparation,
-      groupSeparation,
-      "--group-separation",
-      ctx
-    );
+    valid &= assignOptional(ctx.cli.groupSeparation, groupSeparation, "--group-separation", ctx);
   }
   if (structSeparationSet) {
-    valid &= assignOptional(
-      ctx.cli.structSeparation,
-      structSeparation,
-      "--struct-separation",
-      ctx
-    );
+    valid &= assignOptional(ctx.cli.structSeparation, structSeparation, "--struct-separation", ctx);
   }
 
   if (inPlace &&(check || diff)) {

@@ -32,7 +32,6 @@ struct Options {
 [[nodiscard]] std::vector<std::string> defaultExcludePatterns();
 
 [[nodiscard]] std::string_view toString(LineEnding value) noexcept;
-[[nodiscard]] std::optional<LineEnding>
-parseLineEnding(std::string_view text) noexcept;
+[[nodiscard]] std::optional<LineEnding> parseLineEnding(std::string_view text) noexcept;
 
 } // namespace cxxfmt

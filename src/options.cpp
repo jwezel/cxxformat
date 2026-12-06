@@ -4,25 +4,11 @@
 
 namespace cxxfmt {
 std::vector<std::string> defaultIncludePatterns() {
-  return
-    {
-      "*.h",
-      "*.hh",
-      "*.hpp",
-      "*.hxx",
-      "*.c",
-      "*.cc",
-      "*.cpp",
-      "*.cxx",
-      "*.ipp",
-      "*.tpp",
-      "*.ixx",
-      "*.cppm",
-    };
+  return {"*.h", "*.hh", "*.hpp", "*.hxx", "*.c", "*.cc", "*.cpp", "*.cxx", "*.ipp", "*.tpp", "*.ixx", "*.cppm"};
 }
 
 std::vector<std::string> defaultExcludePatterns() {
-  return {".git/**", "build/**", "cmake-build-*/**", "third_party/**",};
+  return {".git/**", "build/**", "cmake-build-*/**", "third_party/**"};
 }
 
 Options defaultOptions() {

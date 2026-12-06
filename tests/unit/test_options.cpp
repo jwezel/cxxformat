@@ -13,8 +13,7 @@ TEST_CASE("default options are stable") {
   CHECK(options.indentWidth == 2);
   CHECK(options.groupSeparation == 1);
   CHECK(options.structSeparation == 1);
-  CHECK(static_cast<int>(options.lineEnding) ==
-        static_cast<int>(LineEnding::Preserve));
+  CHECK(static_cast<int>(options.lineEnding) == static_cast<int>(LineEnding::Preserve));
   CHECK(!options.include.empty());
   CHECK(!options.exclude.empty());
   CHECK(!options.allowParseErrors);
@@ -24,12 +23,9 @@ TEST_CASE("line ending parsing") {
   CHECK(parseLineEnding("preserve").has_value());
   CHECK(parseLineEnding("lf").has_value());
   CHECK(parseLineEnding("crlf").has_value());
-  CHECK(static_cast<int>(*parseLineEnding("preserve")) ==
-        static_cast<int>(LineEnding::Preserve));
-  CHECK(static_cast<int>(*parseLineEnding("lf")) ==
-        static_cast<int>(LineEnding::Lf));
-  CHECK(static_cast<int>(*parseLineEnding("crlf")) ==
-        static_cast<int>(LineEnding::Crlf));
+  CHECK(static_cast<int>(*parseLineEnding("preserve")) == static_cast<int>(LineEnding::Preserve));
+  CHECK(static_cast<int>(*parseLineEnding("lf")) == static_cast<int>(LineEnding::Lf));
+  CHECK(static_cast<int>(*parseLineEnding("crlf")) == static_cast<int>(LineEnding::Crlf));
   CHECK(!parseLineEnding("cr"));
   CHECK(std::string(toString(LineEnding::Lf)) == "lf");
 }

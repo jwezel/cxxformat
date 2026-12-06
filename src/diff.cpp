@@ -26,12 +26,7 @@ std::vector<std::string> splitLines(std::string_view text) {
   return lines;
 }
 
-std::vector<
-  DiffOp
-> diffLines(
-  const std::vector<std::string> &before,
-  const std::vector<std::string> &after
-) {
+std::vector<DiffOp> diffLines(const std::vector<std::string> &before, const std::vector<std::string> &after) {
   const int n = static_cast<int>(before.size());
   const int m = static_cast<int>(after.size());
   const int max = n + m;
@@ -48,24 +43,13 @@ std::vector<
     trace.push_back(v);
     for (int k = - d; k <= d; k += 2) {
       int x = 0;
-      if (
-        k == - d || (
-          k != d
-          && v[static_cast<std::size_t>(k - 1 + offset)]
-          < v[static_cast<std::size_t>(k + 1 + offset)]
-        )
-      ) {
+      if (k == - d ||(k != d && v[static_cast<std::size_t>(k - 1 + offset)] < v[static_cast<std::size_t>(k + 1 + offset)])) {
         x = v[static_cast<std::size_t>(k + 1 + offset)];
       } else {
         x = v[static_cast<std::size_t>(k - 1 + offset)] + 1;
       }
       int y = x - k;
-      while (
-        x < n
-        && y < m
-        && before[static_cast<std::size_t>(x)]
-        == after[static_cast<std::size_t>(y)]
-      ) {
+      while (x < n && y < m && before[static_cast<std::size_t>(x)] == after[static_cast<std::size_t>(y)]) {
         ++x;
         ++y;
       }
@@ -88,9 +72,7 @@ std::vector<
     int previousK = 0;
     if (
       k == - d || (
-        k != d
-        && previous[static_cast<std::size_t>(k - 1 + offset)]
-        < previous[static_cast<std::size_t>(k + 1 + offset)]
+        k != d && previous[static_cast<std::size_t>(k - 1 + offset)] < previous[static_cast<std::size_t>(k + 1 + offset)]
       )
     ) {
       previousK = k + 1;
@@ -98,43 +80,30 @@ std::vector<
       previousK = k - 1;
     }
 
-    const int previousX =
-      previous[static_cast<std::size_t>(previousK + offset)];
+    const int previousX = previous[static_cast<std::size_t>(previousK + offset)];
     const int previousY = previousX - previousK;
 
     while (x > previousX && y > previousY) {
-      reversed.push_back(
-        DiffOp{DiffOp::Type::Equal, before[static_cast<std::size_t>(--x)],}
-      );
+      reversed.push_back(DiffOp{DiffOp::Type::Equal, before[static_cast<std::size_t>(--x)]});
       --y;
     }
 
     if (x == previousX) {
-      reversed.push_back(
-        DiffOp{DiffOp::Type::Insert, after[static_cast<std::size_t>(--y)],}
-      );
+      reversed.push_back(DiffOp{DiffOp::Type::Insert, after[static_cast<std::size_t>(--y)]});
     } else {
-      reversed.push_back(
-        DiffOp{DiffOp::Type::Delete, before[static_cast<std::size_t>(--x)],}
-      );
+      reversed.push_back(DiffOp{DiffOp::Type::Delete, before[static_cast<std::size_t>(--x)]});
     }
   }
 
   while (x > 0 && y > 0) {
-    reversed.push_back(
-      DiffOp{DiffOp::Type::Equal, before[static_cast<std::size_t>(--x)],}
-    );
+    reversed.push_back(DiffOp{DiffOp::Type::Equal, before[static_cast<std::size_t>(--x)]});
     --y;
   }
   while (x > 0) {
-    reversed.push_back(
-      DiffOp{DiffOp::Type::Delete, before[static_cast<std::size_t>(--x)],}
-    );
+    reversed.push_back(DiffOp{DiffOp::Type::Delete, before[static_cast<std::size_t>(--x)]});
   }
   while (y > 0) {
-    reversed.push_back(
-      DiffOp{DiffOp::Type::Insert, after[static_cast<std::size_t>(--y)],}
-    );
+    reversed.push_back(DiffOp{DiffOp::Type::Insert, after[static_cast<std::size_t>(--y)]});
   }
 
   std::reverse(reversed.begin(), reversed.end());
@@ -146,12 +115,7 @@ struct Hunk {
   std::size_t end;
 };
 
-std::string coloredLine(
-  std::string_view prefix,
-  std::string_view text,
-  const char *color,
-  bool useColor
-) {
+std::string coloredLine(std::string_view prefix, std::string_view text, const char *color, bool useColor) {
   const bool colored = useColor && color != nullptr && color[0] != '\0';
   std::string out;
   if (colored) {
@@ -200,9 +164,7 @@ std::string unifiedDiff(
 
     const std::size_t changeBegin = i;
     std::size_t changeEnd = i;
-    while (
-      changeEnd < ops.size() && ops[changeEnd].type != DiffOp::Type::Equal
-    ) {
+    while (changeEnd < ops.size() && ops[changeEnd].type != DiffOp::Type::Equal) {
       ++changeEnd;
     }
 
@@ -256,10 +218,8 @@ std::string unifiedDiff(
       bStart = bLine > 0? bLine - 1: 0;
     }
 
-    const std::string aRange =
-      std::to_string(aStart) + "," + std::to_string(aCount);
-    const std::string bRange =
-      std::to_string(bStart) + "," + std::to_string(bCount);
+    const std::string aRange = std::to_string(aStart) + "," + std::to_string(aCount);
+    const std::string bRange = std::to_string(bStart) + "," + std::to_string(bCount);
     const std::string header = "@@ -" + aRange + " +" + bRange + " @@";
     out += coloredLine("", header, "\033[36m", color);
 

@@ -46,9 +46,7 @@ bool matchClass(std::string_view pattern, std::size_t &pi, char value) {
     }
     ++pi;
     char high = low;
-    if (
-      pi + 1 < pattern.size() && pattern[pi] == '-' && pattern[pi + 1] != ']'
-    ) {
+    if (pi + 1 < pattern.size() && pattern[pi] == '-' && pattern[pi + 1] != ']') {
       ++pi;
       high = pattern[pi];
       if (high == '\\' && pi + 1 < pattern.size()) {
@@ -66,12 +64,7 @@ bool matchClass(std::string_view pattern, std::size_t &pi, char value) {
   return negate? !matched: matched;
 }
 
-bool globMatchImpl(
-  std::string_view pattern,
-  std::size_t pi,
-  std::string_view path,
-  std::size_t si
-) {
+bool globMatchImpl(std::string_view pattern, std::size_t pi, std::string_view path, std::size_t si) {
   while (pi < pattern.size()) {
     if (pattern[pi] == '*') {
       const bool doubleStar = pi + 1 < pattern.size() && pattern[pi + 1] == '*';
@@ -166,10 +159,7 @@ bool matchesPattern(std::string_view pattern, std::string_view path) {
   return globMatchImpl(pattern, 0, path, 0);
 }
 
-std::string relativeString(
-  const std::filesystem::path &root,
-  const std::filesystem::path &file
-) {
+std::string relativeString(const std::filesystem::path &root, const std::filesystem::path &file) {
   std::error_code ec;
   const auto relative = std::filesystem::relative(file, root, ec);
   if (ec) {
@@ -178,18 +168,8 @@ std::string relativeString(
   return relative.generic_string();
 }
 
-void reportIoError(
-  Context &ctx,
-  const std::filesystem::path &path,
-  std::string message
-) {
-  ctx.report(
-    Diagnostic{
-      .severity = Severity::Error,
-      .path = path.string(),
-      .message = std::move(message),
-    }
-  );
+void reportIoError(Context &ctx, const std::filesystem::path &path, std::string message) {
+  ctx.report(Diagnostic{.severity = Severity::Error, .path = path.string(), .message = std::move(message)});
 }
 } // namespace
 
@@ -282,18 +262,12 @@ bool collectInputs(
       continue;
     }
 
-    auto iteratorOptions =
-      std::filesystem::directory_options::skip_permission_denied;
+    auto iteratorOptions = std::filesystem::directory_options::skip_permission_denied;
     if (followSymlinks) {
-      iteratorOptions |=
-        std::filesystem::directory_options::follow_directory_symlink;
+      iteratorOptions |= std::filesystem::directory_options::follow_directory_symlink;
     }
 
-    std::filesystem::recursive_directory_iterator iterator(
-      requestedPath,
-      iteratorOptions,
-      ec
-    );
+    std::filesystem::recursive_directory_iterator iterator(requestedPath, iteratorOptions, ec);
     if (ec) {
       reportIoError(ctx, requestedPath, "could not read directory");
       ok = false;
@@ -338,11 +312,7 @@ bool collectInputs(
   return ok;
 }
 
-bool writeFileAtomic(
-  const std::filesystem::path &path,
-  std::string_view text,
-  Context &ctx
-) {
+bool writeFileAtomic(const std::filesystem::path &path, std::string_view text, Context &ctx) {
   std::error_code ec;
   const auto permissions = std::filesystem::status(path, ec).permissions();
   ec.clear();
@@ -355,8 +325,7 @@ bool writeFileAtomic(
 #endif
 
   auto temporary = path;
-  temporary +=
-    ".cxxfmt.tmp." + std::to_string(pid) + "." + std::to_string(stamp);
+  temporary += ".cxxfmt.tmp." + std::to_string(pid) + "." + std::to_string(stamp);
 
   {
     std::ofstream file(temporary, std::ios::binary | std::ios::trunc);

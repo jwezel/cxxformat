@@ -21,10 +21,7 @@ bool isOpaqueType(std::string_view type) {
 
 bool isStringType(std::string_view type) {
   return
-    type == "string_literal"
-    || type == "raw_string_literal"
-    || type == "concatenated_string"
-    || type == "system_lib_string";
+    type == "string_literal" || type == "raw_string_literal" || type == "concatenated_string" || type == "system_lib_string";
 }
 
 bool isKeyword(std::string_view text) {
@@ -181,8 +178,7 @@ bool isOperatorText(std::string_view text) {
 
 TokenKind classifyLeaf(std::string_view type, std::string_view text) {
   if (type == "comment") {
-    return
-      text.starts_with("//")? TokenKind::LineComment: TokenKind::BlockComment;
+    return text.starts_with("//")? TokenKind::LineComment: TokenKind::BlockComment;
   }
   if (type.starts_with("preproc")) {
     return TokenKind::Preprocessor;
@@ -224,11 +220,7 @@ std::string_view nodeText(TSNode node, std::string_view source) {
   return source.substr(begin, end - begin);
 }
 
-void collectTokens(
-  TSNode node,
-  std::string_view source,
-  std::vector<Token> &tokens
-) {
+void collectTokens(TSNode node, std::string_view source, std::vector<Token> &tokens) {
   const std::uint32_t begin = ts_node_start_byte(node);
   const std::uint32_t end = ts_node_end_byte(node);
   if (begin == end) {
@@ -301,11 +293,7 @@ class FlagMarker {
     }
   }
 
-  void markDirectChildren(
-    TSNode node,
-    std::string_view text,
-    std::uint32_t flag
-  ) {
+  void markDirectChildren(TSNode node, std::string_view text, std::uint32_t flag) {
     const std::uint32_t count = ts_node_child_count(node);
     for (std::uint32_t i = 0; i < count; ++i) {
       const TSNode child = ts_node_child(node, i);
@@ -325,47 +313,28 @@ class FlagMarker {
       markDirectChildren(node, "*", TokenFlagUnaryPrefix);
       markDirectChildren(node, "&", TokenFlagUnaryPrefix);
       markDirectChildren(node, "&&", TokenFlagUnaryPrefix);
-    } else if (
-      type == "parenthesized_declarator"
-      || type == "abstract_parenthesized_declarator"
-    ) {
+    } else if (type == "parenthesized_declarator" || type == "abstract_parenthesized_declarator") {
       markDirectChildren(node, "(", TokenFlagDeclaratorParen);
       markDirectChildren(node, ")", TokenFlagDeclaratorParen);
-    } else if (
-      type == "pointer_declarator" || type == "abstract_pointer_declarator"
-    ) {
+    } else if (type == "pointer_declarator" || type == "abstract_pointer_declarator") {
       markDirectChildren(node, "*", TokenFlagDeclaratorOp);
-    } else if (
-      type == "reference_declarator" || type == "abstract_reference_declarator"
-    ) {
+    } else if (type == "reference_declarator" || type == "abstract_reference_declarator") {
       markDirectChildren(node, "&", TokenFlagDeclaratorOp);
       markDirectChildren(node, "&&", TokenFlagDeclaratorOp);
     } else if (type == "pointer_type_declarator") {
       markDirectChildren(node, "*", TokenFlagDeclaratorOp);
-    } else if (
-      type == "template_argument_list" || type == "template_parameter_list"
-    ) {
+    } else if (type == "template_argument_list" || type == "template_parameter_list") {
       markDirectChildren(node, "<", TokenFlagTemplateAngle);
       markDirectChildren(node, ">", TokenFlagTemplateAngle);
-    } else if (
-      type == "range_based_for_statement" || type == "for_range_loop"
-    ) {
+    } else if (type == "range_based_for_statement" || type == "for_range_loop") {
       markDirectChildren(node, ":", TokenFlagRangeColon | TokenFlagSpacedColon);
     } else if (type == "field_initializer_list") {
       markDirectChildren(node, ":", TokenFlagInitColon);
     } else if (type == "base_class_clause" || type == "enum_specifier") {
       markDirectChildren(node, ":", TokenFlagSpacedColon);
     } else if (type == "bitfield_clause") {
-      markDirectChildren(
-        node,
-        ":",
-        TokenFlagBitfieldColon | TokenFlagSpacedColon
-      );
-    } else if (
-      type == "case_statement"
-      || type == "labeled_statement"
-      || type == "access_specifier"
-    ) {
+      markDirectChildren(node, ":", TokenFlagBitfieldColon | TokenFlagSpacedColon);
+    } else if (type == "case_statement" || type == "labeled_statement" || type == "access_specifier") {
       markDirectChildren(node, ":", TokenFlagLabelColon);
     } else if (type == "trailing_return_type") {
       markDirectChildren(node, "->", TokenFlagTrailingArrow);
@@ -377,16 +346,9 @@ class FlagMarker {
         const TSNode child = ts_node_child(node, i);
         const std::string_view childText = nodeText(child, source_);
         if (childText == "++" || childText == "--") {
-          const std::uint32_t argBegin = ts_node_start_byte(
-            ts_node_child_by_field_name(node, "argument", 8)
-          );
+          const std::uint32_t argBegin = ts_node_start_byte(ts_node_child_by_field_name(node, "argument", 8));
           const std::uint32_t opBegin = ts_node_start_byte(child);
-          markNode(
-            child,
-            opBegin < argBegin?
-              TokenFlagUnaryPrefix:
-              TokenFlagUnaryPostfix
-          );
+          markNode(child, opBegin < argBegin? TokenFlagUnaryPrefix: TokenFlagUnaryPostfix);
         }
       }
     }

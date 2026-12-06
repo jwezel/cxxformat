@@ -19,7 +19,6 @@ struct Context;
 void dumpConfig(const Options &options, std::ostream &out);
 
 // Search for c++format.yaml / c++format.yml from start upwards.
-[[nodiscard]] std::optional<std::filesystem::path>
-findConfigFile(const std::filesystem::path &start);
+[[nodiscard]] std::optional<std::filesystem::path> findConfigFile(const std::filesystem::path &start);
 
 } // namespace cxxfmt

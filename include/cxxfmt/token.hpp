@@ -57,8 +57,7 @@ struct Token {
     return kind == TokenKind::Preprocessor;
   }
   [[nodiscard]] bool isOpaque() const noexcept {
-    return isComment() || isPreprocessor() || kind == TokenKind::String ||
-           kind == TokenKind::Character;
+    return isComment() || isPreprocessor() || kind == TokenKind::String || kind == TokenKind::Character;
   }
 };
 
