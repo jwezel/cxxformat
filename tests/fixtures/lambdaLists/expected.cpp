@@ -10,7 +10,7 @@ void f() {
   ) {
     return
       firstVeryLongParameter
-        + secondVeryLongParameter
-        + thirdVeryLongParameter;
+      + secondVeryLongParameter
+      + thirdVeryLongParameter;
   };
 }

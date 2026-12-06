@@ -282,9 +282,11 @@ Additional conventions:
 * Label-like constructs — `case`, `default`, goto labels, and access specifiers — share the indentation of their following content.
 * A blank line precedes a label when it follows content; consecutive empty labels stay adjacent.
 * A block attached to a label keeps its brace on the label line.
-* A declaration with a long initializer list breaks after `=` and puts elements one per line.
+* A braced initializer keeps its `{` on the assignment line and breaks its elements one per line.
 * Structural breaks inside calls, casts, parenthesized expressions, initializer lists, template lists, and other comma lists take priority over operator breaks.
-* Non-assignment binary operators move to the start of continuation lines; assignment operators stay at the end of the opening line.
+* Ordinary binary operators start continuation lines aligned with the first operand. Stream `<<`/`>>` chains are the exception and indent one extra level.
+* A `<<`/`>>` chain is treated as a stream when its result is discarded, a known standard stream or same-file stream-typed name is involved, or a string literal or manipulator operand is present; otherwise it is a shift.
+* `=` is a single-token assignment context: the operator stays on the line, the right-hand side is indented, and chained assignments align. A call, brace initializer, lambda, or other direct opener stays on the `=` line and breaks its own contents.
 * Multiple declarators break after the declaration type, with commas and the final semicolon kept as suffixes.
 * Template parameters/arguments, lambda captures/parameters, structured bindings, `static_assert` messages, attribute arguments, `requires` parameters, and `new` expression arguments are formatted as comma lists.
 * A long classic `for` header puts each semicolon-separated section on its own line; an `if` header with an initializer splits the initializer and condition the same way.
@@ -342,6 +344,7 @@ Developer documentation:
 * `tree-sitter-cpp` 0.23.4 rejects `= {}` default arguments. Use a concrete default such as `= ""`, or write `= Type{}`.
 * Template angle brackets and highly ambiguous declarators are handled conservatively; unusual constructs may remain on one long line.
 * Long range-`for` headers are left inline; only classic `for` headers break into sections.
+* Stream detection for `<<`/`>>` is syntactic. Custom stream types from headers may be formatted as shifts when their result is used.
 * `asm` operand lists and comma-operator expressions are not formatted as comma lists; support is deferred.
 * Formatting is token-preserving but is not verified against a compiler AST. Review changes in version control.
 * `--line-ranges`, include sorting, and gitignore integration are not implemented yet.

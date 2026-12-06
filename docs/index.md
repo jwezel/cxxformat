@@ -26,13 +26,23 @@ auto result = min(
 );
 ```
 
-Structural breaks take priority over operator breaks. Non-assignment binary
-operators lead continuation lines; assignment operators remain suffixes.
+Structural breaks take priority over operator breaks. Ordinary binary operators
+lead continuation lines aligned with the first operand; stream `<<`/`>>` chains
+are the exception and indent one extra level.
 
 ```cpp
-auto result = firstVeryLongOperandName
+auto result =
+  firstVeryLongOperandName
   + secondVeryLongOperandName
   + thirdVeryLongOperandName;
+```
+
+Assignments are single-token contexts, and chained assignment operators align:
+
+```cpp
+variableA =
+variableB =
+  aLongExpression;
 ```
 
 ## Workflow

@@ -197,13 +197,104 @@ TEST_CASE("structural breaks take priority over operators") {
   options.maxLineLength = 60;
   const std::string input =
       "void f() {\n"
-      "  const std::size_t spaces = static_cast<std::size_t>(indent_) * "
-      "indentWidth_;\n"
+      "  const std::size_t spaces = "
+      "static_cast<std::size_t>(veryLongIndentName) * "
+      "anotherVeryLongWidthName;\n"
       "}\n";
   const auto result = formatSource(options, input, "structure.cpp");
   REQUIRE(result.ok);
   CHECK(result.text.find(
-            "static_cast<std::size_t>(\n    indent_\n  ) * indentWidth_;") !=
+            "static_cast<std::size_t>(\n      veryLongIndentName\n    ) * "
+            "anotherVeryLongWidthName;") != std::string::npos);
+  CHECK(tokenTexts(input) == tokenTexts(result.text));
+}
+
+TEST_CASE("stream chains keep indented continuation lines") {
+  Options options = defaultOptions();
+  options.maxLineLength = 40;
+  const std::string input = R"(void f() {
+  std::cout << "Just like " << this << "
+";
+  conditionOneVeryLongName && conditionTwoVeryLongName || conditionThreeVeryLongName;
+}
+)";
+  const std::string expected = R"(void f() {
+  std::cout
+    << "Just like "
+    << this
+    << "
+";
+  conditionOneVeryLongName
+  && conditionTwoVeryLongName
+  || conditionThreeVeryLongName;
+}
+)";
+  const auto result = formatSource(options, input, "operators.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text == expected);
+  CHECK(tokenTexts(input) == tokenTexts(result.text));
+}
+
+TEST_CASE("assignments and assignment chains") {
+  Options options = defaultOptions();
+  options.maxLineLength = 40;
+  const std::string input = R"(void f() {
+  std::string line = source.substr(position, newline == std::string::npos ? std::string::npos : newline - position);
+  result = firstVeryLongOperandName + secondVeryLongOperandName;
+  variableA = variableB = aLongExpression;
+  auto callback = [firstVeryLongName, secondVeryLongName](int first, int second) { return first + second; };
+}
+)";
+  const std::string expected = R"(void f() {
+  std::string line = source.substr(
+    position,
+    newline == std::string::npos?
+      std::string::npos:
+      newline - position
+  );
+  result =
+    firstVeryLongOperandName
+    + secondVeryLongOperandName;
+  variableA =
+  variableB =
+    aLongExpression;
+  auto callback = [
+    firstVeryLongName,
+    secondVeryLongName
+  ](int first, int second) {
+    return first + second;
+  };
+}
+)";
+  const auto result = formatSource(options, input, "assignments.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text == expected);
+  CHECK(tokenTexts(input) == tokenTexts(result.text));
+  const auto second = formatSource(options, result.text, "assignments.cpp");
+  REQUIRE(second.ok);
+  CHECK(second.text == result.text);
+}
+
+TEST_CASE("stream types are detected locally") {
+  Options options = defaultOptions();
+  options.maxLineLength = 30;
+  const std::string input =
+      "void f(std::ostream & outputStream, std::istream & inputStream) {\n"
+      "  if (outputStream << aVeryLongValueName) {\n"
+      "  }\n"
+      "  while (inputStream >> aVeryLongValueName) {\n"
+      "  }\n"
+      "  int shifted = firstVeryLongValueName << secondVeryLongValueName;\n"
+      "}\n";
+  const auto result = formatSource(options, input, "streams.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text.find(
+            "outputStream\n      << aVeryLongValueName") !=
+        std::string::npos);
+  CHECK(result.text.find(
+            "inputStream\n      >> aVeryLongValueName") != std::string::npos);
+  CHECK(result.text.find(
+            "firstVeryLongValueName\n    << secondVeryLongValueName") !=
         std::string::npos);
   CHECK(tokenTexts(input) == tokenTexts(result.text));
 }

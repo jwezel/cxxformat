@@ -285,7 +285,8 @@ bool collectInputs(
       continue;
     }
 
-    auto iteratorOptions = std::filesystem::directory_options::skip_permission_denied;
+    auto iteratorOptions =
+      std::filesystem::directory_options::skip_permission_denied;
     if (followSymlinks) {
       iteratorOptions |=
         std::filesystem::directory_options::follow_directory_symlink;
@@ -357,9 +358,8 @@ bool writeFileAtomic(
 #endif
 
   auto temporary = path;
-  temporary += ".cxxfmt.tmp." + std::to_string(pid) + "." + std::to_string(
-    stamp
-  );
+  temporary +=
+    ".cxxfmt.tmp." + std::to_string(pid) + "." + std::to_string(stamp);
 
   {
     std::ofstream file(temporary, std::ios::binary | std::ios::trunc);

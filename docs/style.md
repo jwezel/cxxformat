@@ -160,36 +160,63 @@ When an expression does not fit and offers both a structural break and an
 operator break, the structural break wins.
 
 ```cpp
-const std::size_t spaces = static_cast<std::size_t>(
-  indent_
-) * indentWidth_;
+const std::size_t spaces =
+  static_cast<std::size_t>(
+    veryLongIndentName
+  ) * anotherVeryLongWidthName;
 ```
 
 Only when no suitable structural break exists is the expression split at an
 operator.
 
-Non-assignment binary operators move to the start of continuation lines:
+Ordinary binary operators move to the start of continuation lines and align
+with the first operand:
 
 ```cpp
-firstLongOperand
-  + secondLongOperand
-  + thirdLongOperand;
+condition1
+&& condition2
+|| condition3;
 ```
 
+Stream insertion and extraction chains are the exception. They indent their
+continuation lines one extra level:
+
 ```cpp
-outputStream
-  << "There are "
-  << l.size()
-  << " items in "
-  << l
+std::cout
+  << "Just like "
+  << this
   << "\n";
 ```
 
-Assignment operators remain at the end of the opening line:
+A `<<` or `>>` chain is treated as a stream when its result is discarded, a
+known standard stream is involved, a same-file name has a standard stream type,
+or an operand is a string literal or a standard manipulator. Otherwise it is a
+shift.
+
+Assignment is a single-token context. The `=` stays at the end of the opening
+line and the right-hand side is indented one level. A call, brace initializer,
+lambda, parenthesized expression, or other direct opener on the right-hand side
+stays on the `=` line and breaks its own contents.
+
+```cpp
+std::string line = source.substr(
+  position,
+  ...
+);
+```
 
 ```cpp
 result =
-  firstLongOperand + secondLongOperand;
+  firstLongOperand
+  + secondLongOperand;
+```
+
+Chained assignments align their operators:
+
+```cpp
+variableA =
+variableB =
+  aLongExpression;
 ```
 
 ## Declarator lists
@@ -337,10 +364,10 @@ Widget::Widget(int width, int height): width_(width), height_(height) {}
 
 Otherwise the signature breaks, the colon stays attached to the closing `)`, and members are written one per line.
 
-## Initializers
+## Braced initializers
 
-A declaration whose initializer does not fit breaks after `=` and formats the
-initializer as a normal delimited context:
+A braced initializer keeps its `{` on the assignment line and breaks its
+elements one per line:
 
 ```cpp
 static const std::unordered_set<std::string_view> operators = {

@@ -33,37 +33,53 @@ through the pipeline. Avoid global runtime state.
 diagnostics safely. Tests can call `formatSource` with only `Options` and a
 source buffer.
 
-## D003: Non-assignment binary operators lead continuation lines
+## D003: Ordinary binary operators lead continuation lines
 
 **Status:** accepted
 
 **Context:** Broken binary expressions need a consistent operator position.
 
-**Decision:** Put non-assignment binary operators at the start of continuation
-lines. This applies to every non-assignment operator, including `<<`, `>>`,
-bit shifts, comparisons, and logical operators.
+**Decision:** Put ordinary non-assignment binary operators at the start of
+continuation lines, aligned with the first operand. Stream insertion and
+extraction chains (`<<` and `>>`) are the exception: they indent continuation
+lines one extra level.
 
-**Consequences:** There is no stream-specific special case. Code such as
-`stream << value` follows the same rule as arithmetic and shift expressions.
+**Consequences:** Logical, arithmetic, comparison, and bit-shift operators
+align with the first operand. Stream chains read as indented insertion lists.
 
-## D004: Assignment operators remain suffixes
+## D004: Assignment is a single-token context
 
 **Status:** accepted
 
-**Context:** Assignments have a strong left-to-right shape and read better when
-the operator stays with the left-hand side.
+**Context:** Assignments read best when the operator stays with the left-hand
+side and the value is visibly separate.
 
 **Decision:** Keep assignment operators at the end of the opening line and
-indent the right-hand side.
+indent the right-hand side. A direct call, brace initializer, lambda,
+parenthesized expression, or other opener on the right-hand side stays on the
+`=` line and breaks its own contents. Chained assignment operators align at the
+same indentation; only the final right-hand side is indented.
 
-**Consequences:** Initializers and assignments use:
+**Consequences:** Assignments use:
 
 ```cpp
+std::string line = source.substr(
+  position,
+  ...
+);
+
 result =
-  firstLongOperand + secondLongOperand;
+  firstLongOperand
+  + secondLongOperand;
+
+variableA =
+variableB =
+  aLongExpression;
 ```
 
-This differs from the leading style used for non-assignment operators.
+The `=` rule applies only to assignment expressions and variable
+initialization, not to default arguments, aliases, enum values, or other uses
+of `=`.
 
 ## D005: Structural breaks outrank operator breaks
 
@@ -219,3 +235,42 @@ destination before the rename.
 
 **Consequences:** Failed writes clean up the temporary file. The original file
 is replaced only after the new content is complete.
+
+## D015: Stream detection is syntactic
+
+**Status:** accepted
+
+**Context:** The formatter uses tree-sitter and has no compiler type
+information, so it cannot reliably distinguish every stream insertion from
+every shift.
+
+**Decision:** Classify a `<<` or `>>` chain as a stream when any of these hold:
+
+* the result is discarded, as in an expression statement or `for` update;
+* the leftmost operand is a known standard stream object;
+* the leftmost operand is a same-file name declared with a standard stream
+  type, or a simple `auto` alias of one;
+* an operand is a string literal or a standard manipulator.
+
+Otherwise, treat the operator as an ordinary shift.
+
+**Consequences:** Discarded streaming and ordinary standard streams are
+handled without type information. Custom stream types from headers, aliases
+from headers, and `auto` values deduced from function returns may still be
+formatted as shifts when their result is used.
+
+## D016: Direct RHS openers outrank the `=` break
+
+**Status:** accepted
+
+**Context:** Assignments with a direct delimited right-hand side already have a
+natural context opener.
+
+**Decision:** Break after `=` only when the top-level right-hand side is not a
+call, parenthesized expression, initializer list, compound literal, lambda, or
+`new` expression with placement/arguments. Binary, ternary, unary, and other
+non-delimited right-hand sides break after `=` first.
+
+**Consequences:** Calls, braces, and lambdas keep their opener on the assignment
+line. Nested delimiters inside a binary right-hand side do not override the
+`=` break.

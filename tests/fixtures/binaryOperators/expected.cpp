@@ -1,5 +1,6 @@
 void f() {
-  int result = firstVeryLongOperandName
+  int result =
+    firstVeryLongOperandName
     + secondVeryLongOperandName
     + thirdVeryLongOperandName;
   outputStream
@@ -10,5 +11,5 @@ void f() {
     << "\n";
   result =
     firstVeryLongOperandName
-      + secondVeryLongOperandName;
+    + secondVeryLongOperandName;
 }

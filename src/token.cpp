@@ -12,19 +12,19 @@ namespace {
 bool isOpaqueType(std::string_view type) {
   return
     type == "comment"
-      || type == "string_literal"
-      || type == "raw_string_literal"
-      || type == "char_literal"
-      || type == "concatenated_string"
-      || type == "system_lib_string" || type.starts_with("preproc");
+    || type == "string_literal"
+    || type == "raw_string_literal"
+    || type == "char_literal"
+    || type == "concatenated_string"
+    || type == "system_lib_string" || type.starts_with("preproc");
 }
 
 bool isStringType(std::string_view type) {
   return
     type == "string_literal"
-      || type == "raw_string_literal"
-      || type == "concatenated_string"
-      || type == "system_lib_string";
+    || type == "raw_string_literal"
+    || type == "concatenated_string"
+    || type == "system_lib_string";
 }
 
 bool isKeyword(std::string_view text) {
@@ -198,11 +198,11 @@ TokenKind classifyLeaf(std::string_view type, std::string_view text) {
   }
   if (
     type == "identifier"
-      || type == "field_identifier"
-      || type == "type_identifier"
-      || type == "namespace_identifier"
-      || type == "statement_identifier"
-      || type == "destructor_name"
+    || type == "field_identifier"
+    || type == "type_identifier"
+    || type == "namespace_identifier"
+    || type == "statement_identifier"
+    || type == "destructor_name"
   ) {
     return TokenKind::Identifier;
   }
@@ -350,8 +350,8 @@ class FlagMarker {
       );
     } else if (
       type == "case_statement"
-        || type == "labeled_statement"
-        || type == "access_specifier"
+      || type == "labeled_statement"
+      || type == "access_specifier"
     ) {
       markDirectChildren(node, ":", TokenFlagLabelColon);
     } else if (type == "trailing_return_type") {

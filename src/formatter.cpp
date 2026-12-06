@@ -31,11 +31,11 @@ bool isWordKind(TokenKind kind) {
 bool isControlKeyword(std::string_view text) {
   return
     text == "if"
-      || text == "for"
-      || text == "while"
-      || text == "switch"
-      || text == "catch"
-      || text == "requires";
+    || text == "for"
+    || text == "while"
+    || text == "switch"
+    || text == "catch"
+    || text == "requires";
 }
 
 bool isSpacedOperator(std::string_view text) {
@@ -84,16 +84,173 @@ bool isSpacedOperator(std::string_view text) {
 bool isAssignmentOperator(std::string_view text) {
   return
     text == "="
-      || text == "+="
-      || text == "-="
-      || text == "*="
-      || text == "/="
-      || text == "%="
-      || text == "&="
-      || text == "|="
-      || text == "^="
-      || text == "<<="
-      || text == ">>=";
+    || text == "+="
+    || text == "-="
+    || text == "*="
+    || text == "/="
+    || text == "%="
+    || text == "&="
+    || text == "|="
+    || text == "^="
+    || text == "<<="
+    || text == ">>=";
+}
+
+bool isStreamOperator(std::string_view text) {
+  return text == "<<" || text == ">>";
+}
+
+bool isStringLiteralType(std::string_view type) {
+  return
+    type == "string_literal"
+    || type == "raw_string_literal"
+    || type == "concatenated_string"
+    || type == "char_literal";
+}
+
+bool isStreamObjectText(std::string_view text) {
+  static const std::unordered_set<std::string_view> objects = {
+    "std::cout",
+    "std::cerr",
+    "std::clog",
+    "std::wcout",
+    "std::wcerr",
+    "std::wclog",
+    "std::cin",
+    "std::wcin",
+    "cout",
+    "cerr",
+    "clog",
+    "wcout",
+    "wcerr",
+    "wclog",
+    "cin",
+    "wcin",
+  };
+  if (text.starts_with("::")) {
+    text.remove_prefix(2);
+  }
+  return objects.contains(text);
+}
+
+bool isStreamTypeName(std::string_view text) {
+  static const std::unordered_set<std::string_view> names = {
+    "ostream",
+    "wostream",
+    "istream",
+    "wistream",
+    "iostream",
+    "wiostream",
+    "ostringstream",
+    "wostringstream",
+    "istringstream",
+    "wistringstream",
+    "stringstream",
+    "wstringstream",
+    "ofstream",
+    "wofstream",
+    "ifstream",
+    "wifstream",
+    "fstream",
+    "wfstream",
+    "osyncstream",
+    "wosyncstream",
+    "spanstream",
+    "wspanstream",
+    "ispanstream",
+    "wispanstream",
+    "ospanstream",
+    "wospanstream",
+    "basic_ostream",
+    "basic_istream",
+    "basic_iostream",
+    "basic_ostringstream",
+    "basic_istringstream",
+    "basic_stringstream",
+    "basic_ofstream",
+    "basic_ifstream",
+    "basic_fstream",
+    "basic_osyncstream",
+    "basic_spanstream",
+    "basic_ispanstream",
+    "basic_ospanstream",
+  };
+  return names.contains(text);
+}
+
+bool isManipulatorText(std::string_view text) {
+  static const std::unordered_set<std::string_view> manipulators = {
+    "std::endl",
+    "std::ends",
+    "std::flush",
+    "std::ws",
+    "std::hex",
+    "std::dec",
+    "std::oct",
+    "std::fixed",
+    "std::scientific",
+    "std::boolalpha",
+    "std::noboolalpha",
+    "std::showbase",
+    "std::noshowbase",
+    "std::showpoint",
+    "std::noshowpoint",
+    "std::showpos",
+    "std::noshowpos",
+    "std::skipws",
+    "std::noskipws",
+    "std::uppercase",
+    "std::nouppercase",
+    "std::unitbuf",
+    "std::nounitbuf",
+    "std::internal",
+    "std::left",
+    "std::right",
+    "std::setw",
+    "std::setfill",
+    "std::setprecision",
+    "std::setbase",
+    "std::put_time",
+    "std::get_time",
+    "std::quoted",
+    "endl",
+    "ends",
+    "flush",
+    "ws",
+    "hex",
+    "dec",
+    "oct",
+    "fixed",
+    "scientific",
+    "boolalpha",
+    "noboolalpha",
+    "showbase",
+    "noshowbase",
+    "showpoint",
+    "noshowpoint",
+    "showpos",
+    "noshowpos",
+    "skipws",
+    "noskipws",
+    "uppercase",
+    "nouppercase",
+    "unitbuf",
+    "nounitbuf",
+    "internal",
+    "left",
+    "right",
+    "setw",
+    "setfill",
+    "setprecision",
+    "setbase",
+    "put_time",
+    "get_time",
+    "quoted",
+  };
+  if (text.starts_with("::")) {
+    text.remove_prefix(2);
+  }
+  return manipulators.contains(text);
 }
 
 class Writer {
@@ -130,9 +287,8 @@ class Writer {
       return;
     }
     if (lineStart_) {
-      const std::size_t spaces = static_cast<std::size_t>(
-        indent_
-      ) * indentWidth_;
+      const std::size_t spaces =
+        static_cast<std::size_t>(indent_) * indentWidth_;
       buffer_.append(spaces, ' ');
       column_ = spaces;
       lineStart_ = false;
@@ -154,9 +310,8 @@ class Writer {
 
   void startLine() {
     if (lineStart_) {
-      const std::size_t spaces = static_cast<std::size_t>(
-        indent_
-      ) * indentWidth_;
+      const std::size_t spaces =
+        static_cast<std::size_t>(indent_) * indentWidth_;
       buffer_.append(spaces, ' ');
       column_ = spaces;
       lineStart_ = false;
@@ -181,9 +336,9 @@ class Writer {
   void space() {
     if (
       !lineStart_
-        && !buffer_.empty()
-        && buffer_.back() != ' '
-        && buffer_.back() != '\n'
+      && !buffer_.empty()
+      && buffer_.back() != ' '
+      && buffer_.back() != '\n'
     ) {
       buffer_.push_back(' ');
       ++column_;
@@ -243,6 +398,9 @@ class Formatter {
     out_(options.indentWidth)
   {
     root_ = root;
+    collectStreamAliases();
+    collectSymbols(false);
+    collectSymbols(true);
   }
 
   std::string run() {
@@ -252,6 +410,15 @@ class Formatter {
   }
 
   private:
+  enum class BinaryStyle { Ordinary, Stream };
+
+  struct Symbol {
+    std::string name;
+    std::uint32_t begin = 0;
+    std::uint32_t end = 0;
+    bool stream = false;
+  };
+
   enum class DeclKind {
     None,
     Comment,
@@ -383,10 +550,10 @@ class Formatter {
   }
 
   [[nodiscard]] bool sameLine(TSNode left, TSNode right) const {
-    return
-      !isNull(
-        left
-      ) && !isNull(right) && ts_node_end_point(left).row == ts_node_start_point(right).row;
+    if (isNull(left) || isNull(right)) {
+      return false;
+    }
+    return ts_node_end_point(left).row == ts_node_start_point(right).row;
   }
 
   [[nodiscard]] std::size_t blankLinesBetween(
@@ -473,7 +640,7 @@ class Formatter {
         isWordKind(
           previous.kind
         ) || p == ")" || p == "]" || p == ">" || p == "(" || p == "["
-          || p == "{"
+        || p == "{"
       ) {
         return false;
       }
@@ -482,10 +649,10 @@ class Formatter {
     if (c == "{") {
       if (
         p == "return"
-          || p == "co_return"
-          || p == "throw"
-          || p == ")"
-          || p == "]"
+        || p == "co_return"
+        || p == "throw"
+        || p == ")"
+        || p == "]"
       ) {
         return true;
       }
@@ -514,10 +681,10 @@ class Formatter {
         (
           previous.flags & (
             TokenFlagRangeColon
-              | TokenFlagBitfieldColon
-              | TokenFlagSpacedColon
-              | TokenFlagInitColon
-              | TokenFlagTernaryColon
+            | TokenFlagBitfieldColon
+            | TokenFlagSpacedColon
+            | TokenFlagInitColon
+            | TokenFlagTernaryColon
           )
         ) != 0
       ) {
@@ -545,13 +712,13 @@ class Formatter {
     }
     if (
       c == "::"
-        || c == "."
-        || c == "->"
-        || c == "->*"
-        || p == "::"
-        || p == "."
-        || p == "->"
-        || p == "->*"
+      || c == "."
+      || c == "->"
+      || c == "->*"
+      || p == "::"
+      || p == "."
+      || p == "->"
+      || p == "->*"
     ) {
       return false;
     }
@@ -567,12 +734,12 @@ class Formatter {
     if (c == "!" || c == "~") {
       if (
         p == "("
-          || p == "["
-          || p == "{"
-          || p == ","
-          || p == ";"
-          || p == "::"
-          || p == "."
+        || p == "["
+        || p == "{"
+        || p == ","
+        || p == ";"
+        || p == "::"
+        || p == "."
       ) {
         return false;
       }
@@ -667,6 +834,548 @@ class Formatter {
     }
   }
 
+  [[nodiscard]] static std::string_view trimView(std::string_view text) {
+    while (
+      !text.empty() && std::isspace(static_cast<unsigned char>(text.front()))
+    ) {
+      text.remove_prefix(1);
+    }
+    while (
+      !text.empty() && std::isspace(static_cast<unsigned char>(text.back()))
+    ) {
+      text.remove_suffix(1);
+    }
+    return text;
+  }
+
+  [[nodiscard]] static std::string_view typeBaseName(std::string_view text) {
+    text = trimView(text);
+    while (!text.empty()) {
+      const auto end = text.find_first_of(" \t");
+      if (end == std::string_view::npos) {
+        break;
+      }
+      const auto word = text.substr(0, end);
+      if (
+        word != "const"
+        && word != "volatile"
+        && word != "mutable"
+        && word != "struct"
+        && word != "class"
+        && word != "typename"
+      ) {
+        break;
+      }
+      text = trimView(text.substr(end));
+    }
+    while (!text.empty()) {
+      if (text.ends_with(" const")) {
+        text = trimView(text.substr(0, text.size() - 6));
+      } else if (text.ends_with(" volatile")) {
+        text = trimView(text.substr(0, text.size() - 9));
+      } else if (text.ends_with(" mutable")) {
+        text = trimView(text.substr(0, text.size() - 8));
+      } else {
+        break;
+      }
+    }
+    if (const auto angle = text.find('<'); angle != std::string_view::npos) {
+      text = text.substr(0, angle);
+    }
+    if (const auto colon = text.rfind("::"); colon != std::string_view::npos) {
+      text = text.substr(colon + 2);
+    }
+    return trimView(text);
+  }
+
+  [[nodiscard]] bool isStreamTypeText(std::string_view text) const {
+    const auto base = typeBaseName(text);
+    if (isStreamTypeName(base)) {
+      return true;
+    }
+    return streamAliases_.contains(std::string(base));
+  }
+
+  [[nodiscard]] static bool isAutoTypeText(std::string_view text) {
+    const auto base = typeBaseName(text);
+    return base == "auto" || base.starts_with("decltype(auto)");
+  }
+
+  [[nodiscard]] bool isStreamTypeNode(TSNode node) const {
+    if (isNull(node)) {
+      return false;
+    }
+    const std::string inlineText = renderInline(node);
+    if (!inlineText.empty() && isStreamTypeText(inlineText)) {
+      return true;
+    }
+    return isStreamTypeText(textOf(node));
+  }
+
+  [[nodiscard]] bool isAutoTypeNode(TSNode node) const {
+    if (isNull(node)) {
+      return false;
+    }
+    const std::string inlineText = renderInline(node);
+    if (!inlineText.empty() && isAutoTypeText(inlineText)) {
+      return true;
+    }
+    return isAutoTypeText(textOf(node));
+  }
+
+  [[nodiscard]] std::string_view declaratorName(TSNode declarator) const {
+    if (isNull(declarator)) {
+      return {};
+    }
+    const std::string_view type = typeOf(declarator);
+    if (
+      type == "identifier"
+      || type == "field_identifier"
+      || type == "type_identifier"
+    ) {
+      return textOf(declarator);
+    }
+    if (type == "init_declarator") {
+      return declaratorName(field(declarator, "declarator", 10));
+    }
+    if (
+      type == "reference_declarator"
+      || type == "pointer_declarator"
+      || type == "array_declarator"
+      || type == "parenthesized_declarator"
+    ) {
+      for (const auto & child : namedChildren(declarator)) {
+        const auto name = declaratorName(child);
+        if (!name.empty()) {
+          return name;
+        }
+      }
+    }
+    return {};
+  }
+
+  void collectDeclarators(TSNode node, std::vector<TSNode> & declarators) const {
+    for (const auto & child : allChildren(node)) {
+      const std::string_view type = typeOf(child);
+      if (
+        type == "init_declarator"
+        || type == "identifier"
+        || type == "field_identifier"
+        || type == "reference_declarator"
+        || type == "pointer_declarator"
+        || type == "array_declarator"
+        || type == "parenthesized_declarator"
+      ) {
+        declarators.push_back(child);
+      }
+    }
+  }
+
+  [[nodiscard]] TSNode declaratorScope(TSNode node) const {
+    if (typeOf(node) == "for_range_loop") {
+      return node;
+    }
+    const bool parameter = typeOf(node) == "parameter_declaration";
+    TSNode current = ts_node_parent(node);
+    while (!isNull(current)) {
+      const std::string_view type = typeOf(current);
+      if (parameter) {
+        if (
+          type == "function_definition"
+          || type == "lambda_expression"
+          || type == "catch_clause"
+        ) {
+          return current;
+        }
+      } else if (
+        type == "compound_statement"
+        || type == "field_declaration_list"
+        || type == "for_statement"
+        || type == "if_statement"
+        || type == "while_statement"
+        || type == "switch_statement"
+        || type == "translation_unit"
+      ) {
+        return current;
+      }
+      current = ts_node_parent(current);
+    }
+    return parameter? TSNode{}: root_;
+  }
+
+  void addSymbol(TSNode scope, std::string_view name, bool stream) {
+    if (isNull(scope) || name.empty()) {
+      return;
+    }
+    symbols_.push_back(
+      Symbol{
+        .name = std::string(name),
+        .begin = ts_node_start_byte(scope),
+        .end = ts_node_end_byte(scope),
+        .stream = stream,
+      }
+    );
+  }
+
+  void collectStreamAliases() {
+    collectStreamAliasesIn(root_);
+  }
+
+  void collectStreamAliasesIn(TSNode node) {
+    if (isNull(node)) {
+      return;
+    }
+    const std::string_view type = typeOf(node);
+    if (type == "alias_declaration") {
+      const auto name = field(node, "name", 4);
+      const auto underlying = field(node, "type", 4);
+      if (
+        !isNull(name) && !isNull(underlying) && isStreamTypeNode(underlying)
+      ) {
+        streamAliases_.insert(std::string(textOf(name)));
+      }
+    } else if (type == "type_definition") {
+      const auto underlying = field(node, "type", 4);
+      const auto declarator = field(node, "declarator", 10);
+      const bool hasUnderlying = !isNull(underlying);
+      const bool hasDeclarator = !isNull(declarator);
+      if (hasUnderlying && hasDeclarator && isStreamTypeNode(underlying)) {
+        const auto name = declaratorName(declarator);
+        if (!name.empty()) {
+          streamAliases_.insert(std::string(name));
+        }
+      }
+    }
+    for (const auto & child : allChildren(node)) {
+      collectStreamAliasesIn(child);
+    }
+  }
+
+  void collectSymbols(bool autoOnly) {
+    collectSymbolsIn(root_, autoOnly);
+  }
+
+  void collectSymbolsIn(TSNode node, bool autoOnly) {
+    if (isNull(node)) {
+      return;
+    }
+    const std::string_view type = typeOf(node);
+    if (type == "declaration" || type == "field_declaration") {
+      const auto typeNode = field(node, "type", 4);
+      const bool autoType = !isNull(typeNode) && isAutoTypeNode(typeNode);
+      if (autoType == autoOnly) {
+        const bool streamType = !autoType && isStreamTypeNode(typeNode);
+        std::vector<TSNode> declarators;
+        collectDeclarators(node, declarators);
+        for (const auto & declarator : declarators) {
+          const auto name = declaratorName(declarator);
+          if (name.empty()) {
+            continue;
+          }
+          bool stream = streamType;
+          if (autoType && typeOf(declarator) == "init_declarator") {
+            const auto value = field(declarator, "value", 5);
+            stream = !isNull(value) && isKnownStreamExpression(value);
+          }
+          addSymbol(declaratorScope(node), name, stream);
+        }
+      }
+    } else if (type == "parameter_declaration" && !autoOnly) {
+      const auto typeNode = field(node, "type", 4);
+      const auto declarator = field(node, "declarator", 10);
+      if (!isNull(typeNode) && !isNull(declarator)) {
+        const auto name = declaratorName(declarator);
+        if (!name.empty()) {
+          addSymbol(declaratorScope(node), name, isStreamTypeNode(typeNode));
+        }
+      }
+    } else if (type == "for_range_loop" && !autoOnly) {
+      const auto typeNode = field(node, "type", 4);
+      const auto declarator = field(node, "declarator", 10);
+      if (!isNull(typeNode) && !isNull(declarator)) {
+        const auto name = declaratorName(declarator);
+        if (!name.empty()) {
+          addSymbol(node, name, isStreamTypeNode(typeNode));
+        }
+      }
+    }
+    for (const auto & child : allChildren(node)) {
+      collectSymbolsIn(child, autoOnly);
+    }
+  }
+
+  [[nodiscard]] std::string_view expressionName(TSNode node) const {
+    if (isNull(node)) {
+      return {};
+    }
+    const std::string_view type = typeOf(node);
+    if (
+      type == "identifier"
+      || type == "field_identifier"
+      || type == "type_identifier"
+    ) {
+      return textOf(node);
+    }
+    if (type == "qualified_identifier") {
+      return expressionName(field(node, "name", 4));
+    }
+    if (type == "field_expression") {
+      return expressionName(field(node, "field", 5));
+    }
+    if (type == "parenthesized_expression" || type == "pointer_expression") {
+      const auto argument = field(node, "argument", 8);
+      if (!isNull(argument)) {
+        return expressionName(argument);
+      }
+      const auto children = namedChildren(node);
+      if (!children.empty()) {
+        return expressionName(children.front());
+      }
+    }
+    return {};
+  }
+
+  [[nodiscard]] bool isKnownStreamName(TSNode node) const {
+    const auto name = expressionName(node);
+    if (name.empty()) {
+      return false;
+    }
+    const std::uint32_t position = ts_node_start_byte(node);
+    const Symbol * best = nullptr;
+    for (const auto & symbol : symbols_) {
+      if (symbol.name != name) {
+        continue;
+      }
+      if (position < symbol.begin || position >= symbol.end) {
+        continue;
+      }
+      if (
+        best == nullptr || symbol.end - symbol.begin < best->end - best->begin
+      ) {
+        best = &symbol;
+      }
+    }
+    return best != nullptr && best->stream;
+  }
+
+  [[nodiscard]] bool isKnownStreamObjectNode(TSNode node) const {
+    if (isNull(node)) {
+      return false;
+    }
+    const std::string inlineText = renderInline(node);
+    if (!inlineText.empty() && isStreamObjectText(inlineText)) {
+      return true;
+    }
+    return isStreamObjectText(textOf(node));
+  }
+
+  [[nodiscard]] bool isKnownStreamExpression(TSNode node) const {
+    if (isNull(node)) {
+      return false;
+    }
+    if (isKnownStreamObjectNode(node) || isKnownStreamName(node)) {
+      return true;
+    }
+    const std::string_view type = typeOf(node);
+    if (type == "parenthesized_expression") {
+      const auto children = namedChildren(node);
+      return !children.empty() && isKnownStreamExpression(children.front());
+    }
+    return false;
+  }
+
+  [[nodiscard]] bool isStringHint(TSNode node) const {
+    if (isNull(node)) {
+      return false;
+    }
+    if (isStringLiteralType(typeOf(node))) {
+      return true;
+    }
+    const std::string inlineText = renderInline(node);
+    if (!inlineText.empty() && isManipulatorText(inlineText)) {
+      return true;
+    }
+    if (typeOf(node) == "call_expression") {
+      const auto function = field(node, "function", 8);
+      const std::string functionText = renderInline(function);
+      return !functionText.empty() && isManipulatorText(functionText);
+    }
+    return false;
+  }
+
+  [[nodiscard]] bool sameNode(TSNode left, TSNode right) const {
+    if (isNull(left) || isNull(right)) {
+      return false;
+    }
+    const bool sameStart =
+      ts_node_start_byte(left) == ts_node_start_byte(right);
+    const bool sameEnd = ts_node_end_byte(left) == ts_node_end_byte(right);
+    return sameStart && sameEnd && typeOf(left) == typeOf(right);
+  }
+
+  [[nodiscard]] bool isDiscardedResult(TSNode node) const {
+    if (isNull(node)) {
+      return false;
+    }
+    const TSNode parent = ts_node_parent(node);
+    if (isNull(parent)) {
+      return false;
+    }
+    const std::string_view type = typeOf(parent);
+    if (type == "expression_statement") {
+      for (const auto & child : namedChildren(parent)) {
+        if (!isComment(child)) {
+          return sameNode(child, node);
+        }
+      }
+      return false;
+    }
+    if (type == "for_statement") {
+      return sameNode(field(parent, "update", 6), node);
+    }
+    if (type == "parenthesized_expression") {
+      return isDiscardedResult(parent);
+    }
+    return false;
+  }
+
+  [[nodiscard]] bool isDelimitedRhs(TSNode node) const {
+    if (isNull(node)) {
+      return false;
+    }
+    const std::string_view type = typeOf(node);
+    if (
+      type == "parenthesized_expression"
+      || type == "initializer_list"
+      || type == "compound_literal_expression"
+      || type == "lambda_expression"
+    ) {
+      return true;
+    }
+    if (type == "call_expression") {
+      return true;
+    }
+    if (type == "new_expression") {
+      const auto placement = field(node, "placement", 9);
+      const auto arguments = field(node, "arguments", 9);
+      return !isNull(placement) || !isNull(arguments);
+    }
+    if (type == "requires_expression") {
+      const auto parameters = field(node, "parameters", 10);
+      const auto requirements = field(node, "requirements", 12);
+      return !isNull(parameters) || !isNull(requirements);
+    }
+    return false;
+  }
+
+  void formatInitializer(TSNode value, int indent) {
+    if (isDelimitedRhs(value)) {
+      out_.write(" = ");
+      formatExpression(value, indent);
+      return;
+    }
+    out_.write(" =");
+    out_.newline();
+    out_.setIndent(indent + 1);
+    formatExpression(value, indent + 1);
+  }
+
+  void collectAssignmentChain(
+    TSNode node,
+    std::vector<TSNode> & operands,
+    std::vector<std::string_view> & operators
+  ) const {
+    if (typeOf(node) == "assignment_expression") {
+      const auto left = field(node, "left", 4);
+      const auto right = field(node, "right", 5);
+      const std::string_view op = binaryOperator(node);
+      if (!isNull(left) && !isNull(right) && isAssignmentOperator(op)) {
+        collectAssignmentChain(left, operands, operators);
+        operators.push_back(op);
+        collectAssignmentChain(right, operands, operators);
+        return;
+      }
+    }
+    operands.push_back(node);
+  }
+
+  void formatAssignmentChain(TSNode node, int indent) {
+    std::vector<TSNode> operands;
+    std::vector<std::string_view> operators;
+    collectAssignmentChain(node, operands, operators);
+    if (operands.size() < 2) {
+      writeInlineOrRaw(node);
+      return;
+    }
+
+    const TSNode value = operands.back();
+    const bool delimited = isDelimitedRhs(value);
+    for (std::size_t i = 0; i + 2 < operands.size(); ++i) {
+      out_.setIndent(indent);
+      formatBrokenExpression(operands[i], indent);
+      out_.space();
+      out_.write(operators[i]);
+      out_.newline();
+    }
+
+    const std::size_t last = operands.size() - 2;
+    out_.setIndent(indent);
+    formatBrokenExpression(operands[last], indent);
+    out_.space();
+    out_.write(operators[last]);
+    if (delimited) {
+      out_.space();
+      formatBrokenExpression(value, indent);
+    } else {
+      out_.newline();
+      out_.setIndent(indent + 1);
+      formatBrokenExpression(value, indent + 1);
+    }
+  }
+
+  [[nodiscard]] BinaryStyle classifyBinaryStyle(
+    TSNode node,
+    std::string_view op,
+    const std::vector<TSNode> & operands
+  ) const {
+    if (!isStreamOperator(op)) {
+      return BinaryStyle::Ordinary;
+    }
+    if (isDiscardedResult(node)) {
+      return BinaryStyle::Stream;
+    }
+    if (!operands.empty()) {
+      const TSNode & first = operands.front();
+      if (isKnownStreamObjectNode(first) || isKnownStreamName(first)) {
+        return BinaryStyle::Stream;
+      }
+    }
+    for (std::size_t i = 1; i < operands.size(); ++i) {
+      if (isStringHint(operands[i])) {
+        return BinaryStyle::Stream;
+      }
+    }
+    return BinaryStyle::Ordinary;
+  }
+
+  void formatBinaryChain(
+    const std::vector<TSNode> & operands,
+    const std::vector<std::string_view> & operators,
+    int indent,
+    BinaryStyle style
+  ) {
+    const int continuationIndent =
+      style == BinaryStyle::Stream? indent + 1: indent;
+    formatBrokenExpression(operands.front(), indent);
+    for (std::size_t i = 1; i < operands.size(); ++i) {
+      out_.newline();
+      out_.setIndent(continuationIndent);
+      out_.write(operators[i - 1]);
+      out_.space();
+      formatBrokenExpression(operands[i], continuationIndent);
+    }
+  }
+
   void formatUnits(
     const std::vector<TSNode> & children,
     int indent,
@@ -678,7 +1387,7 @@ class Formatter {
     auto flush = [&]() {
       if (
         !current.leading.empty() || !isNull(current.node)
-          || !current.trailing.empty()
+        || !current.trailing.empty()
       ) {
         units.push_back(std::move(current));
       }
@@ -726,13 +1435,13 @@ class Formatter {
 
     for (std::size_t i = 0; i < units.size(); ++i) {
       const auto & unit = units[i];
-      const DeclKind kind = !isNull(unit.node)?
-        declKind(unit.node):
-        DeclKind::Comment;
+      const DeclKind kind =
+        !isNull(unit.node)? declKind(unit.node): DeclKind::Comment;
       const bool isLabel = kind == DeclKind::Label;
-      const std::uint32_t unitStart = !unit.leading.empty()?
-        ts_node_start_byte(unit.leading.front()):
-        (!isNull(unit.node)? ts_node_start_byte(unit.node): previousEnd);
+      const std::uint32_t unitStart =
+        !unit.leading.empty()?
+          ts_node_start_byte(unit.leading.front()):
+          (!isNull(unit.node)? ts_node_start_byte(unit.node): previousEnd);
 
       if (i > 0) {
         std::size_t desired = 0;
@@ -776,9 +1485,8 @@ class Formatter {
       out_.ensureNewline();
       if (isLabel) {
         previousLabelHadContent = labelHasContent(unit.node);
-        afterLabel = !previousLabelHadContent || labelContentIsExternal(
-          unit.node
-        );
+        afterLabel =
+          !previousLabelHadContent || labelContentIsExternal(unit.node);
       } else {
         previousLabelHadContent = false;
         afterLabel = false;
@@ -823,15 +1531,15 @@ class Formatter {
     }
     if (
       type == "access_specifier"
-        || type == "case_statement"
-        || type == "labeled_statement"
+      || type == "case_statement"
+      || type == "labeled_statement"
     ) {
       return DeclKind::Label;
     }
     if (
       type == "using_declaration"
-        || type == "alias_declaration"
-        || type == "type_definition"
+      || type == "alias_declaration"
+      || type == "type_definition"
     ) {
       return DeclKind::Using;
     }
@@ -866,10 +1574,10 @@ class Formatter {
     if (previous == DeclKind::Include || current == DeclKind::Include) {
       return 1;
     }
-    const bool previousRecord = previous == DeclKind::Class
-      || previous == DeclKind::Struct;
-    const bool currentRecord = current == DeclKind::Class
-      || current == DeclKind::Struct;
+    const bool previousRecord =
+      previous == DeclKind::Class || previous == DeclKind::Struct;
+    const bool currentRecord =
+      current == DeclKind::Class || current == DeclKind::Struct;
     if (previousRecord && currentRecord) {
       return options_.groupSeparation + options_.structSeparation;
     }
@@ -1061,8 +1769,8 @@ class Formatter {
     }
     if (
       type == "return_statement"
-        || type == "co_return_statement"
-        || type == "throw_statement"
+      || type == "co_return_statement"
+      || type == "throw_statement"
     ) {
       formatReturn(node, indent);
       return;
@@ -1099,9 +1807,9 @@ class Formatter {
     const std::string_view type = typeOf(node);
     if (
       type == "string_literal"
-        || type == "raw_string_literal"
-        || type == "char_literal"
-        || type == "concatenated_string"
+      || type == "raw_string_literal"
+      || type == "char_literal"
+      || type == "concatenated_string"
     ) {
       out_.startLine();
       out_.writeRaw(textOf(node));
@@ -1134,11 +1842,11 @@ class Formatter {
     }
     if (
       type == "parenthesized_expression"
-        || type == "argument_list"
-        || type == "parameter_list"
-        || type == "initializer_list"
-        || type == "template_argument_list"
-        || type == "template_parameter_list"
+      || type == "argument_list"
+      || type == "parameter_list"
+      || type == "initializer_list"
+      || type == "template_argument_list"
+      || type == "template_parameter_list"
     ) {
       formatDelimited(node, indent);
       return;
@@ -1461,8 +2169,7 @@ class Formatter {
           out_.space();
         }
         formatDeclaratorNode(declaratorNode, indent, true);
-        out_.write(" = ");
-        formatExpression(value, indent);
+        formatInitializer(value, indent);
         const std::string suffix = renderRange(
           ts_node_end_byte(*init),
           ts_node_end_byte(node)
@@ -1537,12 +2244,18 @@ class Formatter {
       return;
     }
     if (typeOf(item) == "init_declarator") {
+      if (!descendantOfType(item, "lambda_expression")) {
+        const std::string inlineText = renderInline(item);
+        if (!inlineText.empty() && fits(inlineText)) {
+          out_.write(inlineText);
+          return;
+        }
+      }
       const auto declarator = field(item, "declarator", 10);
       const auto value = field(item, "value", 5);
       formatDeclaratorNode(declarator, indent);
       if (!isNull(value)) {
-        out_.write(" = ");
-        formatExpression(value, indent);
+        formatInitializer(value, indent);
       }
       return;
     }
@@ -1677,10 +2390,8 @@ class Formatter {
     }
     const bool emptyBody = statements.empty();
 
-    const bool declaratorFits = !declaratorText.empty() && fits(
-      prefix + declaratorText,
-      2
-    );
+    const bool declaratorFits =
+      !declaratorText.empty() && fits(prefix + declaratorText, 2);
 
     bool braceWritten = false;
     if (declaratorFits) {
@@ -1864,6 +2575,7 @@ class Formatter {
     if (isNull(block)) {
       return;
     }
+    out_.setIndent(indent);
     const auto children = allChildren(block);
     std::vector<TSNode> statements;
     for (const auto & child : children) {
@@ -2353,9 +3065,8 @@ class Formatter {
     }
     const std::string header = renderRange(ts_node_start_byte(node), braceBegin);
     out_.write(header);
-    const auto declarations = !isNull(body)?
-      namedChildren(body):
-      std::vector<TSNode>{};
+    const auto declarations =
+      !isNull(body)? namedChildren(body): std::vector<TSNode>{};
     if (declarations.empty()) {
       out_.space();
       out_.write("{}");
@@ -2518,11 +3229,8 @@ class Formatter {
     if (trailingComma && !inlineBody.empty()) {
       inlineBody.push_back(',');
     }
-    const std::string candidate = header + " {" + (
-      inlineBody.empty()?
-        "":
-        " " + inlineBody + " "
-    ) + "}";
+    const std::string candidate =
+      header + " {" +(inlineBody.empty()? "": " " + inlineBody + " ") + "}";
     if (inlineable && !enumerators.empty() && fits(candidate)) {
       out_.write(candidate);
       return;
@@ -2666,9 +3374,9 @@ class Formatter {
     }
     if (
       type == "parenthesized_expression"
-        || type == "initializer_list"
-        || type == "template_argument_list"
-        || type == "template_parameter_list"
+      || type == "initializer_list"
+      || type == "template_argument_list"
+      || type == "template_parameter_list"
     ) {
       return !namedChildren(node).empty();
     }
@@ -2690,9 +3398,9 @@ class Formatter {
     }
     if (
       type == "conditional_expression"
-        || type == "lambda_expression"
-        || type == "new_expression"
-        || type == "requires_expression"
+      || type == "lambda_expression"
+      || type == "new_expression"
+      || type == "requires_expression"
     ) {
       return true;
     }
@@ -2728,9 +3436,9 @@ class Formatter {
     }
     if (
       type == "parenthesized_expression"
-        || type == "initializer_list"
-        || type == "template_argument_list"
-        || type == "template_parameter_list"
+      || type == "initializer_list"
+      || type == "template_argument_list"
+      || type == "template_parameter_list"
     ) {
       if (!namedChildren(node).empty()) {
         formatDelimited(node, indent, true);
@@ -2750,7 +3458,8 @@ class Formatter {
       }
     }
     if (type == "binary_expression" || type == "assignment_expression") {
-      return formatBinaryStructural(node, indent);
+      formatBinary(node, indent);
+      return true;
     }
     if (type == "unary_expression" || type == "pointer_expression") {
       const auto argument = field(node, "argument", 8);
@@ -2784,7 +3493,7 @@ class Formatter {
     return true;
   }
 
-  bool formatBinaryStructural(TSNode node, int indent) {
+  bool formatBinaryStructural(TSNode node, int indent, BinaryStyle style) {
     const auto left = field(node, "left", 4);
     const auto right = field(node, "right", 5);
     const std::string_view op = binaryOperator(node);
@@ -2820,19 +3529,13 @@ class Formatter {
       return true;
     }
 
-    if (isAssignmentOperator(op)) {
-      out_.space();
-      out_.write(op);
-      out_.newline();
-      out_.setIndent(indent + 1);
-      formatBrokenExpression(right, indent + 1);
-    } else {
-      out_.newline();
-      out_.setIndent(indent + 1);
-      out_.write(op);
-      out_.space();
-      formatBrokenExpression(right, indent + 1);
-    }
+    const int continuationIndent =
+      style == BinaryStyle::Stream? indent + 1: indent;
+    out_.newline();
+    out_.setIndent(continuationIndent);
+    out_.write(op);
+    out_.space();
+    formatBrokenExpression(right, continuationIndent);
     return true;
   }
 
@@ -2843,18 +3546,9 @@ class Formatter {
       return;
     }
 
-    const auto left = field(node, "left", 4);
-    const auto right = field(node, "right", 5);
-    if (
-      !isNull(
-        left
-      ) && !isNull(right) && (
-        hasStructuralBreak(left) || hasStructuralBreak(right)
-      )
-    ) {
-      if (formatBinaryStructural(node, indent)) {
-        return;
-      }
+    if (isAssignmentOperator(op)) {
+      formatAssignmentChain(node, indent);
+      return;
     }
 
     std::vector<TSNode> operands;
@@ -2865,22 +3559,20 @@ class Formatter {
       return;
     }
 
-    formatBrokenExpression(operands.front(), indent);
-    for (std::size_t i = 1; i < operands.size(); ++i) {
-      if (isAssignmentOperator(op)) {
-        out_.space();
-        out_.write(operators[i - 1]);
-        out_.newline();
-        out_.setIndent(indent + 1);
-        formatBrokenExpression(operands[i], indent + 1);
-      } else {
-        out_.newline();
-        out_.setIndent(indent + 1);
-        out_.write(operators[i - 1]);
-        out_.space();
-        formatBrokenExpression(operands[i], indent + 1);
+    const BinaryStyle style = classifyBinaryStyle(node, op, operands);
+    const auto left = field(node, "left", 4);
+    const auto right = field(node, "right", 5);
+    if (!isNull(left) && !isNull(right)) {
+      const bool breakLeft = hasStructuralBreak(left);
+      const bool breakRight = hasStructuralBreak(right);
+      if (
+        (breakLeft || breakRight) && formatBinaryStructural(node, indent, style)
+      ) {
+        return;
       }
     }
+
+    formatBinaryChain(operands, operators, indent, style);
   }
 
   void formatBrokenExpression(TSNode node, int indent) {
@@ -2984,12 +3676,12 @@ class Formatter {
       formatDelimited(captures, indent);
     }
 
-    const std::uint32_t middleBegin = !isNull(captures)?
-      ts_node_end_byte(captures):
-      ts_node_start_byte(node);
-    const std::uint32_t middleEnd = !isNull(declarator)?
-      ts_node_start_byte(declarator):
-      (!isNull(body)? ts_node_start_byte(body): ts_node_end_byte(node));
+    const std::uint32_t middleBegin =
+      !isNull(captures)? ts_node_end_byte(captures): ts_node_start_byte(node);
+    const std::uint32_t middleEnd =
+      !isNull(declarator)?
+        ts_node_start_byte(declarator):
+        (!isNull(body)? ts_node_start_byte(body): ts_node_end_byte(node));
     out_.write(renderRange(middleBegin, middleEnd));
 
     if (!isNull(declarator)) {
@@ -3084,9 +3776,10 @@ class Formatter {
     bool first = true;
     while (start <= text.size()) {
       const std::size_t end = text.find('\n', start);
-      const std::string_view line = end == std::string_view::npos?
-        text.substr(start):
-        text.substr(start, end - start);
+      const std::string_view line =
+        end == std::string_view::npos?
+          text.substr(start):
+          text.substr(start, end - start);
       if (!first) {
         out_.newline();
         out_.setIndent(indent);
@@ -3113,9 +3806,10 @@ class Formatter {
     std::size_t start = 0;
     while (start < text.size()) {
       const std::size_t end = text.find('\n', start);
-      const std::string_view line = end == std::string_view::npos?
-        text.substr(start):
-        text.substr(start, end - start);
+      const std::string_view line =
+        end == std::string_view::npos?
+          text.substr(start):
+          text.substr(start, end - start);
       out_.setIndent(0);
       out_.write(line);
       out_.newline();
@@ -3131,6 +3825,8 @@ class Formatter {
   TSNode root_{};
   TokenStream tokens_;
   Writer out_;
+  std::vector<Symbol> symbols_;
+  std::unordered_set<std::string> streamAliases_;
 };
 } // namespace
 

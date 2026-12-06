@@ -23,6 +23,6 @@ void f() {
       firstVeryLongValue = g(),
       secondVeryLongValue = h();
     firstVeryLongValue
-      < secondVeryLongValue
+    < secondVeryLongValue
   ) {}
 }

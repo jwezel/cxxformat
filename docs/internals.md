@@ -128,15 +128,37 @@ expressions, unary and pointer expressions, ternaries, lambdas, `new` and
 
 When a binary expression contains a structural break, `formatBinaryStructural`
 formats that operand structurally. Structural breaks take priority over
-splitting at the operator. `formatBinary` then handles chains:
+splitting at the operator.
 
-* non-assignment operators are written at the start of continuation lines,
-* assignment operators stay at the end of the opening line,
-* each continuation operand is indented one level relative to the expression.
+`formatBinary` then classifies non-assignment operators into two styles:
 
-The rule intentionally applies to all non-assignment operators, including
-`<<`, `>>`, bit shifts, and comparison operators. There is no stream-specific
-special case.
+* ordinary operators (`+`, `&&`, `||`, comparisons, shifts) start continuation
+  lines at the same indentation as the first operand;
+* stream insertions and extractions (`<<`, `>>`) start continuation lines one
+  level deeper.
+
+The stream style is chosen by `classifyBinaryStyle`:
+
+* a discarded `<<`/`>>` result, as in an expression statement or `for` update;
+* a known standard stream object;
+* a same-file identifier declared with a standard stream type, or a simple
+  `auto` alias;
+* a string literal or standard manipulator operand.
+
+Otherwise the operator is treated as a shift. Stream aliases and symbols are
+collected in the formatter constructor by `collectStreamAliases` and
+`collectSymbols`. Symbol lookup is scope-aware; later `collectSymbols(true)`
+passes resolve `auto` aliases such as `auto & out = std::cout`.
+
+Assignments are handled separately by `formatAssignmentChain`:
+
+* every assignment operator in a chain aligns at the same indentation;
+* the final right-hand side is indented one level;
+* a direct call, brace initializer, lambda, parenthesized expression, compound
+  literal, or `new` expression with arguments keeps its opener on the `=` line;
+* other right-hand sides break after `=` first.
+
+`formatInitializer` applies the same `=` rule to declaration initializers.
 
 ## Delimited contexts
 
@@ -166,7 +188,8 @@ prefix
 ```
 
 A single declarator is left to the normal initializer/function-declarator
-paths.
+paths. `formatDeclaratorItem` applies the assignment rule to long initializers
+inside a declarator list.
 
 ## Control-flow headers
 

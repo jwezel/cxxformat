@@ -1,7 +1,7 @@
 void f() {
   static_assert(
     sizeof(FirstVeryLongTypeName)
-      > sizeof(SecondVeryLongTypeName),
+    > sizeof(SecondVeryLongTypeName),
     "the first type must be larger than the second type"
   );
 }

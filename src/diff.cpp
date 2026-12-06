@@ -51,8 +51,8 @@ std::vector<
       if (
         k == - d || (
           k != d
-            && v[static_cast<std::size_t>(k - 1 + offset)]
-              < v[static_cast<std::size_t>(k + 1 + offset)]
+          && v[static_cast<std::size_t>(k - 1 + offset)]
+          < v[static_cast<std::size_t>(k + 1 + offset)]
         )
       ) {
         x = v[static_cast<std::size_t>(k + 1 + offset)];
@@ -62,9 +62,9 @@ std::vector<
       int y = x - k;
       while (
         x < n
-          && y < m
-          && before[static_cast<std::size_t>(x)]
-            == after[static_cast<std::size_t>(y)]
+        && y < m
+        && before[static_cast<std::size_t>(x)]
+        == after[static_cast<std::size_t>(y)]
       ) {
         ++x;
         ++y;
@@ -89,8 +89,8 @@ std::vector<
     if (
       k == - d || (
         k != d
-          && previous[static_cast<std::size_t>(k - 1 + offset)]
-            < previous[static_cast<std::size_t>(k + 1 + offset)]
+        && previous[static_cast<std::size_t>(k - 1 + offset)]
+        < previous[static_cast<std::size_t>(k + 1 + offset)]
       )
     ) {
       previousK = k + 1;
@@ -98,7 +98,8 @@ std::vector<
       previousK = k - 1;
     }
 
-    const int previousX = previous[static_cast<std::size_t>(previousK + offset)];
+    const int previousX =
+      previous[static_cast<std::size_t>(previousK + offset)];
     const int previousY = previousX - previousK;
 
     while (x > previousX && y > previousY) {
@@ -255,9 +256,11 @@ std::string unifiedDiff(
       bStart = bLine > 0? bLine - 1: 0;
     }
 
-    const std::string header = "@@ -" + std::to_string(aStart) + "," + std::to_string(
-      aCount
-    ) + " +" + std::to_string(bStart) + "," + std::to_string(bCount) + " @@";
+    const std::string aRange =
+      std::to_string(aStart) + "," + std::to_string(aCount);
+    const std::string bRange =
+      std::to_string(bStart) + "," + std::to_string(bCount);
+    const std::string header = "@@ -" + aRange + " +" + bRange + " @@";
     out += coloredLine("", header, "\033[36m", color);
 
     for (std::size_t i = hunk.begin; i < hunk.end; ++i) {

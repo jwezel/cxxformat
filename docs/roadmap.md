@@ -8,8 +8,8 @@ Priorities are relative and may change:
 
 ## Completed
 
-* [x] (P0) Pre-operator lines for non-assignment binary chains.
-* [x] (P0) Suffix placement for assignment operators.
+* [x] (P0) Pre-operator lines for ordinary binary chains, with stream chains as an exception.
+* [x] (P0) Assignment context formatting and chained-assignment alignment.
 * [x] (P0) Structural breaks take priority over operator breaks.
 * [x] (P0) Multiple-declarator and structured-binding lists.
 * [x] (P0) Template parameter and argument lists.
