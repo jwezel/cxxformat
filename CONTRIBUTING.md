@@ -42,18 +42,21 @@ check.
 
 * [Architecture](docs/architecture.md) - module layout and data flow.
 * [Formatter internals](docs/internals.md) - token model and extension points.
-* [Design decisions](docs/decisions.md) - rationale for formatting choices.
+* [Design and decisions](DESIGN.md) - architecture and rationale for formatting choices.
 * [Testing](docs/testing.md) - unit tests and golden fixtures.
 * [Continuous integration](docs/ci.md) - CI matrix, warnings, and known gaps.
-* [Roadmap](docs/roadmap.md) - deferred work and priorities.
+* [Roadmap](ROADMAP.md) - deferred work and priorities.
+* [Memory](MEMORY.md) - learned limitations and workarounds.
 * [Release checklist](docs/release.md) - badges and publishing prerequisites.
 
 ## Code style
 
-* Use lower camel case for variables, functions, and members.
-* Use upper camel case (Pascal case) for types and type-like names.
+* Use PascalCase for top-level types and free functions. Existing free functions
+  are being migrated; new top-level free functions should use PascalCase.
+* Use lower camel case for class/struct members and local variables.
+* Use snake_case for file names.
 * Preprocessor constants may use `SCREAMING_SNAKE_CASE`.
-* Keep two-space indentation and an 80-column limit in the project's own code.
+* Keep two-space indentation and a 128-column limit in the project's own code.
 * Format `src` with `c++format` via `make format`. Headers and tests use
   `clang-format` (see `.clang-format`) until `c++format` can parse those files
   reliably. CI currently checks `src` only.

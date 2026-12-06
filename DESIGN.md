@@ -1,8 +1,22 @@
-# Design decisions
+# Design and decisions
 
-This file records decisions that shape the formatter and the project. Each
-entry states the context, the decision, and the consequences contributors
-should keep in mind. User-facing rules are documented in [style.md](style.md).
+This file records the architecture and design decisions that shape the
+formatter and the project. Each entry states the context, the decision, and the
+consequences contributors should keep in mind. User-facing rules are documented
+in [docs/style.md](docs/style.md).
+
+## Architecture
+
+`cxxformat` is a token-preserving formatter built on `tree-sitter-cpp`. The
+pipeline is:
+
+```text
+main -> Context -> CLI -> configuration -> input discovery
+     -> parser -> token stream -> formatter -> output
+```
+
+See [docs/architecture.md](docs/architecture.md) for module responsibilities and
+data flow, and [docs/internals.md](docs/internals.md) for implementation details.
 
 ## D001: Token-preserving tree-sitter formatting
 
@@ -195,7 +209,7 @@ grammar handles conservatively.
 headers and tests with `clang-format` until `c++format` parses them reliably.
 
 **Consequences:** CI and the pre-commit hook check `src` formatting. Headers and
-tests are not currently format-checked in CI; see [ci.md](ci.md).
+tests are not currently format-checked in CI; see [docs/ci.md](docs/ci.md).
 
 ## D012: Third-party headers are system includes
 
@@ -220,7 +234,7 @@ remain visible. New dependencies should follow the same pattern.
 resolves to real project infrastructure.
 
 **Consequences:** The README has a project-status note instead of a badge row.
-The prerequisites and snippets live in [release.md](release.md).
+The prerequisites and snippets live in [docs/release.md](docs/release.md).
 
 ## D014: Atomic in-place writes
 

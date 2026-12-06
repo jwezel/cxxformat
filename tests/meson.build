@@ -3,13 +3,13 @@ if get_option('tests')
 
   unitTests = executable('cxxformatTests',
     files(
-      'unit/testMain.cpp',
-      'unit/testOptions.cpp',
-      'unit/testCli.cpp',
-      'unit/testConfig.cpp',
-      'unit/testFormatter.cpp',
-      'unit/testDiff.cpp',
-      'unit/testFilesystem.cpp',
+      'unit/test_main.cpp',
+      'unit/test_options.cpp',
+      'unit/test_cli.cpp',
+      'unit/test_config.cpp',
+      'unit/test_formatter.cpp',
+      'unit/test_diff.cpp',
+      'unit/test_filesystem.cpp',
       '../src/cli.cpp',
     ),
     dependencies: [cxxfmtDep, doctestDep, clippDep],
@@ -20,7 +20,7 @@ if get_option('tests')
   python = import('python').find_installation('python3')
   test('fixtures',
     python,
-    args: [files('runFixtures.py'), cxxfmt, meson.project_source_root()],
+    args: [files('run_fixtures.py'), cxxfmt, meson.project_source_root()],
     timeout: 300,
   )
 endif

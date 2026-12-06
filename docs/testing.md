@@ -12,7 +12,7 @@ meson test -C build/meson --print-errorlogs
 The Meson suite runs:
 
 * `unit` - the doctest executable,
-* `fixtures` - `tests/runFixtures.py`.
+* `fixtures` - `tests/run_fixtures.py`.
 
 You can run one suite by name:
 
@@ -27,13 +27,13 @@ Unit tests live in `tests/unit/` and use doctest:
 
 | File | Focus |
 |---|---|
-| `testMain.cpp` | doctest main. |
-| `testOptions.cpp` | Defaults and option handling. |
-| `testCli.cpp` | Command-line parsing and validation. |
-| `testConfig.cpp` | YAML configuration and merging. |
-| `testFormatter.cpp` | Formatting behavior, token preservation, idempotence. |
-| `testDiff.cpp` | Unified diff output. |
-| `testFilesystem.cpp` | Discovery and glob matching. |
+| `test_main.cpp` | doctest main. |
+| `test_options.cpp` | Defaults and option handling. |
+| `test_cli.cpp` | Command-line parsing and validation. |
+| `test_config.cpp` | YAML configuration and merging. |
+| `test_formatter.cpp` | Formatting behavior, token preservation, idempotence. |
+| `test_diff.cpp` | Unified diff output. |
+| `test_filesystem.cpp` | Discovery and glob matching. |
 
 The formatter tests compare exact output for representative snippets. Several
 tests also compare the token texts of the input and output:
@@ -67,7 +67,7 @@ does not affect fixtures.
 
 ## What the runner checks
 
-For every fixture, `tests/runFixtures.py` verifies:
+For every fixture, `tests/run_fixtures.py` verifies:
 
 1. formatting `input.cpp` produces exactly `expected.cpp`,
 2. formatting the result a second time through `--stdin` is idempotent,
@@ -96,7 +96,7 @@ Any mismatch prints a unified diff and the failing fixture name.
 5. Run the fixture suite.
 
 If a fixture contains a new comma-list context, also add it to the token
-preservation test in `testFormatter.cpp`, or add a dedicated test with the
+preservation test in `test_formatter.cpp`, or add a dedicated test with the
 same input/output token comparison.
 
 ## Debugging a failure

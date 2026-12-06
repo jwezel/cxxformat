@@ -31,6 +31,10 @@ class CxxFormatConan(ConanFile):
         "tests/*",
         "docs/*",
         "README.md",
+        "CONTRIBUTING.md",
+        "DESIGN.md",
+        "ROADMAP.md",
+        "MEMORY.md",
         "LICENSE",
     )
 

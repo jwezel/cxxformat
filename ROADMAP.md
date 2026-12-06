@@ -31,7 +31,7 @@ Priorities are relative and may change:
 * [ ] (P2) Comma-operator expressions.
 
 These are preserved as-is for now. Adding them should not change the general
-comma-list contract in [decisions.md](decisions.md).
+comma-list contract in [DESIGN.md](DESIGN.md).
 
 ## Known gaps
 
@@ -50,6 +50,21 @@ comma-list contract in [decisions.md](decisions.md).
 * [ ] (P2) Include sorting.
 * [ ] (P2) Gitignore-aware discovery.
 
+## Major version work
+
+- [ ] (P2) Replace or augment `tree-sitter-cpp` with libclang/LibTooling in a
+  future major release.
+  - Goal: reliable C++ parsing and type-aware decisions such as stream
+    insertion/extraction detection.
+  - Keep tree-sitter as the default for standalone files and incomplete source.
+  - Prototype an optional semantic backend when `compile_commands.json` is
+    available.
+  - Define a parser abstraction before switching frontends.
+  - Evaluate error recovery, inactive preprocessor branches, packaging size,
+    startup cost, and license compatibility.
+- [ ] (P2) Normalize top-level free function names to PascalCase per
+  `AGENTS.md`, while keeping class/struct members in lower camel case.
+
 ## Release
 
 * [x] (P1) Confirm CI is green on every supported platform.
@@ -59,5 +74,5 @@ comma-list contract in [decisions.md](decisions.md).
 * [ ] (P1) Publish the Conan package and verify its Conan Center page.
 * [ ] (P2) Enable README badges.
 
-See [release.md](release.md) for the badge prerequisites and snippets. The
-v0.1.0 release-note draft lives in [releases/v0.1.0.md](releases/v0.1.0.md).
+See [docs/release.md](docs/release.md) for the badge prerequisites and snippets. The
+v0.1.0 release-note draft lives in [docs/releases/v0.1.0.md](docs/releases/v0.1.0.md).

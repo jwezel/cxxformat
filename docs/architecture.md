@@ -28,7 +28,7 @@ It is aimed at contributors. User-facing formatting rules live in
 | Parsing | [tree-sitter](https://tree-sitter.github.io/tree-sitter/) and [tree-sitter-cpp](https://github.com/tree-sitter/tree-sitter-cpp) |
 | Configuration | [Glaze](https://github.com/stephenberry/glaze) YAML |
 | Unit tests | [doctest](https://github.com/doctest/doctest) |
-| Fixture tests | Python runner in `tests/runFixtures.py` |
+| Fixture tests | Python runner in `tests/run_fixtures.py` |
 
 Conan provides the dependencies; Meson consumes them through the generated
 native file and `pkg-config`.

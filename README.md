@@ -331,10 +331,11 @@ Developer documentation:
 
 * [Architecture](docs/architecture.md)
 * [Formatter internals](docs/internals.md)
-* [Design decisions](docs/decisions.md)
+* [Design and decisions](DESIGN.md)
 * [Testing](docs/testing.md)
 * [Continuous integration](docs/ci.md)
-* [Roadmap](docs/roadmap.md)
+* [Roadmap](ROADMAP.md)
+* [Memory](MEMORY.md)
 * [Release checklist](docs/release.md)
 
 ## Known issues and limitations

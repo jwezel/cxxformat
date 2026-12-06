@@ -1,6 +1,6 @@
 # Release and badge checklist
 
-Release tasks and priorities are tracked in [roadmap.md](roadmap.md). Current
+Release tasks and priorities are tracked in [ROADMAP.md](../ROADMAP.md). Current
 CI coverage is described in [ci.md](ci.md). The v0.1.0 draft is in
 [releases/v0.1.0.md](releases/v0.1.0.md).
 

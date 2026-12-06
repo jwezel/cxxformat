@@ -64,7 +64,9 @@ reorder declarations, rewrite expressions, or change string literals.
 * [Structured indentation style](https://github.com/jwezel/cxxformat/blob/main/docs/style.md)
 * [Configuration](https://github.com/jwezel/cxxformat/blob/main/docs/config.md)
 * [Architecture](https://github.com/jwezel/cxxformat/blob/main/docs/architecture.md)
-* [Roadmap](https://github.com/jwezel/cxxformat/blob/main/docs/roadmap.md)
+* [Design and decisions](https://github.com/jwezel/cxxformat/blob/main/DESIGN.md)
+* [Roadmap](https://github.com/jwezel/cxxformat/blob/main/ROADMAP.md)
+* [Memory](https://github.com/jwezel/cxxformat/blob/main/MEMORY.md)
 
 ## Install
 

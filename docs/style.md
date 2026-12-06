@@ -1,6 +1,6 @@
 # Structured indentation style
 
-The `c++format` command implements the rules from [structured-indentation.org](https://structured-indentation.org). This document records the concrete choices used by the formatter. Implementation details live in [internals.md](internals.md); rationale and scope live in [decisions.md](decisions.md).
+The `c++format` command implements the rules from [structured-indentation.org](https://structured-indentation.org). This document records the concrete choices used by the formatter. Implementation details live in [internals.md](internals.md); rationale and scope live in [DESIGN.md](../DESIGN.md).
 
 ## Core rule
 

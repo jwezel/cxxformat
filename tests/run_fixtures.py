@@ -24,7 +24,7 @@ def run(binary: str, args: list[str], inputText: str | None = None):
 
 def main() -> int:
     if len(sys.argv) != 3:
-        print("usage: runFixtures.py <c++format> <source-root>", file=sys.stderr)
+        print("usage: run_fixtures.py <c++format> <source-root>", file=sys.stderr)
         return 2
 
     binary = str(pathlib.Path(sys.argv[1]).resolve())
