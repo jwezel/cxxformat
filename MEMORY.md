@@ -38,7 +38,8 @@ developer memory, not a user manual.
   the tap.
 * macOS release builds use `macos-latest` for arm64 and `macos-15-intel` for
   x86_64. Linux uses `ubuntu-latest` and `ubuntu-24.04-arm`.
-* `v0.2.0` publishes the formatting changes that followed `v0.1.0`. New
+* `v0.3.0` publishes the colon-attachment rule. `v0.2.0` introduced the
+  operator, assignment, declarator, 128-column, and documentation changes. New
   releases require fresh archives and Homebrew checksums.
 
 ## Project source
