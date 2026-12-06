@@ -38,8 +38,8 @@ developer memory, not a user manual.
   the tap.
 * macOS release builds use `macos-latest` for arm64 and `macos-15-intel` for
   x86_64. Linux uses `ubuntu-latest` and `ubuntu-24.04-arm`.
-* The `v0.1.0` release tag predates later formatting changes. Publishing new
-  behavior requires a new version, release, and Homebrew checksum update.
+* `v0.2.0` publishes the formatting changes that followed `v0.1.0`. New
+  releases require fresh archives and Homebrew checksums.
 
 ## Project source
 

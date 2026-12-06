@@ -75,4 +75,4 @@ comma-list contract in [DESIGN.md](DESIGN.md).
 * [ ] (P2) Enable README badges.
 
 See [docs/release.md](docs/release.md) for the badge prerequisites and snippets. The
-v0.1.0 release-note draft lives in [docs/releases/v0.1.0.md](docs/releases/v0.1.0.md).
+v0.2.0 release-note draft lives in [docs/releases/v0.2.0.md](docs/releases/v0.2.0.md).
