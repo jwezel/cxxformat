@@ -11,3 +11,9 @@ SortIncludes: true
 IncludeBlocks: Preserve
 SpaceBeforeParens: ControlStatements
 DerivePointerAlignment: false
+BitFieldColonSpacing: After
+SpaceBeforeCaseColon: false
+SpaceBeforeCtorInitializerColon: false
+SpaceBeforeEnumUnderlyingTypeColon: false
+SpaceBeforeInheritanceColon: false
+SpaceBeforeRangeBasedForLoopColon: false

@@ -215,7 +215,7 @@ void applyCliOverrides(Context &ctx, Options &options) {
   if (!cli.exclude.empty()) {
     options.exclude = cli.exclude;
   }
-  for (const auto &pattern : cli.extendExclude) {
+  for (const auto &pattern: cli.extendExclude) {
     options.exclude.push_back(pattern);
   }
 
@@ -251,13 +251,13 @@ bool validateOptions(Context &ctx, const Options &options) {
   if (options.include.empty()) {
     error("files.include must not be empty");
   }
-  for (const auto &pattern : options.include) {
+  for (const auto &pattern: options.include) {
     if (pattern.empty()) {
       error("files.include contains an empty pattern");
       break;
     }
   }
-  for (const auto &pattern : options.exclude) {
+  for (const auto &pattern: options.exclude) {
     if (pattern.empty()) {
       error("files.exclude contains an empty pattern");
       break;
@@ -280,7 +280,7 @@ std::optional<std::filesystem::path> findConfigFile(const std::filesystem::path 
   }
 
   while (!directory.empty()) {
-    for (const char *name : {"c++format.yaml", "c++format.yml"}) {
+    for (const char *name: {"c++format.yaml", "c++format.yml"}) {
       const auto candidate = directory / name;
       if (std::filesystem::is_regular_file(candidate, ec)) {
         return candidate;

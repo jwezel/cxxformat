@@ -3,7 +3,7 @@
 
 enum class Color { red, green, blue };
 
-class Widget : public Base, private Other {
+class Widget: public Base, private Other {
   public:
   Widget(int w, int h): width_(w), height_(h) {}
   void draw() const;
@@ -38,7 +38,7 @@ void Widget::draw() const {
     return x + width_;
   };
   std::vector<int> values{1, 2, 3};
-  for (auto &value : values) {
+  for (auto &value: values) {
     value += lambda(1);
   }
 }

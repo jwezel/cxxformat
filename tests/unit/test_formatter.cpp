@@ -16,7 +16,7 @@ std::vector<std::string> tokenTexts(std::string_view source) {
   REQUIRE(parser.parse(source));
   const TokenStream tokens = TokenStream::build(parser.root(), source);
   std::vector<std::string> result;
-  for (const auto &token : tokens.all()) {
+  for (const auto &token: tokens.all()) {
     result.emplace_back(token.text);
   }
   return result;
@@ -139,6 +139,55 @@ extern "C" VeryLongType *functionWithAVeryLongName(
   CHECK(result.text == expected);
   CHECK(tokenTexts(input) == tokenTexts(result.text));
   const auto second = formatSource(options, result.text, "linkage.cpp");
+  REQUIRE(second.ok);
+  CHECK(second.text == result.text);
+}
+
+TEST_CASE("colons attach to the preceding token") {
+  Options options = defaultOptions();
+  options.maxLineLength = 60;
+  const std::string input = R"(struct Attribute : Expr {};
+enum class Kind : unsigned char { first };
+struct Flags { unsigned value : 3; };
+Widget::Widget(int width) : width_(width) {}
+void f() {
+  for (auto & value : values) {}
+  auto result = condition ? first : second;
+  switch (value) {
+  case 1:
+    break;
+  default:
+    break;
+  }
+}
+)";
+  const std::string expected = R"(struct Attribute: Expr {};
+
+enum class Kind: unsigned char { first };
+
+struct Flags {
+  unsigned value: 3;
+};
+
+Widget::Widget(int width): width_(width) {}
+
+void f() {
+  for (auto &value: values) {}
+  auto result = condition? first: second;
+  switch (value) {
+    case 1:
+    break;
+
+    default:
+    break;
+  }
+}
+)";
+  const auto result = formatSource(options, input, "colons.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text == expected);
+  CHECK(tokenTexts(input) == tokenTexts(result.text));
+  const auto second = formatSource(options, result.text, "colons.cpp");
   REQUIRE(second.ok);
   CHECK(second.text == result.text);
 }

@@ -14,7 +14,7 @@ namespace {
 bool parse(std::vector<std::string> arguments, Context &ctx) {
   std::vector<char *> argv;
   argv.reserve(arguments.size());
-  for (auto &argument : arguments) {
+  for (auto &argument: arguments) {
     argv.push_back(argument.data());
   }
   return parseCli(static_cast<int>(argv.size()), argv.data(), ctx);

@@ -20,7 +20,7 @@ namespace {
 std::string normalizePath(std::string_view path) {
   std::string out;
   out.reserve(path.size());
-  for (char ch : path) {
+  for (char ch: path) {
     out.push_back(ch == '\\'? '/': ch);
   }
   while (out.starts_with("./")) {
@@ -217,7 +217,7 @@ bool collectInputs(
   std::error_code ec;
   bool ok = true;
 
-  for (const auto &requestedPath : requested) {
+  for (const auto &requestedPath: requested) {
     const auto status = std::filesystem::status(requestedPath, ec);
     if (ec) {
       reportIoError(ctx, requestedPath, "could not access path");
@@ -245,7 +245,7 @@ bool collectInputs(
         ec.clear();
         continue;
       }
-      for (const auto &entry : iterator) {
+      for (const auto &entry: iterator) {
         if (!entry.is_regular_file(ec) || ec) {
           ec.clear();
           continue;
@@ -275,7 +275,7 @@ bool collectInputs(
       continue;
     }
 
-    for (const auto &entry : iterator) {
+    for (const auto &entry: iterator) {
       if (ec) {
         reportIoError(ctx, entry.path(), "could not read directory");
         ok = false;

@@ -317,3 +317,19 @@ int Type::*memberPointer;
 A &operator=(const A &);
 int *operator&();
 ```
+
+## D018: Colons attach to the preceding token
+
+**Status:** accepted
+
+**Context:** Colons introduce base classes, enum underlying types, bitfields,
+range-based for clauses, constructor initializers, ternaries, labels, and access
+specifiers. Spacing them like separate punctuation makes the output inconsistent
+with the other punctuation tokens.
+
+**Decision:** Never write a space before `:`. Write a space after it when
+content continues on the same line. The scope operator `::` is unaffected.
+
+**Consequences:** Declarations use `struct Attribute: Expr`,
+`enum class Kind: unsigned char`, `int bits: 3`, `for (auto &value: values)`,
+and `condition? first: second`.

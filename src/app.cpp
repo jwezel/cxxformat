@@ -29,7 +29,7 @@ std::string originalBytes(const SourceFile &source) {
 std::string escapeToken(std::string_view text) {
   std::string out;
   out.reserve(text.size());
-  for (char ch : text) {
+  for (char ch: text) {
     switch (ch) {
       case '\n':
       out += "\\n";
@@ -119,7 +119,7 @@ bool dumpDebug(const SourceFile &source, const Context &ctx) {
   }
 
   const TokenStream tokens = TokenStream::build(parser.root(), source.text);
-  for (const auto &token : tokens.all()) {
+  for (const auto &token: tokens.all()) {
     out << token.line << ':' << token.column << ' ' << tokenKindName(token.kind) << ' ' << escapeToken(token.text) << '\n';
   }
   return true;
@@ -175,7 +175,7 @@ int run(Context &ctx) {
   } else {
     std::vector<std::filesystem::path> requested;
     requested.reserve(ctx.cli.paths.size());
-    for (const auto &path : ctx.cli.paths) {
+    for (const auto &path: ctx.cli.paths) {
       requested.emplace_back(path);
     }
     std::vector<std::filesystem::path> paths;
@@ -186,7 +186,7 @@ int run(Context &ctx) {
       ctx.report(Diagnostic{.severity = Severity::Error, .path = std::string(), .message = "no input files matched"});
       return ctx.exitCode;
     }
-    for (const auto &path : paths) {
+    for (const auto &path: paths) {
       SourceFile source;
       if (readInputSource(path, ctx, source)) {
         sources.push_back(std::move(source));
@@ -273,7 +273,7 @@ int run(Context &ctx) {
     for (unsigned i = 0; i < jobCount; ++i) {
       threads.emplace_back(worker);
     }
-    for (auto &thread : threads) {
+    for (auto &thread: threads) {
       thread.join();
     }
   } else {

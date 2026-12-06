@@ -100,7 +100,7 @@ bool parseCli(int argc, char **argv, Context &ctx) {
 
   std::vector<char *> argv2;
   argv2.reserve(args.size());
-  for (auto &argument : args) {
+  for (auto &argument: args) {
     argv2.push_back(argument.data());
   }
 

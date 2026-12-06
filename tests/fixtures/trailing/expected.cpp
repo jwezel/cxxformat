@@ -4,6 +4,6 @@ auto add(int a, int b) -> int {
 
 void noThrow() noexcept {}
 
-struct B : A {
+struct B: A {
   void f() override {}
 };

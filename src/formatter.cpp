@@ -283,7 +283,7 @@ class Writer {
       lineStart_ = false;
     }
     buffer_.append(text);
-    for (char ch : text) {
+    for (char ch: text) {
       if (ch == '\n') {
         lineStart_ = true;
         column_ = 0;
@@ -308,7 +308,7 @@ class Writer {
 
   void writeRaw(std::string_view text) {
     buffer_.append(text);
-    for (char ch : text) {
+    for (char ch: text) {
       if (ch == '\n') {
         lineStart_ = true;
         column_ = 0;
@@ -489,7 +489,7 @@ class Formatter {
   }
 
   [[nodiscard]] std::optional<TSNode> childOfType(TSNode node, std::string_view wanted) const {
-    for (const auto &child : allChildren(node)) {
+    for (const auto &child: allChildren(node)) {
       if (typeOf(child) == wanted) {
         return child;
       }
@@ -504,7 +504,7 @@ class Formatter {
     if (typeOf(node) == wanted) {
       return node;
     }
-    for (const auto &child : allChildren(node)) {
+    for (const auto &child: allChildren(node)) {
       if (const auto found = descendantOfType(child, wanted)) {
         return found;
       }
@@ -631,9 +631,6 @@ class Formatter {
       return false;
     }
     if (c == ":") {
-      if ((current.flags &(TokenFlagRangeColon | TokenFlagBitfieldColon | TokenFlagSpacedColon)) != 0) {
-        return true;
-      }
       return false;
     }
     if (p == ":") {
@@ -723,7 +720,7 @@ class Formatter {
     }
     std::string result;
     const Token *previous = nullptr;
-    for (const auto &token : tokens) {
+    for (const auto &token: tokens) {
       if (token.isComment() || token.isPreprocessor() || hasNewline(token.text)) {
         return {};
       }
@@ -745,7 +742,7 @@ class Formatter {
 
   [[nodiscard]] std::string renderRange(std::uint32_t begin, std::uint32_t end) const {
     std::vector<Token> selected;
-    for (const auto &token : tokens_.all()) {
+    for (const auto &token: tokens_.all()) {
       if (token.begin >= begin && token.end <= end) {
         selected.push_back(token);
       }
@@ -863,7 +860,7 @@ class Formatter {
       || type == "array_declarator"
       || type == "parenthesized_declarator"
     ) {
-      for (const auto &child : namedChildren(declarator)) {
+      for (const auto &child: namedChildren(declarator)) {
         const auto name = declaratorName(child);
         if (!name.empty()) {
           return name;
@@ -874,7 +871,7 @@ class Formatter {
   }
 
   void collectDeclarators(TSNode node, std::vector<TSNode> &declarators) const {
-    for (const auto &child : allChildren(node)) {
+    for (const auto &child: allChildren(node)) {
       const std::string_view type = typeOf(child);
       if (
         type == "init_declarator"
@@ -954,7 +951,7 @@ class Formatter {
         }
       }
     }
-    for (const auto &child : allChildren(node)) {
+    for (const auto &child: allChildren(node)) {
       collectStreamAliasesIn(child);
     }
   }
@@ -975,7 +972,7 @@ class Formatter {
         const bool streamType = !autoType && isStreamTypeNode(typeNode);
         std::vector<TSNode> declarators;
         collectDeclarators(node, declarators);
-        for (const auto &declarator : declarators) {
+        for (const auto &declarator: declarators) {
           const auto name = declaratorName(declarator);
           if (name.empty()) {
             continue;
@@ -1007,7 +1004,7 @@ class Formatter {
         }
       }
     }
-    for (const auto &child : allChildren(node)) {
+    for (const auto &child: allChildren(node)) {
       collectSymbolsIn(child, autoOnly);
     }
   }
@@ -1046,7 +1043,7 @@ class Formatter {
     }
     const std::uint32_t position = ts_node_start_byte(node);
     const Symbol *best = nullptr;
-    for (const auto &symbol : symbols_) {
+    for (const auto &symbol: symbols_) {
       if (symbol.name != name) {
         continue;
       }
@@ -1124,7 +1121,7 @@ class Formatter {
     }
     const std::string_view type = typeOf(parent);
     if (type == "expression_statement") {
-      for (const auto &child : namedChildren(parent)) {
+      for (const auto &child: namedChildren(parent)) {
         if (!isComment(child)) {
           return sameNode(child, node);
         }
@@ -1279,7 +1276,7 @@ class Formatter {
       current = Unit{};
     };
 
-    for (const auto &child : children) {
+    for (const auto &child: children) {
       if (isNull(child)) {
         continue;
       }
@@ -1346,7 +1343,7 @@ class Formatter {
         out_.blankLines(desired);
       }
 
-      for (const auto &comment : unit.leading) {
+      for (const auto &comment: unit.leading) {
         out_.setIndent(indent);
         formatComment(comment, indent, false);
       }
@@ -1357,7 +1354,7 @@ class Formatter {
           if (!out_.atLineStart()) {
             out_.space();
           }
-          for (const auto &comment : unit.trailing) {
+          for (const auto &comment: unit.trailing) {
             formatComment(comment, indent, true);
           }
         }
@@ -1474,7 +1471,7 @@ class Formatter {
       return false;
     }
     bool afterColon = false;
-    for (const auto &child : allChildren(node)) {
+    for (const auto &child: allChildren(node)) {
       const std::string_view childType = typeOf(child);
       if (!afterColon) {
         if (childType == ":") {
@@ -1801,7 +1798,7 @@ class Formatter {
     if (typeOf(node) == wanted && ts_node_end_byte(node) <= end) {
       return node;
     }
-    for (const auto &child : allChildren(node)) {
+    for (const auto &child: allChildren(node)) {
       if (const auto found = descendantOfTypeBefore(child, wanted, end)) {
         return found;
       }
@@ -2067,7 +2064,7 @@ class Formatter {
     std::vector<TSNode> items;
     bool inDeclarators = false;
     bool sawComma = false;
-    for (const auto &child : children) {
+    for (const auto &child: children) {
       if (ts_node_start_byte(child) == ts_node_start_byte(first)) {
         inDeclarators = true;
       }
@@ -2146,7 +2143,7 @@ class Formatter {
     }
 
     std::optional<TSNode> initializer;
-    for (const auto &child : allChildren(node)) {
+    for (const auto &child: allChildren(node)) {
       if (typeOf(child) == "field_initializer_list") {
         initializer = child;
         break;
@@ -2168,7 +2165,7 @@ class Formatter {
 
     const auto bodyChildren = allChildren(body);
     std::vector<TSNode> statements;
-    for (const auto &child : bodyChildren) {
+    for (const auto &child: bodyChildren) {
       const std::string_view childType = typeOf(child);
       if (childType != "{" && childType != "}") {
         statements.push_back(child);
@@ -2345,7 +2342,7 @@ class Formatter {
     out_.setIndent(indent);
     const auto children = allChildren(block);
     std::vector<TSNode> statements;
-    for (const auto &child : children) {
+    for (const auto &child: children) {
       const std::string_view childType = typeOf(child);
       if (childType != "{" && childType != "}") {
         statements.push_back(child);
@@ -2450,7 +2447,7 @@ class Formatter {
     }
 
     std::string keyword = "if";
-    for (const auto &token : tokens_.tokensIn(node)) {
+    for (const auto &token: tokens_.tokensIn(node)) {
       if (token.begin >= ts_node_start_byte(node) && token.end <= ts_node_start_byte(conditionClause) && token.text != "if") {
         keyword.push_back(' ');
         keyword.append(token.text);
@@ -2606,7 +2603,7 @@ class Formatter {
     out_.write("try");
     formatBodyNode(body, indent, true);
 
-    for (const auto &child : allChildren(node)) {
+    for (const auto &child: allChildren(node)) {
       if (typeOf(child) != "catch_clause") {
         continue;
       }
@@ -2631,7 +2628,7 @@ class Formatter {
     const auto children = allChildren(node);
     bool afterColon = false;
     std::vector<TSNode> statements;
-    for (const auto &child : children) {
+    for (const auto &child: children) {
       const std::string_view childType = typeOf(child);
       if (!afterColon) {
         if (childType == ":") {
@@ -2665,7 +2662,7 @@ class Formatter {
       const auto block = statements.front();
       const auto blockChildren = allChildren(block);
       std::vector<TSNode> body;
-      for (const auto &child : blockChildren) {
+      for (const auto &child: blockChildren) {
         const std::string_view childType = typeOf(child);
         if (childType != "{" && childType != "}") {
           body.push_back(child);
@@ -2704,7 +2701,7 @@ class Formatter {
     }
     std::vector<TSNode> statements;
     bool afterColon = false;
-    for (const auto &child : children) {
+    for (const auto &child: children) {
       const std::string_view childType = typeOf(child);
       if (!afterColon) {
         if (childType == ":") {
@@ -2733,7 +2730,7 @@ class Formatter {
       const auto block = statements.front();
       const auto blockChildren = allChildren(block);
       std::vector<TSNode> body;
-      for (const auto &child : blockChildren) {
+      for (const auto &child: blockChildren) {
         const std::string_view childType = typeOf(child);
         if (childType != "{" && childType != "}") {
           body.push_back(child);
@@ -2793,7 +2790,7 @@ class Formatter {
     }
 
     std::uint32_t braceBegin = ts_node_end_byte(node);
-    for (const auto &token : tokens_.tokensIn(node)) {
+    for (const auto &token: tokens_.tokensIn(node)) {
       if (token.text == "{") {
         braceBegin = token.begin;
         break;
@@ -2818,7 +2815,7 @@ class Formatter {
     out_.setIndent(indent);
     const auto body = field(node, "body", 4);
     std::uint32_t braceBegin = ts_node_end_byte(node);
-    for (const auto &token : tokens_.tokensIn(node)) {
+    for (const auto &token: tokens_.tokensIn(node)) {
       if (token.text == "{") {
         braceBegin = token.begin;
         break;
@@ -2850,7 +2847,7 @@ class Formatter {
     }
 
     std::uint32_t braceBegin = ts_node_end_byte(node);
-    for (const auto &token : tokens_.tokensIn(node)) {
+    for (const auto &token: tokens_.tokensIn(node)) {
       if (token.text == "{") {
         braceBegin = token.begin;
         break;
@@ -2861,7 +2858,7 @@ class Formatter {
     header += renderRange(ts_node_start_byte(node), braceBegin);
     const auto bodyChildren = allChildren(*body);
     std::vector<TSNode> fields;
-    for (const auto &child : bodyChildren) {
+    for (const auto &child: bodyChildren) {
       if (typeOf(child) != "{" && typeOf(child) != "}") {
         fields.push_back(child);
       }
@@ -2879,7 +2876,7 @@ class Formatter {
     if (!fits(header, 2)) {
       if (const auto base = childOfType(node, "base_class_clause")) {
         std::uint32_t colonBegin = ts_node_start_byte(*base);
-        for (const auto &token : tokens_.tokensIn(*base)) {
+        for (const auto &token: tokens_.tokensIn(*base)) {
           if (token.text == ":") {
             colonBegin = token.begin;
             break;
@@ -2893,7 +2890,7 @@ class Formatter {
         std::vector<std::string> baseItems;
         bool afterColon = false;
         std::uint32_t itemBegin = 0;
-        for (const auto &token : tokens_.tokensIn(*base)) {
+        for (const auto &token: tokens_.tokensIn(*base)) {
           if (!afterColon) {
             if (token.text == ":") {
               afterColon = true;
@@ -2947,7 +2944,7 @@ class Formatter {
     }
 
     std::uint32_t braceBegin = ts_node_end_byte(node);
-    for (const auto &token : tokens_.tokensIn(node)) {
+    for (const auto &token: tokens_.tokensIn(node)) {
       if (token.text == "{") {
         braceBegin = token.begin;
         break;
@@ -2970,7 +2967,7 @@ class Formatter {
 
     std::string inlineBody;
     bool inlineable = true;
-    for (const auto &enumerator : enumerators) {
+    for (const auto &enumerator: enumerators) {
       if (isComment(enumerator)) {
         inlineable = false;
         break;
@@ -3024,7 +3021,7 @@ class Formatter {
       return;
     }
     TSNode declaration = children.back();
-    for (const auto &child : children) {
+    for (const auto &child: children) {
       if (typeOf(child) != "template_parameter_list") {
         declaration = child;
       }
@@ -3076,7 +3073,7 @@ class Formatter {
     if (isNull(left) || isNull(right)) {
       return {};
     }
-    for (const auto &token : tokens_.tokensIn(node)) {
+    for (const auto &token: tokens_.tokensIn(node)) {
       if (
         token.begin > ts_node_end_byte(left) && token.end <= ts_node_start_byte(right) && (
           isSpacedOperator(token.text) || token.text == "="
@@ -3367,7 +3364,7 @@ class Formatter {
       out_.newline();
       const auto items = namedChildren(requirements);
       bool pending = false;
-      for (const auto &item : items) {
+      for (const auto &item: items) {
         const std::string_view itemType = typeOf(item);
         const std::string_view itemText = textOf(item);
         if (itemType == "simple_requirement" && itemText == ";") {

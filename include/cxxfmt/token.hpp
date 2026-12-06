@@ -9,7 +9,7 @@
 
 namespace cxxfmt {
 
-enum class TokenKind : std::uint8_t {
+enum class TokenKind: std::uint8_t {
   Identifier,
   Keyword,
   Number,
@@ -23,7 +23,7 @@ enum class TokenKind : std::uint8_t {
   Other,
 };
 
-enum TokenFlag : std::uint32_t {
+enum TokenFlag: std::uint32_t {
   TokenFlagNone = 0,
   TokenFlagUnaryPrefix = 1u << 0,
   TokenFlagUnaryPostfix = 1u << 1,

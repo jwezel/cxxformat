@@ -111,7 +111,7 @@ std::string finalizeOutput(std::string text, LineEnding requested, LineEnding de
   if (target == LineEnding::Crlf) {
     std::string out;
     out.reserve(text.size() + text.size() / 16);
-    for (char ch : text) {
+    for (char ch: text) {
       if (ch == '\n') {
         out.append("\r\n");
       } else {

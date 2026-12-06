@@ -429,6 +429,23 @@ A &operator=(const A &);
 int *operator&();
 ```
 
+## Colons
+
+A colon attaches to the preceding token and is followed by a space when content
+continues on the same line:
+
+```cpp
+struct Attribute: Expr {};
+enum class Kind: unsigned char {};
+int bits: 3;
+for (auto &value: values) {}
+Widget::Widget(int width): width_(width) {}
+condition? first: second;
+case 1:
+default:
+public:
+```
+
 ## Spacing
 
 * `Type &name`, `Type *name`, `Type &&name`, and `char **name` for declarators.

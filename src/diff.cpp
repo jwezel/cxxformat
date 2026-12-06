@@ -143,7 +143,7 @@ std::string unifiedDiff(
   const auto ops = diffLines(beforeLines, afterLines);
 
   bool hasChanges = false;
-  for (const auto &op : ops) {
+  for (const auto &op: ops) {
     if (op.type != DiffOp::Type::Equal) {
       hasChanges = true;
       break;
@@ -186,7 +186,7 @@ std::string unifiedDiff(
   out += toName;
   out += '\n';
 
-  for (const auto &hunk : hunks) {
+  for (const auto &hunk: hunks) {
     std::size_t aLine = 1;
     std::size_t bLine = 1;
     for (std::size_t i = 0; i < hunk.begin; ++i) {

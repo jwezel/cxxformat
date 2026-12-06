@@ -284,6 +284,7 @@ Additional conventions:
 * Label-like constructs — `case`, `default`, goto labels, and access specifiers — share the indentation of their following content.
 * A blank line precedes a label when it follows content; consecutive empty labels stay adjacent.
 * A block attached to a label keeps its brace on the label line.
+* Colons attach to the preceding token: `struct A: B`, `enum E: int`, `int bits: 3`, `for (auto x: values)`, and `condition? first: second`.
 * A braced initializer keeps its `{` on the assignment line and breaks its elements one per line.
 * Structural breaks inside calls, casts, parenthesized expressions, initializer lists, template lists, and other comma lists take priority over operator breaks.
 * Ordinary binary operators start continuation lines aligned with the first operand. Stream `<<`/`>>` chains are the exception and indent one extra level.
