@@ -1,7 +1,7 @@
 #include "cxxfmt/diagnostic.hpp"
 
 namespace cxxfmt {
-const char * toString(Severity severity) noexcept {
+const char *toString(Severity severity) noexcept {
   switch (severity) {
     case Severity::Error:
     return "error";

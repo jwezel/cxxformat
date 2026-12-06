@@ -6,7 +6,7 @@
 
 namespace cxxfmt {
 namespace {
-bool findFirstError(TSNode node, ParseError & error) {
+bool findFirstError(TSNode node, ParseError &error) {
   if (ts_node_is_error(node) || ts_node_is_missing(node)) {
     const TSPoint point = ts_node_start_point(node);
     error.byte = ts_node_start_byte(node);
@@ -45,7 +45,7 @@ Parser::~Parser() {
   }
 }
 
-Parser::Parser(Parser && other) noexcept:
+Parser::Parser(Parser &&other) noexcept:
   parser_(other.parser_),
   tree_(other.tree_)
 {
@@ -53,7 +53,7 @@ Parser::Parser(Parser && other) noexcept:
   other.tree_ = nullptr;
 }
 
-Parser & Parser::operator=(Parser && other) noexcept {
+Parser &Parser::operator=(Parser &&other) noexcept {
   if (this != &other) {
     reset();
     if (parser_ != nullptr) {
@@ -108,7 +108,7 @@ std::string Parser::sexp() const {
   if (tree_ == nullptr) {
     return {};
   }
-  char * text = ts_node_string(root());
+  char *text = ts_node_string(root());
   if (text == nullptr) {
     return {};
   }

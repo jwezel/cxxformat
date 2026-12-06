@@ -2,11 +2,11 @@
 #include <vector>
 
 Display::Display(
-  Keyboard & keyboard,
+  Keyboard &keyboard,
   int output,
-  const Vector & position,
-  const Vector & size,
-  const Vector & expandTo,
+  const Vector &position,
+  const Vector &size,
+  const Vector &expandTo,
   Screen screen
 ):
   keyboard_(keyboard),

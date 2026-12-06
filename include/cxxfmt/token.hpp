@@ -38,6 +38,7 @@ enum TokenFlag : std::uint32_t {
   TokenFlagOperatorName = 1u << 10,
   TokenFlagSpacedColon = 1u << 11,
   TokenFlagTrailingArrow = 1u << 12,
+  TokenFlagDeclaratorParen = 1u << 13,
 };
 
 struct Token {

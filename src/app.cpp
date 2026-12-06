@@ -19,7 +19,7 @@
 
 namespace cxxfmt {
 namespace {
-std::string originalBytes(const SourceFile & source) {
+std::string originalBytes(const SourceFile &source) {
   if (!source.hasBom) {
     return source.text;
   }
@@ -51,7 +51,7 @@ std::string escapeToken(std::string_view text) {
   return out;
 }
 
-const char * tokenKindName(TokenKind kind) {
+const char *tokenKindName(TokenKind kind) {
   switch (kind) {
     case TokenKind::Identifier:
     return "identifier";
@@ -89,7 +89,7 @@ const char * tokenKindName(TokenKind kind) {
   return "other";
 }
 
-bool dumpDebug(const SourceFile & source, const Context & ctx) {
+bool dumpDebug(const SourceFile &source, const Context &ctx) {
   Parser parser;
   if (!parser.parse(source.text)) {
     return false;
@@ -98,7 +98,7 @@ bool dumpDebug(const SourceFile & source, const Context & ctx) {
   if (parser.hasError() && !ctx.options.allowParseErrors) {
     const auto error = parser.firstError();
     if (error) {
-      std::ostream & err = ctx.err != nullptr? *ctx.err: std::cerr;
+      std::ostream &err = ctx.err != nullptr? *ctx.err: std::cerr;
       err
         << source.displayName
         << ':'
@@ -112,14 +112,14 @@ bool dumpDebug(const SourceFile & source, const Context & ctx) {
     return false;
   }
 
-  std::ostream & out = ctx.out != nullptr? *ctx.out: std::cout;
+  std::ostream &out = ctx.out != nullptr? *ctx.out: std::cout;
   if (ctx.cli.dumpAst) {
     out << parser.sexp() << '\n';
     return true;
   }
 
   const TokenStream tokens = TokenStream::build(parser.root(), source.text);
-  for (const auto & token : tokens.all()) {
+  for (const auto &token : tokens.all()) {
     out << token.line << ':' << token.column << ' ' << tokenKindName(token.kind)
       << ' ' << escapeToken(token.text) << '\n';
   }
@@ -127,9 +127,9 @@ bool dumpDebug(const SourceFile & source, const Context & ctx) {
 }
 
 bool readInputSource(
-  const std::filesystem::path & path,
-  Context & ctx,
-  SourceFile & source
+  const std::filesystem::path &path,
+  Context &ctx,
+  SourceFile &source
 ) {
   return readSourceFile(path, source, ctx);
 }
@@ -152,7 +152,7 @@ struct Processed {
 };
 } // namespace
 
-int run(Context & ctx) {
+int run(Context &ctx) {
   if (ctx.out == nullptr) {
     ctx.out = &std::cout;
   }
@@ -185,7 +185,7 @@ int run(Context & ctx) {
   } else {
     std::vector<std::filesystem::path> requested;
     requested.reserve(ctx.cli.paths.size());
-    for (const auto & path : ctx.cli.paths) {
+    for (const auto &path : ctx.cli.paths) {
       requested.emplace_back(path);
     }
     std::vector<std::filesystem::path> paths;
@@ -205,7 +205,7 @@ int run(Context & ctx) {
       );
       return ctx.exitCode;
     }
-    for (const auto & path : paths) {
+    for (const auto &path : paths) {
       SourceFile source;
       if (readInputSource(path, ctx, source)) {
         sources.push_back(std::move(source));
@@ -256,7 +256,7 @@ int run(Context & ctx) {
     return ctx.exitCode;
   }
 
-  auto process = [&](const SourceFile & source) -> Processed {
+  auto process = [&](const SourceFile &source) -> Processed {
     Processed result;
     result.original = originalBytes(source);
     try {
@@ -273,7 +273,7 @@ int run(Context & ctx) {
       );
       result.changed = result.output != result.original;
       result.ok = true;
-    } catch (const std::exception & error) {
+    } catch (const std::exception &error) {
       result.error = Diagnostic{
         .severity = Severity::Error,
         .path = source.displayName,
@@ -309,7 +309,7 @@ int run(Context & ctx) {
     for (unsigned i = 0; i < jobCount; ++i) {
       threads.emplace_back(worker);
     }
-    for (auto & thread : threads) {
+    for (auto &thread : threads) {
       thread.join();
     }
   } else {
@@ -322,8 +322,8 @@ int run(Context & ctx) {
   std::size_t unchangedCount = 0;
 
   for (std::size_t i = 0; i < sources.size(); ++i) {
-    auto & source = sources[i];
-    auto & result = processed[i];
+    auto &source = sources[i];
+    auto &result = processed[i];
     ++ctx.stats.filesSeen;
 
     if (!result.ok) {

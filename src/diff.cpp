@@ -29,8 +29,8 @@ std::vector<std::string> splitLines(std::string_view text) {
 std::vector<
   DiffOp
 > diffLines(
-  const std::vector<std::string> & before,
-  const std::vector<std::string> & after
+  const std::vector<std::string> &before,
+  const std::vector<std::string> &after
 ) {
   const int n = static_cast<int>(before.size());
   const int m = static_cast<int>(after.size());
@@ -83,7 +83,7 @@ std::vector<
   int y = m;
 
   for (int d = finalD; d > 0; --d) {
-    const std::vector<int> & previous = trace[static_cast<std::size_t>(d)];
+    const std::vector<int> &previous = trace[static_cast<std::size_t>(d)];
     const int k = x - y;
     int previousK = 0;
     if (
@@ -149,7 +149,7 @@ struct Hunk {
 std::string coloredLine(
   std::string_view prefix,
   std::string_view text,
-  const char * color,
+  const char *color,
   bool useColor
 ) {
   const bool colored = useColor && color != nullptr && color[0] != '\0';
@@ -179,7 +179,7 @@ std::string unifiedDiff(
   const auto ops = diffLines(beforeLines, afterLines);
 
   bool hasChanges = false;
-  for (const auto & op : ops) {
+  for (const auto &op : ops) {
     if (op.type != DiffOp::Type::Equal) {
       hasChanges = true;
       break;
@@ -224,7 +224,7 @@ std::string unifiedDiff(
   out += toName;
   out += '\n';
 
-  for (const auto & hunk : hunks) {
+  for (const auto &hunk : hunks) {
     std::size_t aLine = 1;
     std::size_t bLine = 1;
     for (std::size_t i = 0; i < hunk.begin; ++i) {
@@ -264,7 +264,7 @@ std::string unifiedDiff(
     out += coloredLine("", header, "\033[36m", color);
 
     for (std::size_t i = hunk.begin; i < hunk.end; ++i) {
-      const auto & op = ops[i];
+      const auto &op = ops[i];
       if (op.type == DiffOp::Type::Equal) {
         out += coloredLine(" ", op.line, "", color);
       } else if (op.type == DiffOp::Type::Delete) {

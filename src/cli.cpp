@@ -25,7 +25,7 @@ using namespace clipp;
 
 namespace cxxfmt {
 namespace {
-bool optionTakesValue(const std::string & argument) {
+bool optionTakesValue(const std::string &argument) {
   static const std::set<std::string> options = {
     "-m",
     "--max-line-length",
@@ -53,7 +53,7 @@ bool optionTakesValue(const std::string & argument) {
   return options.contains(argument);
 }
 
-void reportCliError(Context & ctx, std::string message) {
+void reportCliError(Context &ctx, std::string message) {
   ctx.report(
     Diagnostic{
       .severity = Severity::Error,
@@ -64,10 +64,10 @@ void reportCliError(Context & ctx, std::string message) {
 }
 
 bool assignOptional(
-  std::optional<std::size_t> & target,
+  std::optional<std::size_t> &target,
   int value,
   std::string_view option,
-  Context & ctx
+  Context &ctx
 ) {
   if (value < 0) {
     reportCliError(ctx, std::string(option) + " must not be negative");
@@ -78,7 +78,7 @@ bool assignOptional(
 }
 } // namespace
 
-bool parseCli(int argc, char ** argv, Context & ctx) {
+bool parseCli(int argc, char **argv, Context &ctx) {
   std::vector<std::string> args;
   args.reserve(static_cast<std::size_t>(argc));
   std::vector<std::string> dashdashPaths;
@@ -111,7 +111,7 @@ bool parseCli(int argc, char ** argv, Context & ctx) {
 
   std::vector<char *> argv2;
   argv2.reserve(args.size());
-  for (auto & argument : args) {
+  for (auto &argument : args) {
     argv2.push_back(argument.data());
   }
 
@@ -338,8 +338,8 @@ bool parseCli(int argc, char ** argv, Context & ctx) {
   return valid;
 }
 
-int printHelp(Context & ctx) {
-  std::ostream & out = ctx.out != nullptr? *ctx.out: std::cout;
+int printHelp(Context &ctx) {
+  std::ostream &out = ctx.out != nullptr? *ctx.out: std::cout;
   out
     << "Usage: "
     << programName
@@ -359,8 +359,8 @@ int printHelp(Context & ctx) {
   return 0;
 }
 
-int printVersion(Context & ctx) {
-  std::ostream & out = ctx.out != nullptr? *ctx.out: std::cout;
+int printVersion(Context &ctx) {
+  std::ostream &out = ctx.out != nullptr? *ctx.out: std::cout;
   out << programName << ' ' << version << '\n';
   return 0;
 }

@@ -377,9 +377,36 @@ static const std::unordered_set<std::string_view> operators = {
 };
 ```
 
+## Declarators
+
+Pointer and reference operators are prefixes of the declarator name:
+
+```cpp
+std::string &name;
+std::string *pointer;
+std::string &&rvalue;
+char **argv;
+char *const *const qualified;
+```
+
+Grouped declarators keep their parentheses:
+
+```cpp
+void (*callback)(int);
+void (Type::*member)(int);
+int Type::*memberPointer;
+```
+
+Operator names attach directly to the declarator operator:
+
+```cpp
+A &operator=(const A &);
+int *operator&();
+```
+
 ## Spacing
 
-* `Type & name`, `Type * name`, `Type && name` for declarators.
+* `Type &name`, `Type *name`, `Type &&name`, and `char **name` for declarators.
 * Unary `&value`, `*pointer` without a space.
 * Spaces around binary operators.
 * No spaces around `::`, `.`, `->`, `++`, or `--`.

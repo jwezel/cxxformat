@@ -29,7 +29,7 @@ std::string normalizePath(std::string_view path) {
   return out;
 }
 
-bool matchClass(std::string_view pattern, std::size_t & pi, char value) {
+bool matchClass(std::string_view pattern, std::size_t &pi, char value) {
   bool negate = false;
   if (pi < pattern.size() &&(pattern[pi] == '!' || pattern[pi] == '^')) {
     negate = true;
@@ -167,8 +167,8 @@ bool matchesPattern(std::string_view pattern, std::string_view path) {
 }
 
 std::string relativeString(
-  const std::filesystem::path & root,
-  const std::filesystem::path & file
+  const std::filesystem::path &root,
+  const std::filesystem::path &file
 ) {
   std::error_code ec;
   const auto relative = std::filesystem::relative(file, root, ec);
@@ -179,8 +179,8 @@ std::string relativeString(
 }
 
 void reportIoError(
-  Context & ctx,
-  const std::filesystem::path & path,
+  Context &ctx,
+  const std::filesystem::path &path,
   std::string message
 ) {
   ctx.report(
@@ -197,21 +197,18 @@ bool globMatch(std::string_view pattern, std::string_view path) {
   return matchesPattern(pattern, path);
 }
 
-bool matchesAny(
-  const std::vector<std::string> & patterns,
-  std::string_view path
-) {
+bool matchesAny(const std::vector<std::string> &patterns, std::string_view path) {
   return
     std::any_of(
       patterns.begin(),
       patterns.end(),
-      [&](const std::string & pattern) {
+      [&](const std::string &pattern) {
         return matchesPattern(pattern, path);
       }
     );
 }
 
-bool isCxxSourcePath(const std::filesystem::path & path) {
+bool isCxxSourcePath(const std::filesystem::path &path) {
   static const std::set<std::string> extensions = {
     ".h",
     ".hh",
@@ -230,17 +227,17 @@ bool isCxxSourcePath(const std::filesystem::path & path) {
 }
 
 bool collectInputs(
-  const std::vector<std::filesystem::path> & requested,
-  const Options & options,
+  const std::vector<std::filesystem::path> &requested,
+  const Options &options,
   bool recursive,
   bool followSymlinks,
-  std::vector<std::filesystem::path> & out,
-  Context & ctx
+  std::vector<std::filesystem::path> &out,
+  Context &ctx
 ) {
   std::error_code ec;
   bool ok = true;
 
-  for (const auto & requestedPath : requested) {
+  for (const auto &requestedPath : requested) {
     const auto status = std::filesystem::status(requestedPath, ec);
     if (ec) {
       reportIoError(ctx, requestedPath, "could not access path");
@@ -268,7 +265,7 @@ bool collectInputs(
         ec.clear();
         continue;
       }
-      for (const auto & entry : iterator) {
+      for (const auto &entry : iterator) {
         if (!entry.is_regular_file(ec) || ec) {
           ec.clear();
           continue;
@@ -304,7 +301,7 @@ bool collectInputs(
       continue;
     }
 
-    for (const auto & entry : iterator) {
+    for (const auto &entry : iterator) {
       if (ec) {
         reportIoError(ctx, entry.path(), "could not read directory");
         ok = false;
@@ -342,9 +339,9 @@ bool collectInputs(
 }
 
 bool writeFileAtomic(
-  const std::filesystem::path & path,
+  const std::filesystem::path &path,
   std::string_view text,
-  Context & ctx
+  Context &ctx
 ) {
   std::error_code ec;
   const auto permissions = std::filesystem::status(path, ec).permissions();

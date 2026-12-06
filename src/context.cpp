@@ -6,9 +6,9 @@ namespace cxxfmt {
 void Context::report(Diagnostic diagnostic) {
   diagnostics.push_back(diagnostic);
 
-  std::ostream & stream = err != nullptr? *err: std::cerr;
-  const char * colorCode = "";
-  const char * reset = "";
+  std::ostream &stream = err != nullptr? *err: std::cerr;
+  const char *colorCode = "";
+  const char *reset = "";
   if (color) {
     switch (diagnostic.severity) {
       case Severity::Error:

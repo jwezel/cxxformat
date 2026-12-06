@@ -2,8 +2,8 @@ using Out = std::ostream;
 typedef std::istream In;
 
 void f(
-  Out & outputStream,
-  In & inputStream
+  Out &outputStream,
+  In &inputStream
 ) {
   if (
     outputStream
@@ -19,7 +19,7 @@ void f(
 }
 
 void g() {
-  auto & outputStream =
+  auto &outputStream =
     std::cout;
   if (
     outputStream
@@ -30,7 +30,7 @@ void g() {
     << aVeryLongValueName;
 }
 
-void h(std::ostream & os) {
+void h(std::ostream &os) {
   {
     int os =
       firstVeryLongValueName

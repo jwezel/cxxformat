@@ -277,7 +277,8 @@ Additional conventions:
 * If a header breaks, the brace stays with the closing header token: `) {`.
 * After a broken constructor initializer list, the brace starts its own dedented line.
 * Ternary operators use `condition? then: else`, both inline and broken.
-* Pointer and reference declarators use `Type & name`, `Type * name`, and `Type && name`.
+* Pointer and reference declarators are prefixes of the name: `Type &name`, `Type *name`, `Type &&name`, and `char **name`.
+* Grouped declarators and operator names use `Type (*name)(...)`, `Type (Type::*name)(...)`, `A &operator=`, and `int *operator&()`.
 * Namespace contents are not indented, including nested namespaces.
 * Label-like constructs — `case`, `default`, goto labels, and access specifiers — share the indentation of their following content.
 * A blank line precedes a label when it follows content; consecutive empty labels stay adjacent.

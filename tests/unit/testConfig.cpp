@@ -31,7 +31,7 @@ public:
     std::filesystem::remove_all(directory_, error);
   }
 
-  [[nodiscard]] const std::filesystem::path & path() const {
+  [[nodiscard]] const std::filesystem::path &path() const {
     return path_;
   }
 

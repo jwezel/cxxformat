@@ -20,6 +20,6 @@ struct Diagnostic {
   std::string detail;
 };
 
-[[nodiscard]] const char * toString(Severity severity) noexcept;
+[[nodiscard]] const char *toString(Severity severity) noexcept;
 
 } // namespace cxxfmt

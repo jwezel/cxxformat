@@ -274,3 +274,32 @@ non-delimited right-hand sides break after `=` first.
 **Consequences:** Calls, braces, and lambdas keep their opener on the assignment
 line. Nested delimiters inside a binary right-hand side do not override the
 `=` break.
+
+## D017: Pointer and reference declarators are prefixes
+
+**Status:** accepted
+
+**Context:** A declaration such as `std::string & name` treats `&` like a
+separate token between the type and the name. In C++ grammar it is a prefix
+operator on the declarator.
+
+**Decision:** Put a space before the first declarator operator, but none after
+it. Keep consecutive declarator operators compact. Grouped declarators keep
+their parentheses, and operator names attach to the declarator operator.
+
+**Consequences:** Declarations use:
+
+```cpp
+std::string &name;
+std::string *pointer;
+std::string &&rvalue;
+char **argv;
+char *const *const qualified;
+
+void (*callback)(int);
+void (Type::*member)(int);
+int Type::*memberPointer;
+
+A &operator=(const A &);
+int *operator&();
+```

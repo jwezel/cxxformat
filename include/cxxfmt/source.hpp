@@ -19,10 +19,10 @@ struct SourceFile {
   LineEnding detectedLineEnding = LineEnding::Lf;
 };
 
-[[nodiscard]] bool readSourceFile(const std::filesystem::path & path,
-                                  SourceFile & source, Context & ctx);
+[[nodiscard]] bool readSourceFile(const std::filesystem::path &path,
+                                  SourceFile &source, Context &ctx);
 
-[[nodiscard]] bool readStdinSource(SourceFile & source, Context & ctx);
+[[nodiscard]] bool readStdinSource(SourceFile &source, Context &ctx);
 
 // Apply the requested line-ending policy and make the file end with exactly
 // one newline (unless it is empty).

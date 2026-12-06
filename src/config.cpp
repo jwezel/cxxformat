@@ -56,9 +56,9 @@ struct meta<cxxfmt::detail::ConfigFile> {
 namespace cxxfmt {
 namespace {
 bool readTextFile(
-  const std::filesystem::path & path,
-  std::string & text,
-  Context & ctx
+  const std::filesystem::path &path,
+  std::string &text,
+  Context &ctx
 ) {
   std::ifstream file(path, std::ios::binary);
   if (!file) {
@@ -111,10 +111,10 @@ std::string restAfterFirstLine(std::string_view text) {
 }
 
 void reportGlazeError(
-  Context & ctx,
-  const glz::error_ctx & error,
+  Context &ctx,
+  const glz::error_ctx &error,
   std::string_view text,
-  const std::filesystem::path & path
+  const std::filesystem::path &path
 ) {
   const std::size_t offset = static_cast<std::size_t>(error.count);
   const std::size_t line = lineFromOffset(text, offset);
@@ -140,9 +140,9 @@ void reportGlazeError(
 }
 
 bool applyConfigFile(
-  Context & ctx,
-  const std::filesystem::path & path,
-  Options & options
+  Context &ctx,
+  const std::filesystem::path &path,
+  Options &options
 ) {
   std::string text;
   if (!readTextFile(path, text, ctx)) {
@@ -156,7 +156,7 @@ bool applyConfigFile(
     return false;
   }
 
-  const auto & format = config.format;
+  const auto &format = config.format;
 
   if (format.maxLineLength < 0) {
     ctx.report(
@@ -230,8 +230,8 @@ bool applyConfigFile(
   return true;
 }
 
-void applyCliOverrides(Context & ctx, Options & options) {
-  const auto & cli = ctx.cli;
+void applyCliOverrides(Context &ctx, Options &options) {
+  const auto &cli = ctx.cli;
 
   if (cli.maxLineLength) {
     options.maxLineLength = *cli.maxLineLength;
@@ -256,14 +256,14 @@ void applyCliOverrides(Context & ctx, Options & options) {
   if (!cli.exclude.empty()) {
     options.exclude = cli.exclude;
   }
-  for (const auto & pattern : cli.extendExclude) {
+  for (const auto &pattern : cli.extendExclude) {
     options.exclude.push_back(pattern);
   }
 
   options.allowParseErrors = cli.force;
 }
 
-bool validateOptions(Context & ctx, const Options & options) {
+bool validateOptions(Context &ctx, const Options &options) {
   bool ok = true;
 
   auto error = [&](std::string message) {
@@ -292,13 +292,13 @@ bool validateOptions(Context & ctx, const Options & options) {
   if (options.include.empty()) {
     error("files.include must not be empty");
   }
-  for (const auto & pattern : options.include) {
+  for (const auto &pattern : options.include) {
     if (pattern.empty()) {
       error("files.include contains an empty pattern");
       break;
     }
   }
-  for (const auto & pattern : options.exclude) {
+  for (const auto &pattern : options.exclude) {
     if (pattern.empty()) {
       error("files.exclude contains an empty pattern");
       break;
@@ -315,7 +315,7 @@ bool validateOptions(Context & ctx, const Options & options) {
 
 std::optional<
   std::filesystem::path
-> findConfigFile(const std::filesystem::path & start) {
+> findConfigFile(const std::filesystem::path &start) {
   std::error_code ec;
   std::filesystem::path directory = std::filesystem::absolute(start, ec);
   if (ec) {
@@ -323,7 +323,7 @@ std::optional<
   }
 
   while (!directory.empty()) {
-    for (const char * name : {"c++format.yaml", "c++format.yml"}) {
+    for (const char *name : {"c++format.yaml", "c++format.yml"}) {
       const auto candidate = directory / name;
       if (std::filesystem::is_regular_file(candidate, ec)) {
         return candidate;
@@ -344,7 +344,7 @@ std::optional<
   return std::nullopt;
 }
 
-bool resolveOptions(Context & ctx) {
+bool resolveOptions(Context &ctx) {
   Options options = defaultOptions();
 
   if (!ctx.cli.noConfig) {
@@ -395,7 +395,7 @@ bool resolveOptions(Context & ctx) {
   return true;
 }
 
-void dumpConfig(const Options & options, std::ostream & out) {
+void dumpConfig(const Options &options, std::ostream &out) {
   detail::FormatSection format;
   format.maxLineLength = static_cast<int>(options.maxLineLength);
   format.indentWidth = static_cast<int>(options.indentWidth);

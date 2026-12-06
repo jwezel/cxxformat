@@ -227,7 +227,7 @@ std::string_view nodeText(TSNode node, std::string_view source) {
 void collectTokens(
   TSNode node,
   std::string_view source,
-  std::vector<Token> & tokens
+  std::vector<Token> &tokens
 ) {
   const std::uint32_t begin = ts_node_start_byte(node);
   const std::uint32_t end = ts_node_end_byte(node);
@@ -329,6 +329,11 @@ class FlagMarker {
       markDirectChildren(node, "*", TokenFlagDeclaratorOp);
       markDirectChildren(node, "&", TokenFlagDeclaratorOp);
       markDirectChildren(node, "&&", TokenFlagDeclaratorOp);
+    } else if (type == "parenthesized_declarator") {
+      markDirectChildren(node, "(", TokenFlagDeclaratorParen);
+      markDirectChildren(node, ")", TokenFlagDeclaratorParen);
+    } else if (type == "pointer_type_declarator") {
+      markDirectChildren(node, "*", TokenFlagDeclaratorOp);
     } else if (
       type == "template_argument_list" || type == "template_parameter_list"
     ) {
@@ -384,7 +389,7 @@ class FlagMarker {
     }
   }
 
-  void apply(std::vector<Token> & tokens) const {
+  void apply(std::vector<Token> &tokens) const {
     for (std::size_t i = 0; i < tokens.size() && i < flags_.size(); ++i) {
       tokens[i].flags |= flags_[i];
     }
@@ -406,7 +411,7 @@ TokenStream TokenStream::build(TSNode root, std::string_view source) {
   std::sort(
     stream.tokens_.begin(),
     stream.tokens_.end(),
-    [](const Token & lhs, const Token & rhs) {
+    [](const Token &lhs, const Token &rhs) {
       if (lhs.begin != rhs.begin) {
         return lhs.begin < rhs.begin;
       }
@@ -418,7 +423,7 @@ TokenStream TokenStream::build(TSNode root, std::string_view source) {
     std::unique(
       stream.tokens_.begin(),
       stream.tokens_.end(),
-      [](const Token & lhs, const Token & rhs) {
+      [](const Token &lhs, const Token &rhs) {
         return lhs.begin == rhs.begin && lhs.end == rhs.end;
       }
     ),
@@ -439,7 +444,7 @@ std::span<const Token> TokenStream::tokensIn(TSNode node) const {
     tokens_.begin(),
     tokens_.end(),
     begin,
-    [](const Token & token, std::uint32_t offset) {
+    [](const Token &token, std::uint32_t offset) {
       return token.begin < offset;
     }
   );

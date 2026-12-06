@@ -25,8 +25,8 @@ struct Context {
   Options options;
   std::vector<std::filesystem::path> inputs;
 
-  std::ostream * out = nullptr;
-  std::ostream * err = nullptr;
+  std::ostream *out = nullptr;
+  std::ostream *err = nullptr;
 
   Statistics stats;
   std::vector<Diagnostic> diagnostics;

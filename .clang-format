@@ -1,8 +1,8 @@
 BasedOnStyle: LLVM
 IndentWidth: 2
 ColumnLimit: 80
-PointerAlignment: Middle
-ReferenceAlignment: Middle
+PointerAlignment: Right
+ReferenceAlignment: Right
 BreakBeforeBraces: Attach
 AllowShortFunctionsOnASingleLine: Empty
 AllowShortIfStatementsOnASingleLine: Never

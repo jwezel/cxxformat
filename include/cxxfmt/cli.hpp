@@ -51,8 +51,8 @@ struct CliOptions {
   bool dumpAst = false;
 };
 
-[[nodiscard]] bool parseCli(int argc, char ** argv, Context & ctx);
-[[nodiscard]] int printHelp(Context & ctx);
-[[nodiscard]] int printVersion(Context & ctx);
+[[nodiscard]] bool parseCli(int argc, char **argv, Context &ctx);
+[[nodiscard]] int printHelp(Context &ctx);
+[[nodiscard]] int printVersion(Context &ctx);
 
 } // namespace cxxfmt

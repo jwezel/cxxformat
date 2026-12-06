@@ -38,7 +38,7 @@ void Widget::draw() const {
     return x + width_;
   };
   std::vector<int> values{1, 2, 3};
-  for (auto & value : values) {
+  for (auto &value : values) {
     value += lambda(1);
   }
 }

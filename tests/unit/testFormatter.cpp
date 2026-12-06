@@ -16,13 +16,13 @@ std::vector<std::string> tokenTexts(std::string_view source) {
   REQUIRE(parser.parse(source));
   const TokenStream tokens = TokenStream::build(parser.root(), source);
   std::vector<std::string> result;
-  for (const auto & token : tokens.all()) {
+  for (const auto &token : tokens.all()) {
     result.emplace_back(token.text);
   }
   return result;
 }
 
-const char * const kSiInput =
+const char *const kSiInput =
     R"(Display::Display(Keyboard &keyboard, int output, const Vector &position,
                  const Vector &size, const Vector &expandTo, Screen screen)
     : keyboard_(keyboard), output_{output}, screen_{screen},
@@ -43,12 +43,12 @@ const char * const kSiInput =
 }
 )";
 
-const char * const kSiExpected = R"(Display::Display(
-  Keyboard & keyboard,
+const char *const kSiExpected = R"(Display::Display(
+  Keyboard &keyboard,
   int output,
-  const Vector & position,
-  const Vector & size,
-  const Vector & expandTo,
+  const Vector &position,
+  const Vector &size,
+  const Vector &expandTo,
   Screen screen
 ):
   keyboard_(keyboard),
@@ -195,12 +195,11 @@ concept C = requires(T t) {
 TEST_CASE("structural breaks take priority over operators") {
   Options options = defaultOptions();
   options.maxLineLength = 60;
-  const std::string input =
-      "void f() {\n"
-      "  const std::size_t spaces = "
-      "static_cast<std::size_t>(veryLongIndentName) * "
-      "anotherVeryLongWidthName;\n"
-      "}\n";
+  const std::string input = "void f() {\n"
+                            "  const std::size_t spaces = "
+                            "static_cast<std::size_t>(veryLongIndentName) * "
+                            "anotherVeryLongWidthName;\n"
+                            "}\n";
   const auto result = formatSource(options, input, "structure.cpp");
   REQUIRE(result.ok);
   CHECK(result.text.find(
@@ -288,11 +287,10 @@ TEST_CASE("stream types are detected locally") {
       "}\n";
   const auto result = formatSource(options, input, "streams.cpp");
   REQUIRE(result.ok);
-  CHECK(result.text.find(
-            "outputStream\n      << aVeryLongValueName") !=
+  CHECK(result.text.find("outputStream\n      << aVeryLongValueName") !=
         std::string::npos);
-  CHECK(result.text.find(
-            "inputStream\n      >> aVeryLongValueName") != std::string::npos);
+  CHECK(result.text.find("inputStream\n      >> aVeryLongValueName") !=
+        std::string::npos);
   CHECK(result.text.find(
             "firstVeryLongValueName\n    << secondVeryLongValueName") !=
         std::string::npos);
@@ -391,13 +389,40 @@ TEST_CASE("braced case keeps the brace on the label line") {
   CHECK(tokenTexts(input) == tokenTexts(result.text));
 }
 
-TEST_CASE("multi-level pointer declarators keep compact stars") {
+TEST_CASE("declarator operators bind to the name") {
   Options options = defaultOptions();
-  const std::string input = "int main(int argc, char ** argv) { return 0; }\n";
+  const std::string input =
+      "int main(int argc, char ** argv) { return 0; }\n"
+      "void f(const std::string & name, std::string * pointer, "
+      "std::string && rvalue, char * const * const qualified) {}\n"
+      "struct A { A & operator=(const A &) = default; int * operator&(); };\n";
   const auto result = formatSource(options, input, "pointers.cpp");
   REQUIRE(result.ok);
-  CHECK(result.text.find("char ** argv") != std::string::npos);
-  CHECK(result.text.find("char * * argv") == std::string::npos);
+  CHECK(result.text.find("char **argv") != std::string::npos);
+  CHECK(result.text.find("char * *argv") == std::string::npos);
+  CHECK(result.text.find("const std::string &name") != std::string::npos);
+  CHECK(result.text.find("std::string *pointer") != std::string::npos);
+  CHECK(result.text.find("std::string &&rvalue") != std::string::npos);
+  CHECK(result.text.find("char *const *const qualified") != std::string::npos);
+  CHECK(result.text.find("A &operator=(const A &)") != std::string::npos);
+  CHECK(result.text.find("int *operator&()") != std::string::npos);
+  CHECK(tokenTexts(input) == tokenTexts(result.text));
+}
+
+TEST_CASE("function pointer and operator name spacing") {
+  Options options = defaultOptions();
+  const std::string input =
+      "void f(void (* callback)(int), void (Type::* member)(int)) {}\n"
+      "int operator+(int a, int b);\n"
+      "struct A { A & operator=(const A &) = default; int * operator&(); };\n";
+  const auto result = formatSource(options, input, "declarators.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text.find("void (*callback)(int)") != std::string::npos);
+  CHECK(result.text.find("void (Type::*member)(int)") != std::string::npos);
+  CHECK(result.text.find("int operator+(int a, int b);") != std::string::npos);
+  CHECK(result.text.find("A &operator=(const A &)") != std::string::npos);
+  CHECK(result.text.find("int *operator&()") != std::string::npos);
+  CHECK(tokenTexts(input) == tokenTexts(result.text));
 }
 
 TEST_CASE("string default arguments are preserved") {

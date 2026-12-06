@@ -22,11 +22,11 @@ public:
   Parser();
   ~Parser();
 
-  Parser(Parser && other) noexcept;
-  Parser & operator=(Parser && other) noexcept;
+  Parser(Parser &&other) noexcept;
+  Parser &operator=(Parser &&other) noexcept;
 
   Parser(const Parser &) = delete;
-  Parser & operator=(const Parser &) = delete;
+  Parser &operator=(const Parser &) = delete;
 
   [[nodiscard]] bool parse(std::string_view source);
   [[nodiscard]] TSNode root() const noexcept;
@@ -37,8 +37,8 @@ public:
 private:
   void reset() noexcept;
 
-  TSParser * parser_ = nullptr;
-  TSTree * tree_ = nullptr;
+  TSParser *parser_ = nullptr;
+  TSTree *tree_ = nullptr;
 };
 
 } // namespace cxxfmt

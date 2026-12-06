@@ -48,9 +48,9 @@ std::string normalizeToLf(std::string text) {
 } // namespace
 
 bool readSourceFile(
-  const std::filesystem::path & path,
-  SourceFile & source,
-  Context & ctx
+  const std::filesystem::path &path,
+  SourceFile &source,
+  Context &ctx
 ) {
   std::ifstream file(path, std::ios::binary);
   if (!file) {
@@ -89,7 +89,7 @@ bool readSourceFile(
   return true;
 }
 
-bool readStdinSource(SourceFile & source, Context & ctx) {
+bool readStdinSource(SourceFile &source, Context &ctx) {
   std::ostringstream buffer;
   buffer << std::cin.rdbuf();
   if (std::cin.bad()) {

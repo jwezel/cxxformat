@@ -29,6 +29,7 @@ Important token flags:
 |---|---|
 | `TokenFlagUnaryPrefix`, `TokenFlagUnaryPostfix` | Distinguishes unary `&`, `*`, `++`, and `--` from binary or declarator uses. |
 | `TokenFlagDeclaratorOp` | Pointer/reference operator in a declarator. |
+| `TokenFlagDeclaratorParen` | Parentheses around a grouped declarator such as `(*name)`. |
 | `TokenFlagTemplateAngle` | `<` or `>` belonging to a template list. |
 | `TokenFlagTernaryQuestion`, `TokenFlagTernaryColon` | Ternary punctuation. |
 | `TokenFlagRangeColon`, `TokenFlagInitColon`, `TokenFlagLabelColon`, `TokenFlagBitfieldColon` | Colon roles that need different spacing. |
@@ -148,7 +149,7 @@ The stream style is chosen by `classifyBinaryStyle`:
 Otherwise the operator is treated as a shift. Stream aliases and symbols are
 collected in the formatter constructor by `collectStreamAliases` and
 `collectSymbols`. Symbol lookup is scope-aware; later `collectSymbols(true)`
-passes resolve `auto` aliases such as `auto & out = std::cout`.
+passes resolve `auto` aliases such as `auto &out = std::cout`.
 
 Assignments are handled separately by `formatAssignmentChain`:
 
