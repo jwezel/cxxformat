@@ -84,6 +84,31 @@ Widget::Widget(
 
 The same rule applies to a broken base-class clause.
 
+## Linkage specifications
+
+Brace-less `extern "C"` declarations and definitions use normal declaration and
+function formatting:
+
+```cpp
+extern "C" int functionWithBody() {
+  return 0;
+}
+
+extern "C" int declaredFunction();
+
+extern "C" PythonppRuntime *pythonppRuntimeCreate(
+  void
+) {
+  ...
+}
+```
+
+An empty linkage block stays inline:
+
+```cpp
+extern "C" {}
+```
+
 ## Namespaces
 
 Namespace contents are not indented. The same applies to nested namespaces.

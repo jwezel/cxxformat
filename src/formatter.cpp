@@ -2775,10 +2775,20 @@ class Formatter {
 
   void formatLinkageSpecification(TSNode node, int indent) {
     out_.setIndent(indent);
-    const auto body = childOfType(node, "declaration_list");
-    if (!body) {
+    const auto body = field(node, "body", 4);
+    if (isNull(body)) {
       const std::string inlineText = renderInline(node);
       out_.write(inlineText.empty()? textOf(node): inlineText);
+      return;
+    }
+
+    if (typeOf(body) != "declaration_list") {
+      const std::string prefix = renderRange(ts_node_start_byte(node), ts_node_start_byte(body));
+      out_.write(prefix);
+      if (!prefix.empty() && prefix.back() != ' ') {
+        out_.space();
+      }
+      formatStatement(body, indent);
       return;
     }
 
@@ -2790,7 +2800,7 @@ class Formatter {
       }
     }
     out_.write(renderRange(ts_node_start_byte(node), braceBegin));
-    const auto declarations = namedChildren(*body);
+    const auto declarations = namedChildren(body);
     if (declarations.empty()) {
       out_.space();
       out_.write("{}");

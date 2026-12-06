@@ -100,6 +100,10 @@ otherwise it writes the original source range through `Writer::writeRaw`.
 If no specialized path applies, it tries an inline rendering and then falls
 back to raw text.
 
+`formatLinkageSpecification` handles both braced declaration lists and
+brace-less single declarations or function definitions. Brace-less bodies go
+through normal statement/function formatting; empty braced blocks stay inline.
+
 ## Expression dispatch
 
 `formatExpression` handles:

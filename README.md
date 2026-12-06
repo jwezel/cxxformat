@@ -275,6 +275,7 @@ Additional conventions:
 
 * Braces are context openers. If there is header syntax before the brace, it stays on the line: `if (condition) {`, `void f() {`, `struct Point {`.
 * If a header breaks, the brace stays with the closing header token: `) {`.
+* Brace-less `extern "C"` declarations and definitions use normal declaration and function formatting. Empty linkage blocks stay inline: `extern "C" {}`.
 * After a broken constructor initializer list, the brace starts its own dedented line.
 * Ternary operators use `condition? then: else`, both inline and broken.
 * Pointer and reference declarators are prefixes of the name: `Type &name`, `Type *name`, `Type &&name`, and `char **name`.

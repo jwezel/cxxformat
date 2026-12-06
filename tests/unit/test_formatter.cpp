@@ -109,6 +109,40 @@ TEST_CASE("formatting is idempotent") {
   CHECK(second.text == first.text);
 }
 
+TEST_CASE("brace-less extern C definitions use function formatting") {
+  Options options = defaultOptions();
+  options.maxLineLength = 40;
+  const std::string input = R"(extern "C" int f() { return 0; }
+
+extern "C" int g();
+
+extern "C" int value;
+
+extern "C" {}
+
+extern "C" VeryLongType * functionWithAVeryLongName(void) { return nullptr; }
+)";
+  const std::string expected = R"(extern "C" int f() {
+  return 0;
+}
+extern "C" int g();
+extern "C" int value;
+extern "C" {}
+extern "C" VeryLongType *functionWithAVeryLongName(
+  void
+) {
+  return nullptr;
+}
+)";
+  const auto result = formatSource(options, input, "linkage.cpp");
+  REQUIRE(result.ok);
+  CHECK(result.text == expected);
+  CHECK(tokenTexts(input) == tokenTexts(result.text));
+  const auto second = formatSource(options, result.text, "linkage.cpp");
+  REQUIRE(second.ok);
+  CHECK(second.text == result.text);
+}
+
 TEST_CASE("context opener brace style") {
   Options options = defaultOptions();
   const std::string input = R"(struct Point { int x; int y; };
