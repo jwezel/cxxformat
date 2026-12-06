@@ -325,13 +325,21 @@ class FlagMarker {
       markDirectChildren(node, "*", TokenFlagUnaryPrefix);
       markDirectChildren(node, "&", TokenFlagUnaryPrefix);
       markDirectChildren(node, "&&", TokenFlagUnaryPrefix);
-    } else if (type == "pointer_declarator" || type == "reference_declarator") {
-      markDirectChildren(node, "*", TokenFlagDeclaratorOp);
-      markDirectChildren(node, "&", TokenFlagDeclaratorOp);
-      markDirectChildren(node, "&&", TokenFlagDeclaratorOp);
-    } else if (type == "parenthesized_declarator") {
+    } else if (
+      type == "parenthesized_declarator"
+      || type == "abstract_parenthesized_declarator"
+    ) {
       markDirectChildren(node, "(", TokenFlagDeclaratorParen);
       markDirectChildren(node, ")", TokenFlagDeclaratorParen);
+    } else if (
+      type == "pointer_declarator" || type == "abstract_pointer_declarator"
+    ) {
+      markDirectChildren(node, "*", TokenFlagDeclaratorOp);
+    } else if (
+      type == "reference_declarator" || type == "abstract_reference_declarator"
+    ) {
+      markDirectChildren(node, "&", TokenFlagDeclaratorOp);
+      markDirectChildren(node, "&&", TokenFlagDeclaratorOp);
     } else if (type == "pointer_type_declarator") {
       markDirectChildren(node, "*", TokenFlagDeclaratorOp);
     } else if (

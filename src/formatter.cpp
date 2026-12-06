@@ -592,7 +592,10 @@ class Formatter {
         return false;
       }
       if (p == "operator") {
-        return c == "new" || c == "delete";
+        return isWordKind(current.kind);
+      }
+      if (p == "new" || p == "delete" || p == "\"\"") {
+        return false;
       }
       if (p == "::" || p == "." || p == "->" || p == "->*") {
         return false;
@@ -646,7 +649,7 @@ class Formatter {
       }
       return false;
     }
-    if (c == "]]") {
+    if (c == "]]" || c == "[]") {
       return false;
     }
     if (p == "[[") {
@@ -654,6 +657,9 @@ class Formatter {
     }
     if (p == "]]") {
       return isWordKind(current.kind);
+    }
+    if (p == "[]") {
+      return false;
     }
     if (c == "[") {
       if (

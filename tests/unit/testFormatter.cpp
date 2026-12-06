@@ -413,13 +413,26 @@ TEST_CASE("function pointer and operator name spacing") {
   Options options = defaultOptions();
   const std::string input =
       "void f(void (* callback)(int), void (Type::* member)(int)) {}\n"
+      "void g(int *, int * const, int &, int &&, void (*)(int));\n"
       "int operator+(int a, int b);\n"
+      "void * operator new[](std::size_t);\n"
+      "void operator delete[](void *) noexcept;\n"
+      "A operator co_await();\n"
+      "A operator\"\"_suffix(const char *, std::size_t);\n"
+      "bool operator not();\n"
+      "bool operator and(bool, bool);\n"
       "struct A { A & operator=(const A &) = default; int * operator&(); };\n";
   const auto result = formatSource(options, input, "declarators.cpp");
   REQUIRE(result.ok);
   CHECK(result.text.find("void (*callback)(int)") != std::string::npos);
   CHECK(result.text.find("void (Type::*member)(int)") != std::string::npos);
+  CHECK(result.text.find("int *const") != std::string::npos);
+  CHECK(result.text.find("void (*)(int)") != std::string::npos);
   CHECK(result.text.find("int operator+(int a, int b);") != std::string::npos);
+  CHECK(result.text.find("void *operator new[](std::size_t);") !=
+        std::string::npos);
+  CHECK(result.text.find("void operator delete[](void *) noexcept;") !=
+        std::string::npos);
   CHECK(result.text.find("A &operator=(const A &)") != std::string::npos);
   CHECK(result.text.find("int *operator&()") != std::string::npos);
   CHECK(tokenTexts(input) == tokenTexts(result.text));
